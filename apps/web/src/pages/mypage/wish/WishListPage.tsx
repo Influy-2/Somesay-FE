@@ -31,6 +31,7 @@ export const WishListPage = () => {
         title="찜 목록"
       />
       <TabBar
+        data-feature="F-0060"
         className="px-4"
         tabs={WISH_TABS.map(({ path, label }) => ({
           tabText: label,
