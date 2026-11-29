@@ -7,6 +7,8 @@ import {
   useFetchHomeProductList,
   useProductWish,
 } from '@/shared/hooks';
+import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
+import cn from '@/utils/cn';
 import { CategoryProductEmptyState } from './CategoryProductEmptyState';
 import { CategoryProductSkeleton } from './CategoryProductSkeleton';
 import { CategoryTabSkeleton } from './CategoryTabSkeleton';
@@ -25,6 +27,7 @@ export const CategoryProductSection = () => {
   const { data: products = [], isPending } =
     useFetchHomeProductList(homeProductParams);
   const isEmpty = !isPending && products.length === 0;
+  const fadeIn = useFadeInAfterPending(isPending);
 
   const categories = [
     ALL_CATEGORY,
@@ -73,7 +76,7 @@ export const CategoryProductSection = () => {
           <div
             role="list"
             aria-label="추천 상품 목록"
-            className="grid grid-cols-2 gap-x-1 gap-y-6 pb-1"
+            className={cn('grid grid-cols-2 gap-x-1 gap-y-6 pb-1', fadeIn)}
           >
             {products.map((product) => (
               <div key={product.productId} role="listitem">

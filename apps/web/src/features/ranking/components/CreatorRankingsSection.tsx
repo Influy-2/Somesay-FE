@@ -1,6 +1,8 @@
 import { useAuthGuard } from '@/shared/hooks';
 import { CreatorRankingCard, MoreButton } from '@/shared/components';
 import { useFetchCreatorRanking } from '@/shared/hooks';
+import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
+import cn from '@/utils/cn';
 import { CreatorRankingSkeleton } from './CreatorRankingSkeleton';
 import { RankingFeedback } from './RankingFeedback';
 import { flattenPages } from '@somesay/shared';
@@ -22,6 +24,8 @@ export const CreatorRankingsSection = () => {
     void query.fetchNextPage();
   });
 
+  const fadeIn = useFadeInAfterPending(query.isPending);
+
   const renderCreators = () => {
     if (query.isPending) return <CreatorRankingSkeleton />;
 
@@ -39,7 +43,7 @@ export const CreatorRankingsSection = () => {
     }
 
     return (
-      <div className="flex flex-col gap-6 pt-6">
+      <div className={cn('flex flex-col gap-6 pt-6', fadeIn)}>
         <ol className="flex flex-col gap-8 px-4">
           {creators.map((creator) => (
             <li key={creator.creatorId} className="w-full list-none">
@@ -47,6 +51,15 @@ export const CreatorRankingsSection = () => {
             </li>
           ))}
         </ol>
+
+        {/* 더보기 추가 로딩은 목록 하단에 1행만 (가이드 6-5) */}
+        {query.isFetchingNextPage && (
+          <CreatorRankingSkeleton
+            count={1}
+            startRanking={creators.length + 1}
+            className="py-0"
+          />
+        )}
 
         {/* 다음 페이지 오류에는 재시도, 정상 상태에는 더보기를 표시합니다. */}
         {query.isFetchNextPageError ? (

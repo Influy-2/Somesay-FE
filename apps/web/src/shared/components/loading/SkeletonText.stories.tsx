@@ -50,6 +50,11 @@ export const ShortText: Story = {
   args: { typo: 'caption1-m', className: 'w-12' },
 };
 
+/** 별점·리뷰 수·아바타가 섞인 줄은 바 하나, 높이 14px (가이드 6-3) */
+export const MetaRow: Story = {
+  args: { typo: 'body1-sb', kind: 'metaRow', className: 'w-28' },
+};
+
 /** 실제 텍스트 옆에 두고 줄 높이·세로 위치가 맞는지 확인한다 */
 export const ComparedWithText: Story = {
   render: function Render() {

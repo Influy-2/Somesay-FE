@@ -8,6 +8,8 @@ import {
 } from '@/shared/components';
 import { useFetchHomeCreatorRanking, useMySkinProfile } from '@/shared/hooks';
 import { QuestionIcon } from '@/shared/icons';
+import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
+import cn from '@/utils/cn';
 import { CreatorRankingSectionSkeleton } from './CreatorRankingSectionSkeleton';
 
 const CREATOR_RANKING_TOOLTIP_ID = 'creator-ranking-guide';
@@ -15,6 +17,7 @@ const CREATOR_RANKING_TOOLTIP_DURATION_MS = 5000;
 
 export const CreatorRankingSection = () => {
   const { data: creatorRankingData, isPending } = useFetchHomeCreatorRanking();
+  const fadeIn = useFadeInAfterPending(isPending);
   const { isMyAge, isMySkinTypeId } = useMySkinProfile();
   const [isTooltipVisible, setIsTooltipVisible] = useState(true);
   const [tooltipArrowOffset, setTooltipArrowOffset] = useState(0);
@@ -109,7 +112,12 @@ export const CreatorRankingSection = () => {
         {isPending ? (
           <CreatorRankingSectionSkeleton />
         ) : (
-          <ol className="flex flex-col items-start gap-6 self-stretch py-0">
+          <ol
+            className={cn(
+              'flex flex-col items-start gap-6 self-stretch py-0',
+              fadeIn
+            )}
+          >
             {creatorRankingData?.map((creator) => (
               <CreatorRankingUpDownRow
                 {...creator}

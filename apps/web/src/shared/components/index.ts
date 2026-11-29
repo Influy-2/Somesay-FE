@@ -26,7 +26,6 @@ export { ProductCardThumbnail } from './thumbnail/ProductCardThumbnail';
 export { LoadingImage } from './image/LoadingImage';
 
 /* loading */
-export { LoadingBlock } from './loading/LoadingBlock';
 export { Skeleton } from './loading/Skeleton';
 export { SkeletonText } from './loading/SkeletonText';
 export { Spinner } from './loading/Spinner';

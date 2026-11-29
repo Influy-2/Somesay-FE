@@ -41,7 +41,7 @@ description: Figma 디자인을 Somesay React 컴포넌트로 구현할 때 사�
 | 상품 카드 | `BasicProductCard` `ProductRankingCard` `HomeProductRankingCard` `SearchResultProductCard` 등        |
 | 칩        | `ChipBasic` `ChipLarge` `ChipAgreement`                                                              |
 | 입력      | `InputField` `TextArea` `CharacterCountInput` `EmailInput`                                           |
-| 로딩      | `LoadingBlock` (스켈레톤 원자)                                                                       |
+| 로딩      | `Skeleton` `SkeletonText` (스켈레톤 원자) · `Spinner`                                                |
 | 탭        | `TabBar` `TabItem` `FilterGroupTab` `HorizontalCategoriesTab`                                        |
 
 디자인이 살짝 다르다는 이유로 비슷한 컴포넌트를 새로 만들지 않는다. 기존 것에 variant를 더할지 먼저 묻는다.

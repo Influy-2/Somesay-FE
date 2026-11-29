@@ -12,6 +12,7 @@ export const CreatorRankingSectionSkeleton = () => (
     {Array.from({ length: CREATOR_RANKING_SKELETON_COUNT }).map((_, index) => (
       <CreatorRankingUpDownRowSkeleton
         key={`creator-ranking-skeleton-${index}`}
+        ranking={index + 1}
       />
     ))}
   </ol>

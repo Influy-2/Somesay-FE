@@ -11,6 +11,8 @@ import {
   useFetchProductsRanking,
   useProductWish,
 } from '@/shared/hooks';
+import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
+import cn from '@/utils/cn';
 import { ProductRankingSkeleton } from './ProductRankingSkeleton';
 import { RankingFeedback } from './RankingFeedback';
 import { flattenPages } from '@somesay/shared';
@@ -56,6 +58,8 @@ export const ProductRankingsSection = () => {
     void query.fetchNextPage();
   });
 
+  const fadeIn = useFadeInAfterPending(query.isPending);
+
   const renderProducts = () => {
     if (query.isPending) return <ProductRankingSkeleton />;
 
@@ -73,7 +77,10 @@ export const ProductRankingsSection = () => {
     }
 
     return (
-      <div data-feature={['F-0017', 'F-0019']} className="flex flex-col gap-6">
+      <div
+        data-feature={['F-0017', 'F-0019']}
+        className={cn('flex flex-col gap-6', fadeIn)}
+      >
         <ol className="grid grid-cols-2 gap-y-6">
           {products.map((product, index) => (
             <li key={product.productId} className="min-w-0 list-none">
@@ -90,6 +97,14 @@ export const ProductRankingsSection = () => {
             </li>
           ))}
         </ol>
+
+        {/* 더보기 추가 로딩은 목록 하단에 1행만 (가이드 6-5) */}
+        {query.isFetchingNextPage && (
+          <ProductRankingSkeleton
+            count={2}
+            startRanking={products.length + 1}
+          />
+        )}
 
         {/* 다음 페이지 오류에는 재시도, 정상 상태에는 더보기를 표시합니다. */}
         {query.isFetchNextPageError ? (
