@@ -102,7 +102,8 @@ export const OnboardingProductSelection = ({
       cta={{
         label: ctaLabel,
         onClick: moveToNextStep,
-        disabled: !canProceed || isPending,
+        disabled: !canProceed,
+        isLoading: isPending,
         showPrevious: true,
       }}
     >
