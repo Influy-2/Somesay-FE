@@ -29,8 +29,42 @@
   }
 }
 
+/* 스켈레톤 shimmer — 하이라이트가 오른쪽에서 왼쪽으로 지나간다 */
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 버튼 스피너 — 꽃잎 8개라 45°씩 끊어 돌린다 */
+@keyframes spinner-step {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @theme {
   --animate-snackbar-out: snackbar-out 0.3s ease-in forwards;
+  --animate-fade-in: fade-in 350ms ease both;
+  --animate-spinner: spinner-step 800ms steps(8) infinite;
+
+  /* 스켈레톤 — 블루 계열 카드 안에서만 card 색을 쓴다 */
+  --color-skeleton-base: #edf0f4;
+  --color-skeleton-highlight: #f7f9fb;
+  --color-skeleton-card-base: #e1ecf8;
+  --color-skeleton-card-highlight: #eef5fc;
   /* Main color */
 
   /* Sub color */
@@ -200,6 +234,44 @@
   @media (prefers-reduced-motion: reduce) {
     .animate-chip-pop {
       animation: none;
+    }
+  }
+
+  /* 톤마다 그라디언트 색만 바꿔 끼우도록 변수로 둔다 */
+  .skeleton-shimmer {
+    background-image: linear-gradient(
+      90deg,
+      var(--skeleton-from) 0%,
+      var(--skeleton-via) 40%,
+      var(--skeleton-from) 80%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1200ms ease-in-out infinite;
+  }
+
+  .skeleton-tone-default {
+    --skeleton-from: var(--color-skeleton-base);
+    --skeleton-via: var(--color-skeleton-highlight);
+  }
+
+  .skeleton-tone-card {
+    --skeleton-from: var(--color-skeleton-card-base);
+    --skeleton-via: var(--color-skeleton-card-highlight);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton-shimmer {
+      animation: none;
+      background: var(--skeleton-from);
+    }
+
+    .animate-fade-in {
+      animation: none;
+    }
+
+    /* 멈춰 있으면 진행 중임을 알 수 없어 느리게라도 돌린다 */
+    .animate-spinner {
+      animation-duration: 2400ms;
     }
   }
 }

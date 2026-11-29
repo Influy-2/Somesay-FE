@@ -27,6 +27,10 @@ export { LoadingImage } from './image/LoadingImage';
 
 /* loading */
 export { LoadingBlock } from './loading/LoadingBlock';
+export { Skeleton } from './loading/Skeleton';
+export { SkeletonText } from './loading/SkeletonText';
+export { Spinner } from './loading/Spinner';
+export type { SkeletonTone, TypoToken } from './loading/skeleton.constants';
 
 /* profile */
 export { BasicCreatorProfile } from './profile/BasicCreatorProfile';
