@@ -42,6 +42,7 @@ export { EvaluatedCreatorItemVertical } from './profile/EvaluatedCreatorItemVert
 export { EvaluatedCreatorItemHorizontal } from './profile/EvaluatedCreatorItemHorizontal';
 export { ConsumerReviewProfile } from './profile/ConsumerReviewProfile';
 export { ProfileNoImage } from './profile/ProfileNoImage';
+export { getTrustScoreLabel } from './profile/trustScore.utils';
 
 /* buttons */
 export { HeartButton } from './buttons/HeartButton';

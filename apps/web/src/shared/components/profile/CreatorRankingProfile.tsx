@@ -3,6 +3,7 @@
 import { YoutubeIcon } from '@/shared/icons';
 import { ChipBasic } from '../chips/ChipBasic';
 import { formatSubscriberCount, getSkinTypeLabels } from '@somesay/shared';
+import { getTrustScoreText } from './trustScore.utils';
 
 export interface CreatorRankingProfileProps {
   ranking: number | null;
@@ -61,7 +62,9 @@ export const CreatorRankingProfile = ({
         <div className="flex w-full items-center justify-between">
           <dl className="flex items-center gap-1">
             <dt className="caption1-m text-grey07">신뢰도</dt>
-            <dd className="caption1-b text-grey07">{trustScore}점</dd>
+            <dd className="caption1-b text-grey07">
+              {getTrustScoreText(trustScore)}
+            </dd>
           </dl>
           <div
             className="flex gap-1"
