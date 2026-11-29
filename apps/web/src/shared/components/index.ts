@@ -89,6 +89,7 @@ export { BasicProductCard } from './productCard/BasicProductCard';
 export { BasicProductCardSkeleton } from './productCard/BasicProductCardSkeleton';
 export { HomeProductRankingCard } from './productCard/HomeProductRankingCard';
 export { HomeProductRankingCardSkeleton } from './productCard/HomeProductRankingCardSkeleton';
+export { SearchResultProductCardSkeleton } from './productCard/SearchResultProductCardSkeleton';
 export { ProductRankingCard } from './productCard/ProductRankingCard';
 export { SearchResultProductCard } from './productCard/SearchResultProductCard';
 export { HorizontalScrollProductCard } from './productCard/HorizontalScrollProductCard';

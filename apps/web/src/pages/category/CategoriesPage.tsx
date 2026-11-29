@@ -2,9 +2,12 @@ import {
   CATEGORY_BANNER,
   CategoryAccordion,
   CategoryBanner,
+  CategoryListSkeleton,
 } from '@/features/category';
 import { PageHeader } from '@/shared/components';
 import { useFetchCategories } from '@/shared/hooks';
+import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
+import cn from '@/utils/cn';
 
 export const CategoriesPage = () => {
   const {
@@ -12,15 +15,11 @@ export const CategoriesPage = () => {
     isPending,
     isError,
   } = useFetchCategories({ throwOnError: false });
+  const fadeIn = useFadeInAfterPending(isPending);
 
   const renderCategoryList = () => {
-    // TODO: CategoryListSkeleton으로 교체
     if (isPending) {
-      return (
-        <p role="status" className="body2-m text-grey06 px-4">
-          로딩중...
-        </p>
-      );
+      return <CategoryListSkeleton />;
     }
 
     // TODO: 재시도 버튼이 있는 에러 안내 UI로 교체
@@ -33,7 +32,7 @@ export const CategoriesPage = () => {
     }
 
     return (
-      <ul aria-label="카테고리 목록" className="flex flex-col">
+      <ul aria-label="카테고리 목록" className={cn('flex flex-col', fadeIn)}>
         {categoryGroups.map((category) => (
           <CategoryAccordion
             key={category.mainCategoryId}

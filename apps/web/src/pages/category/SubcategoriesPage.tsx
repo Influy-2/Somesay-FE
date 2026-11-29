@@ -4,6 +4,9 @@ import {
   SUBCATEGORY_SORT_OPTIONS,
   SubcategoryLoadMore,
   SubcategoryProductList,
+  SubcategoryProductListSkeleton,
+  SubcategorySortBarSkeleton,
+  SubcategoryTabSkeleton,
   useSubcategoryProducts,
 } from '@/features/category';
 import {
@@ -54,13 +57,38 @@ export const SubcategoriesPage = () => {
     setIsFilterOpen(true);
   };
 
+  // 필터는 데이터 없이 동작해 카테고리 로딩 중에도 그대로 둡니다 (가이드 6-7).
+  const filterRow = (
+    <div className="border-grey02 flex gap-3 border-y px-4 py-3.5">
+      <SearchFilter
+        placeholder="피부타입"
+        selectedLabel={selectedFilters.skinType}
+        onClick={() => openFilter('skinType')}
+      />
+      <SearchFilter
+        placeholder="기대효과"
+        selectedLabel={selectedFilters.effect}
+        onClick={() => openFilter('effect')}
+      />
+    </div>
+  );
+
+  const sortLabel =
+    SUBCATEGORY_SORT_OPTIONS.find(
+      ({ value }) => value === sortProps.currentSortValue
+    )?.label ?? '';
+
   const renderContent = () => {
-    // TODO: 카테고리 헤더·탭 스켈레톤으로 교체
     if (isValidCategoryId && isCategoryPending) {
       return (
-        <p role="status" className="body2-m text-grey06 px-4 py-16 text-center">
-          카테고리를 불러오는 중이에요.
-        </p>
+        <div role="status" aria-busy="true" aria-label="카테고리를 불러오는 중">
+          <SubcategoryTabSkeleton />
+          {filterRow}
+          <div className="pb-2.5">
+            <SubcategorySortBarSkeleton sortLabel={sortLabel} />
+          </div>
+          <SubcategoryProductListSkeleton />
+        </div>
       );
     }
 
@@ -89,35 +117,12 @@ export const SubcategoriesPage = () => {
             ariaLabel={`${category.mainCategoryName} 소분류 카테고리`}
           />
         </div>
-        <div className="border-grey02 flex gap-3 border-y px-4 py-3.5">
-          <SearchFilter
-            placeholder="피부타입"
-            selectedLabel={selectedFilters.skinType}
-            onClick={() => openFilter('skinType')}
-          />
-          <SearchFilter
-            placeholder="기대효과"
-            selectedLabel={selectedFilters.effect}
-            onClick={() => openFilter('effect')}
-          />
-        </div>
+        {filterRow}
         <div className="pb-2.5">
           <SortBar sortOptions={SUBCATEGORY_SORT_OPTIONS} {...sortProps} />
         </div>
         <SubcategoryProductList {...listProps} />
         <SubcategoryLoadMore {...loadMoreProps} />
-        <SearchFilterBottomSheet
-          isOpen={isFilterOpen}
-          onClose={() => setIsFilterOpen(false)}
-          selectedFilters={selectedFilters}
-          activeCategory={activeFilterGroup}
-          onCategoryChange={setActiveFilterGroup}
-          onSubmit={setSelectedFilters}
-          onReset={() => setSelectedFilters(EMPTY_FILTERS)}
-          visibleCategories={['skinType', 'effect']}
-          draftFilters={draftFilters}
-          onDraftFiltersChange={setDraftFilters}
-        />
       </>
     );
   };
@@ -148,6 +153,19 @@ export const SubcategoriesPage = () => {
         ]}
       />
       {renderContent()}
+      {/* 카테고리 로딩 중에도 필터를 열 수 있도록 분기 밖에 둡니다. */}
+      <SearchFilterBottomSheet
+        isOpen={isFilterOpen}
+        onClose={() => setIsFilterOpen(false)}
+        selectedFilters={selectedFilters}
+        activeCategory={activeFilterGroup}
+        onCategoryChange={setActiveFilterGroup}
+        onSubmit={setSelectedFilters}
+        onReset={() => setSelectedFilters(EMPTY_FILTERS)}
+        visibleCategories={['skinType', 'effect']}
+        draftFilters={draftFilters}
+        onDraftFiltersChange={setDraftFilters}
+      />
     </div>
   );
 };
