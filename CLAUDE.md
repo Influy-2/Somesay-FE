@@ -119,6 +119,7 @@ node apps/web/scripts/feature-impact.mjs [base]           # 변경이 닿는 기
 | -------------------- | --------------------------------------------- |
 | `api-integration`    | API를 연동하거나 백엔드 스펙 변경을 반영할 때 |
 | `figma-to-component` | Figma 디자인을 컴포넌트로 구현할 때           |
+| `skeleton`           | 서버 데이터를 기다리는 로딩 UI를 만들 때      |
 | `storybook`          | 공용 컴포넌트의 스토리를 쓸 때                |
 | `write-pr`           | PR 본문 초안을 쓸 때 (팀웹 진행 주석 포함)    |
 

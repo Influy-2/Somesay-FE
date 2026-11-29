@@ -65,7 +65,7 @@ description: Figma 디자인을 Somesay React 컴포넌트로 구현할 때 사�
 
 Figma에는 보통 성공 상태만 있다. 아래를 계획 단계에서 확인한다.
 
-- **로딩** — 목록·카드면 `{대상}Skeleton.tsx`가 필요한가
+- **로딩** — 목록·카드면 `{대상}Skeleton.tsx`가 필요한가 (만들 때는 `skeleton` 스킬)
 - **빈 상태** — `{대상}EmptyState.tsx`
 - **긴 텍스트** — 상품명·닉네임이 넘칠 때 줄임 처리
 - **비활성** — 버튼이 언제 `disabled`인가 (`features.md`에 조건이 있는 경우가 많다)
