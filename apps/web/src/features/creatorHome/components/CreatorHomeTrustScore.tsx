@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { QuestionIcon } from '@/shared/icons';
 import { MainArrowIcon } from '@/shared/icons';
-import { getTrustScoreLabel } from '@/shared/components';
+import { formatTrustScore } from '@/shared/components';
 import type { CreatorDetailResponse } from '@somesay/shared';
 
 type CreatorHomeTrustScoreProps = Pick<
@@ -68,10 +68,10 @@ export const CreatorHomeTrustScore = ({
               )}
             </div>
           </div>
-          <div
-            className="flex items-end gap-0.5"
-            aria-label={getTrustScoreLabel(creatorTrustScore)}
-          >
+          <div className="flex items-end gap-0.5">
+            <span className="sr-only">
+              {formatTrustScore(creatorTrustScore) ?? '정보 없음'}
+            </span>
             {/* 숫자와 '점'의 크기가 달라 화면은 나눠 그리고, 읽기는 aria-label 로 합칩니다. */}
             <span
               className="font-pretendard text-[2rem] leading-[124%] font-normal text-[#17171B]"

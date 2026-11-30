@@ -51,7 +51,7 @@ export const CreatorRankingProfile = ({
           <span className="body1-sb">{nickname}</span>
           <div
             className="flex items-center gap-0.5"
-            aria-label={`유튜브 구독자 수 ${subscriberNum}`}
+            aria-label={`유튜브 구독자 수 ${formatSubscriberCount(subscriberNum)}`}
           >
             <YoutubeIcon className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="caption2-m" aria-hidden="true">
