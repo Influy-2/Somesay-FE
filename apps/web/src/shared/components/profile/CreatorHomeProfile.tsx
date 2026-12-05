@@ -52,7 +52,7 @@ export const CreatorHomeProfile = ({
   return (
     <div
       className="flex w-full items-center gap-2"
-      aria-label={`크리에이터: ${creatorName}, 유튜브 구독자 ${creatorSubscriberNum}만, ${ageLabel}, ${skinTypeLabel}`}
+      aria-label={`크리에이터: ${creatorName}, 유튜브 구독자 ${formatSubscriberCount(creatorSubscriberNum)}, ${ageLabel}, ${skinTypeLabel}`}
     >
       {/* 프로필 사진 */}
       <div

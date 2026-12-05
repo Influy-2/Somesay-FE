@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { QuestionIcon } from '@/shared/icons';
 import { MainArrowIcon } from '@/shared/icons';
+import { formatTrustScore } from '@/shared/components';
 import type { CreatorDetailResponse } from '@somesay/shared';
 
 type CreatorHomeTrustScoreProps = Pick<
@@ -68,10 +69,22 @@ export const CreatorHomeTrustScore = ({
             </div>
           </div>
           <div className="flex items-end gap-0.5">
-            <span className="font-pretendard text-[2rem] leading-[124%] font-normal text-[#17171B]">
-              {creatorTrustScore}
+            <span className="sr-only">
+              {formatTrustScore(creatorTrustScore) ?? '정보 없음'}
             </span>
-            <span className="body2-m text-grey08">점</span>
+            {/* 숫자와 '점'의 크기가 달라 화면은 나눠 그리고, 읽기는 aria-label 로 합칩니다. */}
+            <span
+              className="font-pretendard text-[2rem] leading-[124%] font-normal text-[#17171B]"
+              aria-hidden="true"
+            >
+              {/* 타입상 불필요해 보여도 운영 null 방어라 지우지 않습니다. (trustScore.utils 와 같은 반올림) */}
+              {creatorTrustScore == null ? '-' : creatorTrustScore.toFixed(0)}
+            </span>
+            {creatorTrustScore != null && (
+              <span className="body2-m text-grey08" aria-hidden="true">
+                점
+              </span>
+            )}
           </div>
         </div>
 
