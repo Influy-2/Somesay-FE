@@ -91,7 +91,7 @@ export const ProductRankingsSection = () => {
         data-feature={['F-0017', 'F-0019']}
         className={cn('flex flex-col gap-6', fadeIn)}
       >
-        <ol className="grid grid-cols-2 gap-y-6">
+        <ol className="grid grid-cols-2 gap-x-1 gap-y-6">
           {products.map((product, index) => (
             <li key={product.productId} className="min-w-0 list-none">
               <ProductRankingCard

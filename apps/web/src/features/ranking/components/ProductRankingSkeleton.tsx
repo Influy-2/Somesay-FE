@@ -18,7 +18,7 @@ export const ProductRankingSkeleton = ({
   count = PRODUCT_RANKING_LOADING_COUNT,
   startRanking = 1,
 }: ProductRankingSkeletonProps) => (
-  <ol aria-hidden="true" className="grid grid-cols-2 gap-y-6">
+  <ol aria-hidden="true" className="grid grid-cols-2 gap-x-1 gap-y-6">
     {Array.from({ length: count }).map((_, index) => (
       <li key={`product-ranking-loading-${index}`} className="min-w-0">
         <ProductRankingCardSkeleton ranking={startRanking + index} />
