@@ -1,19 +1,19 @@
-// Profile/브랜드
+// 컴포넌트 Profile/BrandLink — 상품 상세에서만 써서 feature에 둔다
 import { Link } from 'react-router';
 import { ArrowMain24Icon } from '@/shared/icons';
 import { PATH } from '@/routes/path';
 
-export interface BrandProfileProps {
+interface BrandLinkProfileProps {
   brandName: string;
   brandLogoImgUrl: string | null;
   brandId: number;
 }
 
-export const BrandProfile = ({
+export const BrandLinkProfile = ({
   brandName,
   brandId,
   brandLogoImgUrl,
-}: BrandProfileProps) => {
+}: BrandLinkProfileProps) => {
   return (
     <div className="border-grey02 flex items-center justify-between border-b px-4 py-5">
       <div className="flex items-center gap-1.5">

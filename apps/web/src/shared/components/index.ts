@@ -34,7 +34,6 @@ export type { SkeletonTone, TypoToken } from './loading/skeleton.constants';
 /* profile */
 export { DefaultProfile } from './profile/DefaultProfile';
 export { DefaultProfileSkeleton } from './profile/DefaultProfileSkeleton';
-export { BrandProfile } from './profile/BrandProfile';
 export { CreatorRankingProfile } from './profile/CreatorRankingProfile';
 export { CreatorRankingProfileSkeleton } from './profile/CreatorRankingProfileSkeleton';
 export { CreatorHomeProfile } from './profile/CreatorHomeProfile';

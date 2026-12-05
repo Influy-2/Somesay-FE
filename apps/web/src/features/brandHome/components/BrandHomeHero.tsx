@@ -61,10 +61,7 @@ export const BrandHomeHero = ({ brand, onBack }: BrandHomeHeroProps) => {
           />
         )}
         <div className="flex min-w-0 flex-col gap-1.5 text-white">
-          <h1
-            id="brand-home-title"
-            className="text-xl leading-[150%] font-semibold"
-          >
+          <h1 id="brand-home-title" className="headline4">
             {brand.brandName}
           </h1>
           <div
