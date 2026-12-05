@@ -17,6 +17,10 @@ export { DropdownFilter } from './filter/DropdownFilter';
 export { ChipAgreement } from './chips/ChipAgreement';
 export { AgreementTag } from './chips/AgreementTag';
 
+/* box */
+export { AgreeRatioBox } from './box/AgreeRatioBox';
+export { SkinTypeBox } from './box/SkinTypeBox';
+
 /* thumbnail */
 export { ProductCardThumbnail } from './thumbnail/ProductCardThumbnail';
 

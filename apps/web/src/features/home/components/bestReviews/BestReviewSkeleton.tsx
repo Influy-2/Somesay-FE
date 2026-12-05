@@ -45,12 +45,12 @@ export const BestReviewSkeleton = () => (
         </div>
       </div>
 
-      {/* 공감 요약 — SummaryBox 컨테이너 유지 */}
+      {/* 공감 요약 — AgreeRatioBox·SkinTypeBox는 내용 높이라 2줄일 때 높이(5.375rem)로 자리를 잡습니다 */}
       <div className="flex items-start gap-2 self-stretch">
         {Array.from({ length: 2 }).map((_, index) => (
           <div
             key={`best-review-summary-skeleton-${index}`}
-            className="border-grey03 bg-grey01 flex h-[5.375rem] w-full items-start border p-5"
+            className="border-grey03 bg-grey01 flex h-[5.375rem] w-full items-start rounded-2xl border p-5"
           >
             <SkeletonText typo="body2-m" lines={2} />
           </div>

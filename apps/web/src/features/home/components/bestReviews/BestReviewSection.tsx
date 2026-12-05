@@ -1,7 +1,11 @@
 import { Link } from 'react-router';
 
-import { ProductCardThumbnail, CreatorReviewCard } from '@/shared/components';
-import { SummaryBox } from './SummaryBox';
+import {
+  ProductCardThumbnail,
+  CreatorReviewCard,
+  AgreeRatioBox,
+  SkinTypeBox,
+} from '@/shared/components';
 import { useCarousel } from '@/shared/hooks/useCarousel';
 import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 import cn from '@/utils/cn';
@@ -102,16 +106,10 @@ export const BestReviewSection = () => {
                     highlightedLabels={skinTypeName ? [skinTypeName] : []}
                   />
                 </Link>
-                <div className="flex items-start gap-2 self-stretch">
-                  <SummaryBox
-                    boldText={String(item.reviewAgreeRatio.toFixed(1)) + '%'}
-                    plainText=" 의 사용자가 공감했어요"
-                  />
-                  <SummaryBox
-                    boldText={item.reviewMostAgreedSkinTypes
-                      .map(({ skinTypeName }) => skinTypeName)
-                      .join(', ')}
-                    plainText=" 사용자가 가장 많이 공감했어요"
+                <div className="flex items-stretch gap-2 self-stretch">
+                  <AgreeRatioBox reviewAgreeRatio={item.reviewAgreeRatio} />
+                  <SkinTypeBox
+                    reviewMostAgreedSkinTypes={item.reviewMostAgreedSkinTypes}
                   />
                 </div>
               </div>
