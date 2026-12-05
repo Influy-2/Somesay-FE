@@ -6,11 +6,11 @@ import {
   SubcategoryProductList,
   SubcategoryProductListSkeleton,
   SubcategorySortBarSkeleton,
-  SubcategoryTabSkeleton,
   useSubcategoryProducts,
 } from '@/features/category';
 import {
   HorizontalCategoriesTab,
+  HorizontalCategoriesTabSkeleton,
   PageHeader,
   DropdownFilter,
   SortBar,
@@ -83,7 +83,10 @@ export const SubcategoriesPage = () => {
       // 필터 행은 로딩 중에도 눌러야 해 status를 탭 골격에만 두고 나머지는 골격으로만 그립니다.
       return (
         <>
-          <SubcategoryTabSkeleton />
+          <HorizontalCategoriesTabSkeleton
+            ariaLabel="소분류 카테고리를 불러오는 중"
+            className="px-4 pt-5 pb-3.5"
+          />
           {filterRow}
           <div className="pb-2.5">
             <SubcategorySortBarSkeleton sortLabel={sortLabel} />

@@ -89,6 +89,7 @@ export { CarouselIndicator } from './indicator/CarouselIndicator';
 
 /* category */
 export { HorizontalCategoriesTab } from './category/HorizontalCategoriesTab';
+export { HorizontalCategoriesTabSkeleton } from './category/HorizontalCategoriesTabSkeleton';
 
 /* product card */
 export { AvatarStack } from './productCard/AvatarStack';

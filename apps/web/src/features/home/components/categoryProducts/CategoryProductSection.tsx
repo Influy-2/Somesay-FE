@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { PATH } from '@/routes/path';
 import { HorizontalCategoriesTab } from '@/shared/components/category/HorizontalCategoriesTab';
-import { BasicProductCard, MoreButton } from '@/shared/components';
+import {
+  BasicProductCard,
+  HorizontalCategoriesTabSkeleton,
+  MoreButton,
+} from '@/shared/components';
 import {
   useFetchCategories,
   useFetchHomeProductList,
@@ -11,7 +15,6 @@ import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 import cn from '@/utils/cn';
 import { CategoryProductEmptyState } from './CategoryProductEmptyState';
 import { CategoryProductSkeleton } from './CategoryProductSkeleton';
-import { CategoryTabSkeleton } from './CategoryTabSkeleton';
 
 const ALL_CATEGORY = { id: 0, label: '전체' };
 
@@ -58,7 +61,7 @@ export const CategoryProductSection = () => {
       {/* 카테고리 탭 + 상품 그리드 */}
       <div className="flex flex-col gap-5">
         {isCategoryPending ? (
-          <CategoryTabSkeleton />
+          <HorizontalCategoriesTabSkeleton ariaLabel="카테고리를 불러오는 중" />
         ) : (
           <HorizontalCategoriesTab
             categories={categories}
