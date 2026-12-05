@@ -21,12 +21,15 @@ export const EvaluatedProductItemVertical = ({
     <button
       type="button"
       onClick={() => onClick(productId)}
-      className="flex flex-col items-center gap-2"
+      className={cn(
+        'flex flex-col items-center gap-2',
+        !isSelected && 'opacity-50'
+      )}
     >
       <div
         className={cn(
           'size-15 overflow-hidden rounded-full',
-          isSelected ? 'border-[1.8px] border-black' : 'opacity-50'
+          isSelected && 'border-[1.8px] border-black'
         )}
       >
         {productImgUrl && (

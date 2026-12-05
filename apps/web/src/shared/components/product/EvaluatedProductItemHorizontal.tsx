@@ -35,7 +35,7 @@ export const EvaluatedProductItemHorizontal = ({
           />
         )}
       </div>
-      <div className="body2-m flex flex-col gap-1">
+      <div className="body2-m flex min-w-0 flex-1 flex-col gap-1">
         <span>{brandName}</span>
         <span className="line-clamp-1">{productName}</span>
       </div>

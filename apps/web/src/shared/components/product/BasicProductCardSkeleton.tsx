@@ -7,7 +7,7 @@ import { SkeletonText } from '../loading/SkeletonText';
  */
 export const BasicProductCardSkeleton = () => (
   <div className="flex flex-1 shrink-0 flex-col items-start">
-    <Skeleton className="h-50 w-full rounded-none" />
+    <Skeleton className="h-50 w-full rounded-xl" />
     <div className="flex w-full flex-col gap-1 pt-2">
       {/* 브랜드 · 상품명 · 가격 · 별점 줄 — 너비는 Figma 상품랭킹 스켈레톤 기준 */}
       <SkeletonText typo="body2-m" className="w-9" />

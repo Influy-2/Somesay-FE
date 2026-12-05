@@ -29,12 +29,12 @@ export const SearchResultProductCard = ({
 
   return (
     <article
-      className="border-grey02 relative mx-4 flex flex-col gap-5 border-b pb-6"
+      className="border-grey03 relative mx-4 flex flex-col gap-5 border-b pb-6"
       aria-label={`${product.brandName} ${product.productName}, ${formatPrice(product.productPrice)}, 별점 ${formatRating(product.productAvgRating)}점`}
     >
       <div className="flex gap-3">
         {/* 이미지 */}
-        <div className="border-grey02 bg-grey01 relative h-[117.5px] w-26 shrink-0 overflow-hidden border-[0.7px]">
+        <div className="border-grey02 bg-grey01 relative aspect-39/44 w-26 shrink-0 overflow-hidden rounded-lg border">
           {product.productImgUrl && (
             <img
               src={product.productImgUrl}
@@ -55,14 +55,12 @@ export const SearchResultProductCard = ({
         <div className="flex min-w-0 flex-1 flex-col justify-center">
           <div className="flex flex-col gap-1">
             <div className="flex flex-col gap-1">
-              <span className="body2-m leading-[155%] text-black">
-                {product.brandName}
-              </span>
-              <span className="body2-m line-clamp-2 leading-[155%] text-black">
+              <span className="body2-m text-black">{product.brandName}</span>
+              <span className="body2-m line-clamp-2 text-black">
                 {product.productName}
               </span>
             </div>
-            <span className="body2-m leading-[155%] text-black">
+            <span className="body2-m text-black">
               {formatPrice(product.productPrice)}
             </span>
             <div className="flex items-center gap-1">
@@ -70,7 +68,7 @@ export const SearchResultProductCard = ({
               <StarScore rating={product.productAvgRating} />
               {/* 리뷰수 */}
               <span
-                className="body2-m leading-[155%]"
+                className="body2-m"
                 aria-label={`리뷰 ${formattedReviewCount}개`}
               >
                 ({formattedReviewCount})
@@ -86,7 +84,7 @@ export const SearchResultProductCard = ({
 
       {/* 리뷰 한 줄 요약 */}
       {product.productShortSummary && (
-        <p className="body2-sb text-grey09">{product.productShortSummary}</p>
+        <p className="body2-sb text-black">{product.productShortSummary}</p>
       )}
 
       {/* 칩 영역 (잘 맞는 타입, 기대 효과) */}

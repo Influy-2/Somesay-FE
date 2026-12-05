@@ -1,6 +1,6 @@
 // Review/Search Results 컴포넌트
 import { BasicCreatorProfile } from '../profile/BasicCreatorProfile';
-import { ReviewProductLink } from '../product/ReviewProductLink';
+import { ReviewItem } from '../product/ReviewItem';
 import { StarRating } from '../rating/StarRating';
 import type { ReviewSearchItemResponse } from '@somesay/shared';
 
@@ -41,7 +41,7 @@ export const SearchResultReviewCard = ({
         </div>
 
         {/* 연결 상품 */}
-        <ReviewProductLink product={review} showArrow={true} />
+        <ReviewItem product={review} />
       </div>
     </article>
   );

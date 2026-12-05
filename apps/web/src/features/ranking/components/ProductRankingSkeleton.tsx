@@ -25,9 +25,9 @@ export const ProductRankingSkeleton = ({
         className="flex min-w-0 flex-col gap-2"
       >
         <div className="relative aspect-39/44 w-full">
-          <Skeleton className="size-full rounded-none" />
+          <Skeleton className="size-full rounded-xl" />
           {/* 순위는 목록 순서로 정해져 그대로 보여 줍니다 (가이드 6-6) */}
-          <span className="body2-m absolute top-0 left-0 flex size-8 items-center justify-center bg-black text-white">
+          <span className="body2-m border-grey02 absolute top-2 left-2 flex size-8 items-center justify-center rounded-lg border bg-black text-white">
             {startRanking + index}
           </span>
         </div>

@@ -104,7 +104,7 @@ export { ProductRankingCard } from './product/ProductRankingCard';
 export { SearchResultProductCard } from './product/SearchResultProductCard';
 export { HorizontalScrollProductCard } from './product/HorizontalScrollProductCard';
 export { ProductCardThumbnail } from './product/ProductCardThumbnail';
-export { ReviewProductLink } from './product/ReviewProductLink';
+export { ReviewItem } from './product/ReviewItem';
 export { RemovableProductItem } from './product/RemovableProductItem';
 export { RadioProductItem } from './product/RadioProductItem';
 export { SelectedItem } from './product/SelectedItem';

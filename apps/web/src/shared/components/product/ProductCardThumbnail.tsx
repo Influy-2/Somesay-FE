@@ -1,12 +1,15 @@
-// 컴포넌트 Thumbnail/기본형
+// 컴포넌트 Product/Thumbnail — brandName이 없으면 SingleLineTitle 변형
 import { Link } from 'react-router';
 
-import { Star16Icon } from '@/shared/icons';
-import { PATH } from '@/routes/path';
-import { LoadingImage } from '../image/LoadingImage';
 import { formatRating, formatCount, formatPrice } from '@somesay/shared';
+
+import { PATH } from '@/routes/path';
+
+import { LoadingImage } from '../image/LoadingImage';
+import { StarScore } from '../rating/StarScore';
+
 interface ProductCardThumbnailProps {
-  brandName: string;
+  brandName?: string;
   productName: string;
   price: number | null;
   rating: number | null;
@@ -26,34 +29,29 @@ export const ProductCardThumbnail = ({
 }: ProductCardThumbnailProps) => {
   const formattedReviewCount =
     reviewCount === undefined ? undefined : formatCount(reviewCount);
-  const formattedRating = rating == null ? null : formatRating(rating, 2);
-  const ratingLabel =
-    formattedRating == null ? '' : `, 별점 ${formattedRating}점`;
+  const ratingLabel = rating == null ? '' : `, 별점 ${formatRating(rating)}점`;
   const reviewCountLabel =
     formattedReviewCount === undefined
       ? ''
       : `, 리뷰 ${formattedReviewCount}개`;
+  const title = brandName ? `${brandName} ${productName}` : productName;
+
   return (
     <div
-      className="border-grey03 relative flex w-full items-center overflow-hidden border bg-white p-5"
-      aria-label={`${brandName} ${productName}, ${formatPrice(price)}원${ratingLabel}${reviewCountLabel}`}
+      className="border-grey02 relative flex w-full items-center overflow-hidden rounded-2xl border bg-white p-5"
+      aria-label={`${title}, ${formatPrice(price)}${ratingLabel}${reviewCountLabel}`}
     >
       {/* 좌측 텍스트 */}
       <div
         className="body2-m relative flex w-1/2 shrink-0 flex-col gap-1 text-black"
         aria-hidden="true"
       >
-        <p className="truncate">{brandName} </p>
-        <p className="truncate tracking-[-0.014px]">{productName} </p>
+        {brandName && <p className="truncate">{brandName}</p>}
+        <p className="truncate">{productName}</p>
         <p className="truncate">{formatPrice(price)}</p>
         <div className="flex items-center gap-1">
           {/* 별점 */}
-          {formattedRating != null && (
-            <div className="flex items-center">
-              <Star16Icon className="text-primary-300" />
-              <span>{formattedRating}</span>
-            </div>
-          )}
+          {rating != null && <StarScore rating={rating} />}
           {formattedReviewCount !== undefined && (
             <span className="truncate">({formattedReviewCount})</span>
           )}
@@ -84,7 +82,7 @@ export const ProductCardThumbnail = ({
         <Link
           to={`${PATH.PRODUCT.BASE}/${productId}`}
           className="absolute inset-0 z-10"
-          aria-label={`${brandName} ${productName} 상세 보기`}
+          aria-label={`${title} 상세 보기`}
         />
       )}
     </div>

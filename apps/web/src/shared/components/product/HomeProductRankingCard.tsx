@@ -40,9 +40,9 @@ export const HomeProductRankingCard = ({
       aria-label={`${ranking}위 ${brandName} ${productName}, ${formatPrice(productPrice)}, 별점 ${formatRating(productAvgRating)}점, 리뷰 ${formattedReviewCount}개`}
     >
       {/* 이미지 영역 */}
-      <div className="relative h-[12.5rem] w-full overflow-hidden">
+      <div className="border-grey02 relative h-50 w-full overflow-hidden rounded-xl border">
         {/* 상품 이미지 */}
-        <div aria-hidden="true" className="border-grey02 h-full w-full border">
+        <div aria-hidden="true" className="size-full">
           {productImgUrl && productImgUrl.length > 0 && (
             <img
               src={productImgUrl}
@@ -55,7 +55,7 @@ export const HomeProductRankingCard = ({
         {/* 랭킹 배지 */}
         <div
           aria-hidden="true"
-          className="absolute top-0 left-0 flex size-8 items-center justify-center bg-black"
+          className="border-grey02 absolute top-2 left-2 flex size-8 items-center justify-center rounded-lg border bg-black"
         >
           <span className="body2-m text-white">{ranking}</span>
         </div>

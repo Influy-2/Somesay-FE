@@ -33,7 +33,7 @@ export const ProductRankingCard = ({
 
   return (
     <article className="relative flex min-w-0 flex-col items-start gap-2">
-      <div className="bg-grey01 border-grey02 relative aspect-39/44 w-full overflow-hidden border">
+      <div className="bg-grey01 border-grey02 relative aspect-39/44 w-full overflow-hidden rounded-xl border">
         {productImgUrl && (
           <img
             src={productImgUrl}
@@ -45,7 +45,7 @@ export const ProductRankingCard = ({
         )}
 
         <span
-          className="body2-m absolute top-0 left-0 flex size-8 items-center justify-center bg-black text-white"
+          className="body2-m border-grey02 absolute top-2 left-2 flex size-8 items-center justify-center rounded-lg border bg-black text-white"
           aria-hidden="true"
         >
           {ranking}

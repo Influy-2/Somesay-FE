@@ -73,7 +73,7 @@ export const ProductFitPage = () => {
       );
     }
     return (
-      <ul className="divide-grey02 divide-y">
+      <ul>
         {products.map((product) => (
           <RemovableProductItem
             key={product.productId}

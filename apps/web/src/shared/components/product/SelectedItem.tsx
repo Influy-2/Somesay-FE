@@ -20,7 +20,7 @@ export const SelectedItem = ({
   return (
     <div className="flex shrink-0 flex-col items-center">
       <div className="relative w-20">
-        <div className="bg-grey02 aspect-8/9 w-full overflow-hidden">
+        <div className="bg-grey02 border-grey02 aspect-39/44 w-full overflow-hidden rounded-lg border">
           {productImgUrl && (
             <img
               src={productImgUrl}
@@ -42,7 +42,7 @@ export const SelectedItem = ({
         </button>
       </div>
       <p className="caption1-m text-grey09 mt-2 line-clamp-2 w-20">
-        {`[${brandName}]${productName}`}
+        {`[${brandName}] ${productName}`}
       </p>
     </div>
   );

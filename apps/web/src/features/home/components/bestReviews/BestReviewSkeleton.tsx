@@ -16,7 +16,7 @@ export const BestReviewSkeleton = () => (
 
     <div className="flex w-full flex-col gap-2">
       {/* 상품 썸네일 — ProductCardThumbnail 컨테이너 유지 */}
-      <div className="border-grey03 relative flex w-full items-center overflow-hidden border bg-white p-5">
+      <div className="border-grey02 relative flex w-full items-center overflow-hidden rounded-2xl border bg-white p-5">
         <div className="flex w-1/2 shrink-0 flex-col gap-1">
           <SkeletonText typo="body2-m" className="w-9" />
           <SkeletonText typo="body2-m" />

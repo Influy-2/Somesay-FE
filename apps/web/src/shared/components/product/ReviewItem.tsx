@@ -1,16 +1,15 @@
-// product/리뷰용 컴포넌트
+// 컴포넌트 Product/ReviewItem — 리뷰 카드 안의 연결 상품
 import { Link } from 'react-router';
 import { formatPrice, type ProductPreviewCard } from '@somesay/shared';
 
-interface ReviewProductLinkProps {
+interface ReviewItemProps {
   product: Pick<
     ProductPreviewCard,
     'productId' | 'brandName' | 'productName' | 'productImgUrl' | 'productPrice'
   >;
-  showArrow?: boolean;
 }
 
-export const ReviewProductLink = ({ product }: ReviewProductLinkProps) => {
+export const ReviewItem = ({ product }: ReviewItemProps) => {
   return (
     <Link
       to={`/임시`}
@@ -18,7 +17,7 @@ export const ReviewProductLink = ({ product }: ReviewProductLinkProps) => {
       aria-label={`연결 상품: ${product.brandName} ${product.productName}`}
     >
       {/* 사진 */}
-      <div className="border-grey02 bg-grey01 h-[3.6875rem] w-[3.25rem] shrink-0 overflow-hidden border">
+      <div className="border-grey02 bg-grey01 h-14.75 w-13 shrink-0 overflow-hidden rounded-lg border">
         {product.productImgUrl && (
           <img
             src={product.productImgUrl}

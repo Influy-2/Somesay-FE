@@ -35,14 +35,14 @@ export const BasicProductCard = ({
       aria-label={`${brandName} ${productName}, ${formatPrice(productPrice)}, 별점 ${formatRating(productAvgRating)}점, 리뷰 ${formattedReviewCount}개`}
     >
       {/* 이미지 영역 */}
-      <div className="relative h-50 w-full overflow-hidden border-none">
+      <div className="border-grey02 relative h-50 w-full overflow-hidden rounded-xl border">
         {/* 상품 이미지 */}
-        <div aria-hidden="true" className="border-grey02 h-full w-full border">
+        <div aria-hidden="true" className="size-full">
           {productImgUrl && productImgUrl.length > 0 && (
             <img
               src={productImgUrl}
               alt=""
-              className="size-full border border-none object-cover"
+              className="size-full object-cover"
             />
           )}
         </div>
@@ -63,17 +63,13 @@ export const BasicProductCard = ({
         aria-hidden="true"
       >
         {/* 브랜드 */}
-        <p className="body2-m text-grey-black truncate">{brandName}</p>
+        <p className="body2-m truncate">{brandName}</p>
 
         {/* 상품명 */}
-        <p className="body2-m text-grey-black line-clamp-1 w-full truncate whitespace-pre-wrap">
-          {productName}
-        </p>
+        <p className="body2-m truncate">{productName}</p>
 
         {/* 가격 */}
-        <p className="body2-m text-grey-black truncate">
-          {formatPrice(productPrice)}
-        </p>
+        <p className="body2-m truncate">{formatPrice(productPrice)}</p>
 
         {/* 별점 + 리뷰수 + 크리에이터 프로필 */}
         <div className="flex items-center gap-1">

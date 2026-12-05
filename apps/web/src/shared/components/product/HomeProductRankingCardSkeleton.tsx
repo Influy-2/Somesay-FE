@@ -12,8 +12,8 @@ export const HomeProductRankingCardSkeleton = ({
 }: HomeProductRankingCardSkeletonProps) => (
   <div className="flex flex-1 shrink-0 flex-col items-start">
     <div className="relative h-50 w-full">
-      <Skeleton className="size-full rounded-none" />
-      <span className="body2-m absolute top-0 left-0 flex size-8 items-center justify-center bg-black text-white">
+      <Skeleton className="size-full rounded-xl" />
+      <span className="body2-m border-grey02 absolute top-2 left-2 flex size-8 items-center justify-center rounded-lg border bg-black text-white">
         {ranking}
       </span>
     </div>

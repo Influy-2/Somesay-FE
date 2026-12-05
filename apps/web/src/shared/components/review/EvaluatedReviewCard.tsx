@@ -7,7 +7,7 @@ import { AgreementTag } from '../chips/AgreementTag';
 import { VoteResultButton } from '../buttons/VoteResultButton';
 import { ProfileImage } from '../profile/ProfileImage';
 import { Tooltip } from '../tooltip/Tooltip';
-import { ReviewProductLink } from '../product/ReviewProductLink';
+import { ReviewItem } from '../product/ReviewItem';
 import { StarRating } from '../rating/StarRating';
 interface EvaluatedReviewCardProps {
   review: {
@@ -59,7 +59,7 @@ export const EvaluatedReviewCard = ({
   return (
     <div className="border-grey03 flex flex-col border p-5">
       {/* 상품 정보 */}
-      <ReviewProductLink product={review.product} />
+      <ReviewItem product={review.product} />
 
       <div className="mt-4" />
       {/* 리뷰 */}

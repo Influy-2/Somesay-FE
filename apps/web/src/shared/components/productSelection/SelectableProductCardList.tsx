@@ -111,7 +111,7 @@ export const SelectableProductCardList = memo(
     }
 
     return (
-      <ul className="divide-grey02 divide-y px-4">
+      <ul>
         {products.map((product) => (
           <SelectableProductCard
             key={product.productId}

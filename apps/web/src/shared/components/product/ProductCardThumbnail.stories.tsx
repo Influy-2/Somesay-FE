@@ -44,3 +44,14 @@ export const ImageError: Story = {
     productImgUrl: '/not-found-product-image.png',
   },
 };
+
+// 브랜드명이 없으면 브랜드 줄 없이 상품명만 보입니다
+export const SingleLineTitle: Story = {
+  args: {
+    productName: '캐롯 카로팅 카밍 워터 패드 50p',
+    price: 10000,
+    rating: 4.9,
+    reviewCount: 1123,
+    productImgUrl: 'https://placehold.co/100',
+  },
+};

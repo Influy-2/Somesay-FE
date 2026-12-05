@@ -11,9 +11,9 @@ const EFFECT_CHIP_WIDTHS = ['w-14.5', 'w-14.5', 'w-18', 'w-25', 'w-18'];
  * 찜 버튼은 데이터가 있어야 동작해 그리지 않습니다 (가이드 6-7).
  */
 export const SearchResultProductCardSkeleton = () => (
-  <div className="border-grey02 mx-4 flex flex-col gap-5 border-b pb-6">
+  <div className="border-grey03 mx-4 flex flex-col gap-5 border-b pb-6">
     <div className="flex gap-3">
-      <Skeleton className="h-29.5 w-26 shrink-0 rounded-none" />
+      <Skeleton className="aspect-39/44 w-26 shrink-0 rounded-lg" />
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
         <SkeletonText typo="body2-m" className="w-12" />
         <SkeletonText typo="body2-m" lines={2} />
