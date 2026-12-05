@@ -38,6 +38,7 @@ export { BrandProfile } from './profile/BrandProfile';
 export { CreatorRankingProfile } from './profile/CreatorRankingProfile';
 export { CreatorRankingProfileSkeleton } from './profile/CreatorRankingProfileSkeleton';
 export { CreatorHomeProfile } from './profile/CreatorHomeProfile';
+export { CreatorHomeProfileSkeleton } from './profile/CreatorHomeProfileSkeleton';
 export { CreatorRankedProfile } from './profile/CreatorRankedProfile';
 export { CreatorRankedProfileSkeleton } from './profile/CreatorRankedProfileSkeleton';
 export { EvaluationCardProfile } from './profile/EvaluationCardProfile';
