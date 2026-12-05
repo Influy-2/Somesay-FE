@@ -1,4 +1,8 @@
+import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
+import cn from '@/utils/cn';
+
 import { WishCreatorItem } from './WishCreatorItem';
+import { WishCreatorListSkeleton } from './WishCreatorListSkeleton';
 
 import type { WishCreatorType } from '@somesay/shared';
 
@@ -17,12 +21,17 @@ export const WishCreatorList = ({
   isError,
   onRetry,
 }: WishCreatorListProps) => {
-  // TODO: WishCreatorListSkeleton으로 교체
+  const fadeIn = useFadeInAfterPending(isLoading);
+
   if (isLoading) {
     return (
-      <p role="status" className="body2-m text-grey06 px-4 py-16 text-center">
-        크리에이터를 불러오는 중이에요.
-      </p>
+      <div
+        role="status"
+        aria-busy="true"
+        aria-label="찜한 크리에이터를 불러오는 중"
+      >
+        <WishCreatorListSkeleton />
+      </div>
     );
   }
 
@@ -56,7 +65,10 @@ export const WishCreatorList = ({
   }
 
   return (
-    <ul aria-label="크리에이터 목록" className="flex flex-col gap-12">
+    <ul
+      aria-label="크리에이터 목록"
+      className={cn('flex flex-col gap-12', fadeIn)}
+    >
       {creators.map((creator) => (
         <li key={creator.creatorId}>
           <WishCreatorItem creator={creator} onHeartToggle={onHeartToggle} />

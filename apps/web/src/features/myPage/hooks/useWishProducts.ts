@@ -110,6 +110,7 @@ export const useWishProducts = () => {
       currentSortValue: sortType,
       onSelectSort: (value: string) =>
         updateParam('sort', getWishProductSort(value)),
+      isCountLoading: productsQuery.isPending,
     },
     listProps: {
       products,

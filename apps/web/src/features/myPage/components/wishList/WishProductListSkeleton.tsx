@@ -1,0 +1,25 @@
+import { SearchResultProductCardSkeleton } from '@/shared/components';
+
+// 상품 1개 높이가 약 340px이라 목록 첫 화면은 2개로 채운다 (가이드 6-5)
+const WISH_PRODUCT_SKELETON_COUNT = 2;
+
+interface WishProductListSkeletonProps {
+  /** 무한 스크롤 추가 로딩은 1개만 넘긴다 */
+  count?: number;
+}
+
+/**
+ * 찜한 상품 목록의 골격입니다.
+ * 목록 의미를 지키고 status 중첩을 막으려고 status는 쓰는 쪽이 답니다.
+ */
+export const WishProductListSkeleton = ({
+  count = WISH_PRODUCT_SKELETON_COUNT,
+}: WishProductListSkeletonProps) => (
+  <ul aria-hidden="true" className="flex flex-col gap-6">
+    {Array.from({ length: count }).map((_, index) => (
+      <li key={`wish-product-skeleton-${index}`}>
+        <SearchResultProductCardSkeleton />
+      </li>
+    ))}
+  </ul>
+);

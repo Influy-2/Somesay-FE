@@ -1,4 +1,9 @@
 import { SearchResultProductCard } from '@/shared/components';
+import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
+import cn from '@/utils/cn';
+
+import { WishProductListSkeleton } from './WishProductListSkeleton';
+
 import type { ProductCard } from '@somesay/shared';
 
 interface WishProductListProps {
@@ -16,12 +21,13 @@ export const WishProductList = ({
   isError,
   onRetry,
 }: WishProductListProps) => {
-  // TODO: WishProductListSkeleton으로 교체
+  const fadeIn = useFadeInAfterPending(isLoading);
+
   if (isLoading) {
     return (
-      <p role="status" className="body2-m text-grey06 px-4 py-16 text-center">
-        상품을 불러오는 중이에요.
-      </p>
+      <div role="status" aria-busy="true" aria-label="찜한 상품을 불러오는 중">
+        <WishProductListSkeleton />
+      </div>
     );
   }
 
@@ -55,7 +61,7 @@ export const WishProductList = ({
   }
 
   return (
-    <ul aria-label="상품 목록" className="flex flex-col gap-6">
+    <ul aria-label="상품 목록" className={cn('flex flex-col gap-6', fadeIn)}>
       {products.map((product) => (
         <li key={product.productId}>
           <SearchResultProductCard

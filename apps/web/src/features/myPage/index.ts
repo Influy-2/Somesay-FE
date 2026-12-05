@@ -13,8 +13,10 @@ export { RecommendedCreators } from './components/RecommendedCreators';
 export { RecommendedCreatorsTooltip } from './components/RecommendedCreatorsTooltip';
 
 export { WishCreatorList } from './components/wishList/WishCreatorList';
+export { WishCreatorListSkeleton } from './components/wishList/WishCreatorListSkeleton';
 export { WishLoadMore } from './components/wishList/WishLoadMore';
 export { WishProductList } from './components/wishList/WishProductList';
+export { WishProductListSkeleton } from './components/wishList/WishProductListSkeleton';
 
 export { useWishCreators } from './hooks/useWishCreators';
 export { useWishProducts } from './hooks/useWishProducts';

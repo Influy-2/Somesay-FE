@@ -2,6 +2,7 @@ import {
   WISH_PRODUCT_SORT_OPTIONS,
   WishLoadMore,
   WishProductList,
+  WishProductListSkeleton,
   useWishProducts,
 } from '@/features/myPage';
 import { HorizontalCategoriesTab, SortBar } from '@/shared/components';
@@ -18,7 +19,10 @@ export const WishProductsTab = () => {
         <SortBar sortOptions={WISH_PRODUCT_SORT_OPTIONS} {...sortProps} />
       </div>
       <WishProductList {...listProps} />
-      <WishLoadMore {...loadMoreProps} />
+      <WishLoadMore
+        {...loadMoreProps}
+        skeleton={<WishProductListSkeleton count={1} />}
+      />
     </section>
   );
 };

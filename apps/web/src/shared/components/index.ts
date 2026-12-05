@@ -74,6 +74,7 @@ export { StarRating } from './rating/StarRating';
 export { CreatorInfoReview } from './review/CreatorInfoReview';
 export { CreatorReviewExpandedCard } from './review/CreatorReviewExpandedCard';
 export { ReviewPreviewCard } from './review/ReviewPreviewCard';
+export { ReviewPreviewCardSkeleton } from './review/ReviewPreviewCardSkeleton';
 export { EvaluatedReviewCard } from './review/EvaluatedReviewCard';
 export { OriginalVideoCard } from './review/OriginalVideoCard';
 export { OriginalVideo } from './review/OriginalVideo';
