@@ -8,9 +8,9 @@ import {
 import { Link } from 'react-router';
 
 import { PATH } from '@/routes/path';
-import { Star16Icon as StarIcon } from '@/shared/icons';
 import { AvatarStack } from './AvatarStack';
 import { HeartButton } from '../buttons/HeartButton';
+import { StarScore } from '../rating/StarScore';
 
 type HomeProductRankingCardProps = ProductPreviewCard & {
   ranking: number;
@@ -89,10 +89,7 @@ export const HomeProductRankingCard = ({
         {/* 별점 + 리뷰수 + 크리에이터 프로필 */}
         <div className="flex items-center gap-1">
           {/* 별점 */}
-          <div className="flex items-center">
-            <StarIcon className="text-primary-300 size-4" />
-            <span className="body2-sb">{formatRating(productAvgRating)}</span>
-          </div>
+          <StarScore rating={productAvgRating} />
           {/* 리뷰수 */}
           <span className="body2-m">({formattedReviewCount})</span>
           {/* 크리에이터 프로필 스택 */}

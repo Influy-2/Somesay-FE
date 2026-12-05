@@ -7,7 +7,7 @@ import {
 } from '@somesay/shared';
 import { Chip } from '@/shared/components/chips/Chip';
 import { AvatarStack } from './AvatarStack';
-import { Star16Icon as StarIcon } from '@/shared/icons';
+import { StarScore } from '../rating/StarScore';
 import { Link } from 'react-router';
 import { PATH } from '@/routes/path';
 interface SearchResultProductCardProps {
@@ -67,15 +67,7 @@ export const SearchResultProductCard = ({
             </span>
             <div className="flex items-center gap-1">
               {/* 별점 */}
-              <div
-                className="flex items-center"
-                aria-label={`별점 ${formatRating(product.productAvgRating)}점`}
-              >
-                <StarIcon className="text-primary-300 size-4" />
-                <span className="body2-sb">
-                  {formatRating(product.productAvgRating)}
-                </span>
-              </div>
+              <StarScore rating={product.productAvgRating} />
               {/* 리뷰수 */}
               <span
                 className="body2-m leading-[155%]"

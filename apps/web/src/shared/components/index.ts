@@ -76,6 +76,7 @@ export { EvaluationReviewCard } from './reviewCard/EvaluationReviewCard';
 export { CreatorHomeReviewCard } from './review/CreatorHomeReviewCard';
 export { SearchResultReviewCard } from './review/SearchResultReviewCard';
 export { StarRating } from './rating/StarRating';
+export { StarScore } from './rating/StarScore';
 export { CreatorInfoReview } from './review/CreatorInfoReview';
 export { CreatorReviewExpandedCard } from './review/CreatorReviewExpandedCard';
 export { ReviewPreviewCard } from './review/ReviewPreviewCard';

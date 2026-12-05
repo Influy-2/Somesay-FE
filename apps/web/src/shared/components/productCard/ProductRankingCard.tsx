@@ -8,8 +8,8 @@ import { Link } from 'react-router';
 
 import { PATH } from '@/routes/path';
 import { HeartButton } from '@/shared/components/buttons/HeartButton';
-import { Star16Icon } from '@/shared/icons';
 import { AvatarStack } from './AvatarStack';
+import { StarScore } from '../rating/StarScore';
 
 export type ProductRankingCardProps = ProductPreviewCard & {
   ranking: number;
@@ -69,10 +69,7 @@ export const ProductRankingCard = ({
         <p className="body2-m w-full truncate">{formatPrice(productPrice)}</p>
 
         <div className="flex max-w-full items-center gap-1 overflow-hidden">
-          <div className="flex shrink-0 items-center">
-            <Star16Icon className="text-primary-300 size-4" />
-            <span className="body2-sb">{formatRating(productAvgRating)}</span>
-          </div>
+          <StarScore rating={productAvgRating} />
           <span className="body2-m shrink-0">({formattedReviewCount})</span>
           {creatorProfileImgUrls.length > 0 && (
             <AvatarStack creatorProfileImgUrls={creatorProfileImgUrls} />
