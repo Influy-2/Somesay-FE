@@ -42,6 +42,7 @@ export { CreatorHomeProfileSkeleton } from './profile/CreatorHomeProfileSkeleton
 export { CreatorRankedProfile } from './profile/CreatorRankedProfile';
 export { CreatorRankedProfileSkeleton } from './profile/CreatorRankedProfileSkeleton';
 export { EvaluationCardProfile } from './profile/EvaluationCardProfile';
+export { EvaluationCardProfileSkeleton } from './profile/EvaluationCardProfileSkeleton';
 export { RecommendedCreatorProfile } from './profile/RecommendedCreatorProfile';
 export { EvaluatedCreatorItemVertical } from './profile/EvaluatedCreatorItemVertical';
 export { EvaluatedCreatorItemHorizontal } from './profile/EvaluatedCreatorItemHorizontal';
