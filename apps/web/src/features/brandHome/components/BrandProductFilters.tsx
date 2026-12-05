@@ -1,4 +1,8 @@
-import type { BrandProductSortType } from '@somesay/shared';
+import {
+  pickOptions,
+  PRODUCT_SORT_LABELS,
+  type BrandProductSortType,
+} from '@somesay/shared';
 import {
   HorizontalCategoriesTab,
   SearchBar,
@@ -23,14 +27,11 @@ interface BrandProductFiltersProps {
   onSelectSort: (sortType: BrandProductSortType) => void;
 }
 
-const SORT_OPTIONS: {
-  value: BrandProductSortType;
-  label: string;
-}[] = [
-  { value: 'RATING', label: '평점순' },
-  { value: 'REVIEW', label: '리뷰 많은 순' },
-  { value: 'PRICE', label: '가격 낮은 순' },
-];
+const SORT_OPTIONS = pickOptions(PRODUCT_SORT_LABELS, [
+  'RATING',
+  'REVIEW',
+  'PRICE',
+]);
 
 export const BrandProductFilters = ({
   brandName,
@@ -71,7 +72,7 @@ export const BrandProductFilters = ({
         count={productCount}
         sortOptions={SORT_OPTIONS}
         currentSortValue={sortType}
-        onSelectSort={(value) => onSelectSort(value as BrandProductSortType)}
+        onSelectSort={onSelectSort}
       />
     </section>
   );

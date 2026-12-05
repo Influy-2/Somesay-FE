@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router';
 import {
+  pickOptions,
+  REVIEW_SORT_LABELS,
+  type ReviewSortOption,
+} from '@somesay/shared';
+import {
   CreatorHomeProfile,
   SearchBar,
   SortBar,
@@ -17,10 +22,7 @@ import { CreatorHomeReviewCard } from '@/shared/components';
 import { Back24Icon, Share24Icon } from '@/shared/icons';
 import { useFetchCategories } from '@/shared/hooks';
 
-const SORT_OPTIONS = [
-  { value: 'popular', label: '인기순' },
-  { value: 'latest', label: '최신순' },
-];
+const SORT_OPTIONS = pickOptions(REVIEW_SORT_LABELS, ['POPULAR', 'RECENT']);
 const ALL_CATEGORY = { id: 0, label: '전체' };
 
 export const CreatorHomePage = () => {
@@ -28,7 +30,8 @@ export const CreatorHomePage = () => {
   const [selectedCategoryId, setSelectedCategoryId] = useState(0);
   const [searchValue, setSearchValue] = useState('');
   const [isExpanded, setIsExpanded] = useState(false);
-  const [currentSortValue, setCurrentSortValue] = useState('popular');
+  const [currentSortValue, setCurrentSortValue] =
+    useState<ReviewSortOption>('POPULAR');
   const { data: categoryGroups = [] } = useFetchCategories();
 
   const categories = [

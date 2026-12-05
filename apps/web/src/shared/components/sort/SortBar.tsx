@@ -1,39 +1,38 @@
 import { useState } from 'react';
 import { Toggle16Icon } from '@/shared/icons';
 import { SkeletonText } from '../loading/SkeletonText';
-import { SelectListBottomSheet } from '../bottomSheet/SelectListBottomSheet';
+import {
+  SelectListBottomSheet,
+  type SelectListOption,
+} from '../bottomSheet/SelectListBottomSheet';
 import { formatCount } from '@somesay/shared';
 //이 수 넘기면 9999+로 표현
 const COUNT_OVERFLOW_THRESHOLD = 9999;
 
-interface SortOption {
-  value: string;
-  label: string;
-}
-
-interface SortBarProps {
+interface SortBarProps<T extends string> {
   count: number;
-  sortOptions: SortOption[];
-  currentSortValue: string;
-  onSelectSort: (value: string) => void;
+  sortOptions: readonly SelectListOption<T>[];
+  currentSortValue: T;
+  /** 고른 값을 쓰는 쪽의 정렬 타입 그대로 돌려준다 (as 변환 불필요) */
+  onSelectSort: (value: T) => void;
   /** 개수를 받기 전이면 개수만 스켈레톤으로 둔다. 정렬 버튼은 로딩 중에도 눌러야 해 그대로 둔다 */
   isCountLoading?: boolean;
 }
 
-export const SortBar = ({
+export const SortBar = <T extends string>({
   count,
   sortOptions,
   currentSortValue,
   onSelectSort,
   isCountLoading = false,
-}: SortBarProps) => {
+}: SortBarProps<T>) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const currentSortLabel =
     sortOptions.find((opt) => opt.value === currentSortValue)?.label ??
     sortOptions[0]?.label;
 
-  const handleSelect = (value: string) => {
+  const handleSelect = (value: T) => {
     onSelectSort(value);
     setIsOpen(false);
   };
