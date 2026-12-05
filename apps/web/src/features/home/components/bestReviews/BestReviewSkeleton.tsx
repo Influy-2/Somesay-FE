@@ -1,4 +1,8 @@
-import { Skeleton, SkeletonText } from '@/shared/components';
+import {
+  ProductCardThumbnailSkeleton,
+  Skeleton,
+  SkeletonText,
+} from '@/shared/components';
 
 /**
  * 홈 공감 리뷰 최초 조회 중 리뷰 섹션의 골격을 표시합니다.
@@ -15,16 +19,7 @@ export const BestReviewSkeleton = () => (
     <SkeletonText typo="headline4" lines={2} />
 
     <div className="flex w-full flex-col gap-2">
-      {/* 상품 썸네일 — ProductCardThumbnail 컨테이너 유지 */}
-      <div className="border-grey02 relative flex w-full items-center overflow-hidden rounded-2xl border bg-white p-5">
-        <div className="flex w-1/2 shrink-0 flex-col gap-1">
-          <SkeletonText typo="body2-m" className="w-9" />
-          <SkeletonText typo="body2-m" />
-          <SkeletonText typo="body2-m" className="w-16" />
-          <SkeletonText typo="body2-m" kind="metaRow" className="w-20" />
-        </div>
-        <Skeleton className="absolute top-0 right-0 h-full w-1/2 rounded-none" />
-      </div>
+      <ProductCardThumbnailSkeleton />
 
       {/* 리뷰 카드 — CreatorReviewCard 컨테이너 유지 */}
       <div className="border-grey03 flex h-[15.25rem] w-full flex-col items-start gap-5 border bg-white p-5 px-4">
