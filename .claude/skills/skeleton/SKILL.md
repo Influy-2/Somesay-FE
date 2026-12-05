@@ -70,6 +70,7 @@ description: 서버 데이터를 기다리는 화면에 Somesay 스켈레톤 로
 | 섹션·목록·페이지 조합         | `features/{f}/components/{대상}Skeleton.tsx` — 스토리 없음                   |
 
 - 목록 스켈레톤은 공용 카드 스켈레톤을 반복해서 조립한다. 카드 골격을 섹션 안에서 다시 그리지 않는다.
+- **`shared/` 컴포넌트(탭·정렬바·카드 등)의 골격을 feature 안에서 다시 그리지 않는다.** 없으면 그 컴포넌트 옆에 만들어 가져다 쓴다. 복제본은 원본 모양이 바뀔 때 따라 바뀌지 않는다 (예: `HorizontalCategoriesTabSkeleton`).
 - 밖에서 쓰면 `features/{f}/index.ts` 또는 `shared/components/index.ts`에 등록한다.
 - 개수는 컴포넌트 위 상수로 두고 근거를 주석으로 쓴다 — `BRAND_PRODUCT_SKELETON_COUNT = 2 // 1개 약 340px`.
 
