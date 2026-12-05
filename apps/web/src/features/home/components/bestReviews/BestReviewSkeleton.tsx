@@ -1,6 +1,6 @@
 import {
+  DefaultProfileSkeleton,
   ProductCardThumbnailSkeleton,
-  Skeleton,
   SkeletonText,
 } from '@/shared/components';
 
@@ -23,16 +23,7 @@ export const BestReviewSkeleton = () => (
 
       {/* 리뷰 카드 — CreatorReviewCard 컨테이너 유지 */}
       <div className="border-grey03 flex h-[15.25rem] w-full flex-col items-start gap-5 border bg-white p-5 px-4">
-        <div className="flex w-full items-center gap-2.5">
-          <Skeleton className="size-11 shrink-0 rounded-full" />
-          <div className="flex min-w-0 flex-1 flex-col">
-            <SkeletonText typo="body1-sb" kind="metaRow" className="w-28" />
-            <div className="flex gap-1 pt-1">
-              <Skeleton className="h-5.75 w-12 rounded-full" />
-              <Skeleton className="h-5.75 w-12 rounded-full" />
-            </div>
-          </div>
-        </div>
+        <DefaultProfileSkeleton />
         <div className="flex w-full flex-col gap-1">
           <SkeletonText typo="body2-sb" kind="metaRow" className="w-24" />
           {/* 본문 영역 최대 높이(6.875rem)에 들어가는 줄 수 */}

@@ -1,6 +1,6 @@
 // Review/크리에이터 프로필 공개 컴포넌트
 // 글 길어지면 더보기 버전
-import { BasicCreatorProfile } from '../profile/BasicCreatorProfile';
+import { DefaultProfile } from '../profile/DefaultProfile';
 import { StarRating } from '../rating/StarRating';
 import type { BasicCreatorProfileType } from '@somesay/shared';
 
@@ -23,7 +23,7 @@ export const CreatorReviewExpandedCard = ({
       className="border-grey03 flex w-full flex-col items-start gap-5 border border-solid bg-white p-5 px-4"
     >
       {/* 크리에이터 프로필 */}
-      <BasicCreatorProfile {...creator} />
+      <DefaultProfile {...creator} />
       <div
         className="flex w-full flex-col items-start gap-1"
         aria-label={`별점 ${rating}점. ${content}`}

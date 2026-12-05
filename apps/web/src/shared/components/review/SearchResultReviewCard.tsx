@@ -1,5 +1,5 @@
 // Review/Search Results 컴포넌트
-import { BasicCreatorProfile } from '../profile/BasicCreatorProfile';
+import { DefaultProfile } from '../profile/DefaultProfile';
 import { ReviewItem } from '../product/ReviewItem';
 import { StarRating } from '../rating/StarRating';
 import type { ReviewSearchItemResponse } from '@somesay/shared';
@@ -24,7 +24,7 @@ export const SearchResultReviewCard = ({
       }
     >
       {/* 크리에이터 프로필 */}
-      <BasicCreatorProfile {...review} />
+      <DefaultProfile {...review} />
 
       <div className="flex flex-col gap-6">
         {/* 별점 + 리뷰 텍스트 */}

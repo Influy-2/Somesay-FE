@@ -32,7 +32,8 @@ export { ZERO_WIDTH_SPACE } from './loading/skeleton.constants';
 export type { SkeletonTone, TypoToken } from './loading/skeleton.constants';
 
 /* profile */
-export { BasicCreatorProfile } from './profile/BasicCreatorProfile';
+export { DefaultProfile } from './profile/DefaultProfile';
+export { DefaultProfileSkeleton } from './profile/DefaultProfileSkeleton';
 export { BrandProfile } from './profile/BrandProfile';
 export { CreatorRankingUpDownRow } from './profile/CreatorRankingUpDownRow';
 export { CreatorRankingUpDownRowSkeleton } from './profile/CreatorRankingUpDownRowSkeleton';
