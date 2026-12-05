@@ -7,7 +7,7 @@ import mockProfile3 from '@/assets/mock_profile3_img.png';
 import { ProductRankingCard } from './ProductRankingCard';
 
 const meta: Meta<typeof ProductRankingCard> = {
-  title: 'Shared/ProductCard/ProductRankingCard',
+  title: 'Shared/Product/ProductRankingCard',
   component: ProductRankingCard,
   tags: ['autodocs'],
   decorators: [

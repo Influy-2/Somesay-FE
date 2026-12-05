@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SearchResultProductCardSkeleton } from './SearchResultProductCardSkeleton';
 
 const meta: Meta<typeof SearchResultProductCardSkeleton> = {
-  title: 'Shared/ProductCard/SearchResultProductCardSkeleton',
+  title: 'Shared/Product/SearchResultProductCardSkeleton',
   component: SearchResultProductCardSkeleton,
   tags: ['autodocs'],
 };

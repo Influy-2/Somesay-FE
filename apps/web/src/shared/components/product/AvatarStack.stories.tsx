@@ -7,7 +7,7 @@ import mockProfile3 from '@/assets/mock_profile3_img.png';
 import { AvatarStack } from './AvatarStack';
 
 const meta: Meta<typeof AvatarStack> = {
-  title: 'Shared/ProductCard/AvatarStack',
+  title: 'Shared/Product/AvatarStack',
   component: AvatarStack,
   tags: ['autodocs'],
   argTypes: {

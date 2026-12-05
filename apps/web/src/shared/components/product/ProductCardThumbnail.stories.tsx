@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ProductCardThumbnail } from './ProductCardThumbnail';
 
 const meta: Meta<typeof ProductCardThumbnail> = {
-  title: 'Shared/Thumbnail/ProductCardThumbnail',
+  title: 'Shared/Product/ProductCardThumbnail',
   component: ProductCardThumbnail,
   tags: ['autodocs'],
   argTypes: {

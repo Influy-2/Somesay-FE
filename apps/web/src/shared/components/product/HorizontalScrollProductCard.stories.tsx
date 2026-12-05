@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { HorizontalScrollProductCard } from './HorizontalScrollProductCard';
 
 const meta: Meta<typeof HorizontalScrollProductCard> = {
-  title: 'Shared/ProductCard/HorizontalScrollProductCard',
+  title: 'Shared/Product/HorizontalScrollProductCard',
   component: HorizontalScrollProductCard,
   tags: ['autodocs'],
   argTypes: {

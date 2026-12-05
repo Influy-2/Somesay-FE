@@ -9,7 +9,7 @@ import {
 import { Link } from 'react-router';
 
 import { PATH } from '@/routes/path';
-import { AvatarStack } from '../productCard/AvatarStack';
+import { AvatarStack } from './AvatarStack';
 import { HeartButton } from '../buttons/HeartButton';
 import { Star16Icon as StarIcon } from '@/shared/icons';
 

@@ -10,7 +10,7 @@ import type { ProductCard } from '@somesay/shared';
 import { SearchResultProductCard } from './SearchResultProductCard';
 
 const meta: Meta<typeof SearchResultProductCard> = {
-  title: 'Shared/ProductCard/SearchResultProductCard',
+  title: 'Shared/Product/SearchResultProductCard',
   component: SearchResultProductCard,
   tags: ['autodocs'],
   argTypes: {

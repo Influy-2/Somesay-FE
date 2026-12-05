@@ -1,5 +1,8 @@
-import { ReviewVoteCard, ReviewVoteType } from '@/shared/components';
-import { ProductCardThumbnail } from '@/shared/components/thumbnail/ProductCardThumbnail';
+import {
+  ProductCardThumbnail,
+  ReviewVoteCard,
+  ReviewVoteType,
+} from '@/shared/components';
 import { useState } from 'react';
 
 const MOCK_PRODUCT_THUMBNAILS = {

@@ -1,4 +1,3 @@
-// apps/web/src/shared/components/productCard/AvatarStack.tsx
 import cn from '@/utils/cn';
 
 // 디자인상 프로필은 최대 3개까지만 노출합니다.

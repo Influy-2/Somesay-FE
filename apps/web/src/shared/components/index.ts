@@ -21,9 +21,6 @@ export { AgreementTag } from './chips/AgreementTag';
 export { AgreeRatioBox } from './box/AgreeRatioBox';
 export { SkinTypeBox } from './box/SkinTypeBox';
 
-/* thumbnail */
-export { ProductCardThumbnail } from './thumbnail/ProductCardThumbnail';
-
 /* image */
 export { LoadingImage } from './image/LoadingImage';
 
@@ -96,18 +93,17 @@ export { CarouselIndicator } from './indicator/CarouselIndicator';
 export { HorizontalCategoriesTab } from './category/HorizontalCategoriesTab';
 export { HorizontalCategoriesTabSkeleton } from './category/HorizontalCategoriesTabSkeleton';
 
-/* product card */
-export { AvatarStack } from './productCard/AvatarStack';
-export { BasicProductCard } from './productCard/BasicProductCard';
-export { BasicProductCardSkeleton } from './productCard/BasicProductCardSkeleton';
-export { HomeProductRankingCard } from './productCard/HomeProductRankingCard';
-export { HomeProductRankingCardSkeleton } from './productCard/HomeProductRankingCardSkeleton';
-export { SearchResultProductCardSkeleton } from './productCard/SearchResultProductCardSkeleton';
-export { ProductRankingCard } from './productCard/ProductRankingCard';
-export { SearchResultProductCard } from './productCard/SearchResultProductCard';
-export { HorizontalScrollProductCard } from './productCard/HorizontalScrollProductCard';
-
 /* product */
+export { AvatarStack } from './product/AvatarStack';
+export { BasicProductCard } from './product/BasicProductCard';
+export { BasicProductCardSkeleton } from './product/BasicProductCardSkeleton';
+export { HomeProductRankingCard } from './product/HomeProductRankingCard';
+export { HomeProductRankingCardSkeleton } from './product/HomeProductRankingCardSkeleton';
+export { SearchResultProductCardSkeleton } from './product/SearchResultProductCardSkeleton';
+export { ProductRankingCard } from './product/ProductRankingCard';
+export { SearchResultProductCard } from './product/SearchResultProductCard';
+export { HorizontalScrollProductCard } from './product/HorizontalScrollProductCard';
+export { ProductCardThumbnail } from './product/ProductCardThumbnail';
 export { ReviewProductLink } from './product/ReviewProductLink';
 export { RemovableProductItem } from './product/RemovableProductItem';
 export { RadioProductItem } from './product/RadioProductItem';

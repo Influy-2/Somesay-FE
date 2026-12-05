@@ -1,15 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { BasicProductCard } from './BasicProductCard';
+
 import mockProfile1 from '@/assets/mock_profile_img.svg';
 import mockProfile2 from '@/assets/mock_profile2_img.png';
 import mockProfile3 from '@/assets/mock_profile3_img.png';
-import mockProduct from '@/assets/mock_product_img.png';
-import { HomeProductRankingCard } from './HomeProductRankingCard';
-
-const meta: Meta<typeof HomeProductRankingCard> = {
-  title: 'Shared/ProductCard/HomeProductRankingCard',
-  component: HomeProductRankingCard,
+import mockItem from '@/assets/mock_product_img.png';
+const meta: Meta<typeof BasicProductCard> = {
+  title: 'Shared/Product/BasicProductCard',
+  component: BasicProductCard,
   tags: ['autodocs'],
+
   argTypes: {
     productId: { control: 'number' },
     productImgUrl: { control: 'text' },
@@ -18,25 +19,23 @@ const meta: Meta<typeof HomeProductRankingCard> = {
     productPrice: { control: 'number' },
     productAvgRating: { control: 'number' },
     productReviewCount: { control: 'number' },
-    ranking: { control: 'number' },
     isWished: { control: 'boolean' },
     creatorProfileImgUrls: { control: 'object' },
   },
 };
 
 export default meta;
-type Story = StoryObj<typeof HomeProductRankingCard>;
+type Story = StoryObj<typeof BasicProductCard>;
 
 export const Default: Story = {
   args: {
     productId: 1,
-    productImgUrl: mockProduct,
-    brandName: '토리든',
-    productName: '다이브인 저분자 히알루론산 세럼',
-    productPrice: 24000,
-    productAvgRating: 4.9,
-    productReviewCount: 43,
-    ranking: 1,
+    productImgUrl: mockItem,
+    brandName: '브랜드명',
+    productName: '이름',
+    productPrice: 10000,
+    productAvgRating: 4.5,
+    productReviewCount: 0,
     isWished: false,
     onHeartToggle: () => {},
     creatorProfileImgUrls: [mockProfile1, mockProfile2, mockProfile3],
