@@ -1,8 +1,8 @@
 import cn from '@/utils/cn';
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { QuestionIcon } from '@/shared/icons';
-import { MainArrowIcon } from '@/shared/icons';
+import { Help16Icon } from '@/shared/icons';
+import { ArrowMain24Icon } from '@/shared/icons';
 import { formatTrustScore } from '@/shared/components';
 import type { CreatorDetailResponse } from '@somesay/shared';
 
@@ -57,7 +57,7 @@ export const CreatorHomeTrustScore = ({
                 aria-label="도움말"
                 onBlur={() => setIsTooltipVisible(false)}
               >
-                <QuestionIcon />
+                <Help16Icon className="text-grey05" />
               </button>
               {isTooltipVisible && (
                 <div className="body2-m absolute top-6 -left-12 z-10 w-max bg-black px-2.5 py-2.25 text-white after:absolute after:bottom-full after:left-8 after:border-[6px] after:border-transparent after:border-b-[#222222] after:content-['']">
@@ -139,7 +139,7 @@ export const CreatorHomeTrustScore = ({
                   {myAgreedReviewCount}
                 </span>
                 <Link to="/">
-                  <MainArrowIcon />
+                  <ArrowMain24Icon />
                 </Link>
               </div>
             </div>
@@ -157,7 +157,7 @@ export const CreatorHomeTrustScore = ({
                   {myDisagreedReviewCount}
                 </span>
                 <Link to="/">
-                  <MainArrowIcon />
+                  <ArrowMain24Icon />
                 </Link>
               </div>
             </div>
@@ -170,7 +170,7 @@ export const CreatorHomeTrustScore = ({
           className="bg-grey02 relative col-span-1 row-span-2 flex flex-col justify-between px-5 py-5"
         >
           <Link to="/" className="self-end">
-            <MainArrowIcon />
+            <ArrowMain24Icon />
           </Link>
           <span className="body2-m text-grey05">
             로그인하면 내 활동이

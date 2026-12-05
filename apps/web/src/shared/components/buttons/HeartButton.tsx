@@ -1,7 +1,7 @@
 import {
-  HeartWhiteOffIcon,
-  HeartOnIcon,
-  HeartBlackOffIcon,
+  Heart24WhiteOffIcon,
+  Heart24OnIcon,
+  Heart24OffIcon,
 } from '@/shared/icons';
 
 type HeartColor = 'white' | 'black';
@@ -11,9 +11,9 @@ const ON_ICON_COLOR: Record<HeartColor, string> = {
   black: 'text-black',
 };
 
-const OFF_ICON: Record<HeartColor, typeof HeartWhiteOffIcon> = {
-  white: HeartWhiteOffIcon,
-  black: HeartBlackOffIcon,
+const OFF_ICON: Record<HeartColor, typeof Heart24WhiteOffIcon> = {
+  white: Heart24WhiteOffIcon,
+  black: Heart24OffIcon,
 };
 
 interface HeartButtonProps {
@@ -47,7 +47,7 @@ export const HeartButton = ({
       aria-pressed={isHearted}
     >
       {isHearted ? (
-        <HeartOnIcon className={ON_ICON_COLOR[onColor]} />
+        <Heart24OnIcon className={ON_ICON_COLOR[onColor]} />
       ) : (
         <OffIcon />
       )}

@@ -1,6 +1,6 @@
 import type { ChangeEventHandler, ReactNode } from 'react';
 
-import { ArrowBackIcon } from '@/shared/icons';
+import { Back24Icon } from '@/shared/icons';
 
 import { PageHeader } from '../pageHeader/PageHeader';
 import { SearchBar } from '../search/SearchBar';
@@ -37,7 +37,7 @@ const BackButton = ({
   onClick: () => void;
 }) => (
   <button type="button" onClick={onClick} aria-label={label}>
-    <ArrowBackIcon />
+    <Back24Icon />
   </button>
 );
 

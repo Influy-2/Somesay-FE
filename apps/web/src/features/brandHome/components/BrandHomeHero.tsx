@@ -1,5 +1,5 @@
 import type { BrandResponse } from '@somesay/shared';
-import { ArrowBackIcon, Star16Icon } from '@/shared/icons';
+import { Back24Icon, Star16Icon } from '@/shared/icons';
 import { ShareButton } from '@/shared/components';
 import { formatCount, formatRating } from '@somesay/shared';
 
@@ -34,7 +34,7 @@ export const BrandHomeHero = ({ brand, onBack }: BrandHomeHeroProps) => {
           aria-label="뒤로 가기"
           className="flex cursor-pointer items-center justify-center"
         >
-          <ArrowBackIcon aria-hidden="true" />
+          <Back24Icon aria-hidden="true" />
         </button>
         <ShareButton
           title={brand.brandName}

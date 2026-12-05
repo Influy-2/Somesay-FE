@@ -14,7 +14,7 @@ import {
 } from '@/features/creatorHome';
 import { HorizontalCategoriesTab } from '@/shared/components';
 import { CreatorHomeReviewCard } from '@/shared/components';
-import { ArrowBackIcon, ShareIcon } from '@/shared/icons';
+import { Back24Icon, Share24Icon } from '@/shared/icons';
 import { useFetchCategories } from '@/shared/hooks';
 
 const SORT_OPTIONS = [
@@ -70,12 +70,12 @@ export const CreatorHomePage = () => {
             aria-label="뒤로 가기"
             onClick={() => navigate(-1)}
           >
-            <ArrowBackIcon aria-hidden="true" />
+            <Back24Icon aria-hidden="true" />
           </button>
         }
         right={[
           <Link data-feature="F-0121" key="share" to="/" aria-label="공유">
-            <ShareIcon aria-hidden="true" />
+            <Share24Icon aria-hidden="true" />
           </Link>,
         ]}
       />

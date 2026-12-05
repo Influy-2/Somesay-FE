@@ -1,4 +1,4 @@
-import { ShareIcon } from '@/shared/icons';
+import { Share24Icon } from '@/shared/icons';
 import cn from '@/utils/cn';
 
 interface ShareButtonProps {
@@ -57,7 +57,7 @@ export const ShareButton = ({
         className
       )}
     >
-      <ShareIcon aria-hidden="true" className={iconClassName} />
+      <Share24Icon aria-hidden="true" className={iconClassName} />
     </button>
   );
 };

@@ -15,7 +15,7 @@ import {
   SearchFilter,
   SortBar,
 } from '@/shared/components';
-import { ArrowBackIcon, SearchIcon } from '@/shared/icons';
+import { Back24Icon, Search24Icon } from '@/shared/icons';
 import { PATH } from '@/routes/path';
 
 import type {
@@ -138,7 +138,7 @@ export const SubcategoriesPage = () => {
             aria-label="뒤로 가기"
             onClick={() => navigate(-1)}
           >
-            <ArrowBackIcon aria-hidden="true" />
+            <Back24Icon aria-hidden="true" />
           </button>
         }
         {...(category ? { title: category.mainCategoryName } : {})}
@@ -149,7 +149,7 @@ export const SubcategoriesPage = () => {
             to={PATH.SEARCH.BASE}
             aria-label="검색 페이지로 이동"
           >
-            <SearchIcon aria-hidden="true" />
+            <Search24Icon aria-hidden="true" />
           </Link>,
         ]}
       />

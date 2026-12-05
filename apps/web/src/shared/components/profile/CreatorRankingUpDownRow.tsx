@@ -10,12 +10,7 @@ import {
 import { PATH } from '@/routes/path';
 import { ChipBasic } from '../chips/ChipBasic';
 import { getTrustScoreLabel, getTrustScoreText } from './trustScore.utils';
-import {
-  YoutubeIcon,
-  ArrowUpIcon,
-  ArrowDownIcon,
-  NoRankChangeIcon,
-} from '@/shared/icons';
+import { YouTube14Icon, Arrow12Icon, RankNoChange12Icon } from '@/shared/icons';
 
 type CreatorRankingUpDownRowProps = CreatorRankingUpDownType & {
   // 내 조건과 일치하는 칩을 강조할지 판단합니다. 기본은 강조 없음.
@@ -63,19 +58,19 @@ export const CreatorRankingUpDownRow = ({
           <div className="flex items-center gap-0.5">
             {rankChangeDiff === 'up' ? (
               <>
-                <ArrowUpIcon className="text-primary-400" />
+                <Arrow12Icon className="text-primary-400 rotate-180" />
                 <span className="caption1-m text-primary-400">
                   {rankChange}
                 </span>
               </>
             ) : rankChangeDiff === 'down' ? (
               <>
-                <ArrowDownIcon className="size-3" />
+                <Arrow12Icon className="size-3" />
                 <span className="caption1-m">{rankChange}</span>
               </>
             ) : (
               rankChangeDiff === 'same' && (
-                <NoRankChangeIcon className="size-3" />
+                <RankNoChange12Icon className="size-3" />
               )
             )}
           </div>
@@ -100,7 +95,7 @@ export const CreatorRankingUpDownRow = ({
               {creatorName}
             </span>
             <div className="flex items-center gap-0.5">
-              <YoutubeIcon className="text-grey08 size-3.5" />
+              <YouTube14Icon className="text-grey08 size-3.5" />
               <span className="caption2-m text-grey08 whitespace-nowrap">
                 {formatSubscriberCount(creatorSubscriberNum)}
               </span>

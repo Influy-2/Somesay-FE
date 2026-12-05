@@ -1,4 +1,4 @@
-import { Plus24Icon } from '@/shared/icons';
+import { FloatingPlusIcon } from '@/shared/icons';
 import {
   FLOATING_PLACEMENT_CLASS,
   type FloatingPlacement,
@@ -28,7 +28,7 @@ export const FloatingButtonPlus = ({
           className="bg-grey09 flex size-12 items-center justify-center rounded-full"
           aria-label="추가"
         >
-          <Plus24Icon className="text-white" />
+          <FloatingPlusIcon className="text-white" />
         </button>
       </div>
     </div>

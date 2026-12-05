@@ -1,6 +1,6 @@
 //Button/님리뷰에 공감/반대했어요
 
-import { AgreeIcon, DisagreeIcon } from '@/shared/icons';
+import { Agree18Icon, Disagree18Icon } from '@/shared/icons';
 import { useState } from 'react';
 import { Tooltip } from '../tooltip/Tooltip';
 interface ReviewVoteStatusButtonProps {
@@ -55,9 +55,9 @@ export const ReviewVoteStatusButton = ({
         님 리뷰에 {isAgree ? '공감했어요' : '반대했어요'}
       </span>
       {isAgree ? (
-        <AgreeIcon className="text-white" />
+        <Agree18Icon className="text-white" />
       ) : (
-        <DisagreeIcon className="text-white" />
+        <Disagree18Icon className="text-white" />
       )}
     </div>
   );

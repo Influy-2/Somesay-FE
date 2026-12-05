@@ -2,7 +2,7 @@
 
 import { Link } from 'react-router';
 import { PATH } from '@/routes/path';
-import { ArrowRightIcon } from '@/shared/icons';
+import { ArrowRight16Icon } from '@/shared/icons';
 
 interface EvaluatedProductItemHorizontalProps {
   productId: number;
@@ -41,7 +41,7 @@ export const EvaluatedProductItemHorizontal = ({
       </div>
       <div className="ml-auto flex shrink-0 items-center gap-1">
         <span className="body2-m text-grey08">{reviewCount}개</span>
-        <ArrowRightIcon className="text-grey06" />
+        <ArrowRight16Icon className="text-grey06" />
       </div>
     </Link>
   );

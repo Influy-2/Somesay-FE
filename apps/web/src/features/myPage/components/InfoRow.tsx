@@ -1,6 +1,6 @@
 // InfoRow.tsx
 import { Link } from 'react-router';
-import { MainArrow20Icon } from '@/shared/icons';
+import { ArrowMain20Icon } from '@/shared/icons';
 
 type InfoRowProps = {
   label: string;
@@ -18,7 +18,7 @@ export const InfoRow = ({ label, value, to, onClick }: InfoRowProps) => {
       <span className="body1-sb text-grey-black">{label}</span>
       <span className="flex items-center gap-2">
         {value && <span className="text-grey05 body2-m">{value}</span>}
-        {(to || onClick) && <MainArrow20Icon />}
+        {(to || onClick) && <ArrowMain20Icon className="text-grey06" />}
       </span>
     </>
   );

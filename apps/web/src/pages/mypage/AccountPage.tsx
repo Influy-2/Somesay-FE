@@ -4,7 +4,7 @@ import { PATH } from '@/routes/path';
 import { getAgeLabel } from '@somesay/shared';
 
 import { Modal, PageHeader } from '@/shared/components';
-import { ArrowBackIcon } from '@/shared/icons';
+import { Back24Icon } from '@/shared/icons';
 import {
   InfoSection,
   InfoRow,
@@ -73,7 +73,7 @@ export const AccountPage = () => {
       <PageHeader
         left={
           <button type="button" onClick={() => navigate(-1)}>
-            <ArrowBackIcon />
+            <Back24Icon />
           </button>
         }
         title="내 계정"

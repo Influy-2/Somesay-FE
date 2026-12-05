@@ -8,7 +8,7 @@ import {
   OnboardingLayout,
   useOnboardingStore,
 } from '@/features/onboarding';
-import { ChevronRight20Icon } from '@/shared/icons';
+import { Chevron20Icon } from '@/shared/icons';
 
 export const TermsAgreementPage = () => {
   const navigate = useNavigate();
@@ -87,7 +87,7 @@ export const TermsAgreementPage = () => {
                 aria-label={`${label} 보기`}
                 className="flex size-6 shrink-0 items-center justify-center"
               >
-                <ChevronRight20Icon />
+                <Chevron20Icon />
               </button>
             </div>
           ))}

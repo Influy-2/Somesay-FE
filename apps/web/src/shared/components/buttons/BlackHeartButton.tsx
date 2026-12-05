@@ -1,5 +1,5 @@
-import { HeartBlackOffIcon } from '@/shared/icons';
-import { HeartOnIcon } from '@/shared/icons';
+import { Heart24OffIcon } from '@/shared/icons';
+import { Heart24OnIcon } from '@/shared/icons';
 import { formatCount } from '@somesay/shared';
 
 interface BlackHeartButtonProps {
@@ -21,7 +21,7 @@ export const BlackHeartButton = ({
       aria-label={isLiked ? '좋아요 취소' : '좋아요'}
       aria-pressed={isLiked}
     >
-      {isLiked ? <HeartOnIcon /> : <HeartBlackOffIcon />}
+      {isLiked ? <Heart24OnIcon /> : <Heart24OffIcon />}
       {likeCount !== undefined && (
         <span className="caption1-m">
           {likeCount >= 10000

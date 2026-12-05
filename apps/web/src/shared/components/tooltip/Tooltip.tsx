@@ -1,7 +1,7 @@
 //Tooltip
 
 import cn from '@/utils/cn';
-import { X16Icon } from '@/shared/icons';
+import { Close16Icon } from '@/shared/icons';
 
 interface TooltipProps {
   id?: string;
@@ -63,7 +63,7 @@ export const Tooltip = ({
           aria-label="툴팁 닫기"
           className="shrink-0 text-white"
         >
-          <X16Icon />
+          <Close16Icon className="text-grey06" />
         </button>
       )}
     </div>

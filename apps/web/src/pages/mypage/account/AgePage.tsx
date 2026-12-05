@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { PageHeader, FilterChip } from '@/shared/components';
-import { ArrowBackIcon } from '@/shared/icons';
+import { Back24Icon } from '@/shared/icons';
 import { AGE_LABELS, type AgeType } from '@somesay/shared';
 import { useAuth, usePatchUserBasicInfo } from '@/shared/hooks';
 
@@ -29,7 +29,7 @@ export const AgePage = () => {
       <PageHeader
         left={
           <button type="button" onClick={() => navigate(-1)}>
-            <ArrowBackIcon />
+            <Back24Icon />
           </button>
         }
         title="연령"

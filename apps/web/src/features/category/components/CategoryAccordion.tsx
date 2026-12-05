@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import type { MainCategoryResponse } from '@somesay/shared';
-import { MainArrowIcon } from '@/shared/icons';
+import { ArrowMain24Icon } from '@/shared/icons';
 import cn from '@/utils/cn';
 import { PATH } from '@/routes/path';
 
@@ -52,7 +52,7 @@ export const CategoryAccordion = ({ category }: CategoryAccordionProps) => {
           to={`${PATH.CATEGORIES.BASE}/${category.mainCategoryId}`}
           aria-label={`${category.mainCategoryName} 전체보기 페이지로 이동`}
         >
-          <MainArrowIcon />
+          <ArrowMain24Icon />
         </Link>
       </div>
 

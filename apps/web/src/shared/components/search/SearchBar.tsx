@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { SearchIcon, CircleX14Icon } from '@/shared/icons';
+import { Search24Icon, CircleClose14Icon } from '@/shared/icons';
 
 interface SearchBarProps {
   placeholder: string;
@@ -75,12 +75,12 @@ export const SearchBar = ({
             }}
             aria-label="검색어 삭제"
           >
-            <CircleX14Icon />
+            <CircleClose14Icon />
           </button>
         )}
         {showSearchButton && (
           <button type="submit" aria-label="검색">
-            <SearchIcon />
+            <Search24Icon />
           </button>
         )}
       </div>

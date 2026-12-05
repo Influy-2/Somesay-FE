@@ -5,7 +5,7 @@ import { Link } from 'react-router';
 import { getAgeLabel, type AgeType } from '@somesay/shared';
 
 import { PATH } from '@/routes/path';
-import { ArrowRightIcon } from '@/shared/icons';
+import { ArrowRight16Icon } from '@/shared/icons';
 import { ChipBasic } from '../chips/ChipBasic';
 interface EvaluatedCreatorItemHorizontalProps {
   creatorId: number;
@@ -49,7 +49,7 @@ export const EvaluatedCreatorItemHorizontal = ({
       </div>
       <div className="ml-auto flex shrink-0 items-center gap-1">
         <span className="body2-m text-grey08">{reviewCount}개</span>
-        <ArrowRightIcon className="text-grey06" />
+        <ArrowRight16Icon className="text-grey06" />
       </div>
     </Link>
   );

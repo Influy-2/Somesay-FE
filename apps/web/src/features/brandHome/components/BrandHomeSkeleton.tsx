@@ -1,9 +1,9 @@
 import { Skeleton, SkeletonText, ZERO_WIDTH_SPACE } from '@/shared/components';
 import {
-  ArrowBackIcon,
-  SearchIcon,
-  ShareIcon,
-  ToggleDownIcon,
+  Back24Icon,
+  Search24Icon,
+  Share24Icon,
+  Toggle16Icon,
 } from '@/shared/icons';
 import cn from '@/utils/cn';
 
@@ -31,10 +31,10 @@ export const BrandHomeSkeleton = ({ onBack }: BrandHomeSkeletonProps) => (
         aria-label="뒤로 가기"
         className="flex cursor-pointer items-center justify-center"
       >
-        <ArrowBackIcon aria-hidden="true" />
+        <Back24Icon aria-hidden="true" />
       </button>
       {/* 공유 문구에 브랜드명이 필요해 로딩 중에는 표시만 한다 */}
-      <ShareIcon aria-hidden="true" />
+      <Share24Icon aria-hidden="true" />
     </div>
 
     <div
@@ -74,7 +74,7 @@ export const BrandHomeSkeleton = ({ onBack }: BrandHomeSkeletonProps) => (
           {/* 검색창 안내 문구에 브랜드명이 섞여 통째로 스켈레톤 (가이드 6-1) */}
           <div className="bg-grey01 flex h-10 w-full items-center justify-between px-2.5 py-2">
             <SkeletonText typo="body2-m" className="w-30" />
-            <SearchIcon aria-hidden="true" />
+            <Search24Icon aria-hidden="true" />
           </div>
         </div>
         <div className="flex items-center gap-2 overflow-hidden px-4">
@@ -92,7 +92,7 @@ export const BrandHomeSkeleton = ({ onBack }: BrandHomeSkeletonProps) => (
           <SkeletonText typo="body2-m" className="w-10" />
           <span className="flex items-center gap-1">
             <span className="body2-m">평점순</span>
-            <ToggleDownIcon aria-hidden="true" />
+            <Toggle16Icon aria-hidden="true" />
           </span>
         </div>
       </div>

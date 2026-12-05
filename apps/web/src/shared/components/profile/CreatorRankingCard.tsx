@@ -8,12 +8,7 @@ import { Link } from 'react-router';
 import { PATH } from '@/routes/path';
 import { getTrustScoreLabel, getTrustScoreText } from './trustScore.utils';
 import { ChipBasic } from '@/shared/components/chips/ChipBasic';
-import {
-  ArrowDownIcon,
-  ArrowUpIcon,
-  NoRankChangeIcon,
-  YoutubeIcon,
-} from '@/shared/icons';
+import { Arrow12Icon, RankNoChange12Icon, YouTube14Icon } from '@/shared/icons';
 
 export const CreatorRankingCard = ({
   creatorId,
@@ -59,11 +54,11 @@ export const CreatorRankingCard = ({
             aria-hidden="true"
           >
             {rankChangeDiff === 'up' ? (
-              <ArrowUpIcon className="size-3" />
+              <Arrow12Icon className="size-3 rotate-180" />
             ) : rankChangeDiff === 'down' ? (
-              <ArrowDownIcon className="size-3" />
+              <Arrow12Icon className="size-3" />
             ) : (
-              <NoRankChangeIcon className="size-3" />
+              <RankNoChange12Icon className="size-3" />
             )}
             {rankChangeDiff !== 'same' && <span>{rankChange}</span>}
           </span>
@@ -88,7 +83,7 @@ export const CreatorRankingCard = ({
                 {creatorName}
               </span>
               <span className="flex shrink-0 items-center gap-0.5">
-                <YoutubeIcon className="size-3.5" aria-hidden="true" />
+                <YouTube14Icon className="size-3.5" aria-hidden="true" />
                 <span className="caption2-m text-grey08 whitespace-nowrap">
                   {subscriberLabel}
                 </span>

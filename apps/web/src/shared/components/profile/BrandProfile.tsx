@@ -1,6 +1,6 @@
 // Profile/브랜드
 import { Link } from 'react-router';
-import { MainArrowIcon } from '@/shared/icons';
+import { ArrowMain24Icon } from '@/shared/icons';
 import { PATH } from '@/routes/path';
 
 export interface BrandProfileProps {
@@ -31,7 +31,7 @@ export const BrandProfile = ({
         to={`${PATH.BRAND.BASE}/${brandId}`}
         aria-label={`${brandName} 브랜드 홈페이지로 이동`}
       >
-        <MainArrowIcon aria-hidden="true" />
+        <ArrowMain24Icon aria-hidden="true" />
       </Link>
     </div>
   );

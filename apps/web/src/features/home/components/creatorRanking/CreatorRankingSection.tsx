@@ -7,7 +7,7 @@ import {
   Tooltip,
 } from '@/shared/components';
 import { useFetchHomeCreatorRanking, useMySkinProfile } from '@/shared/hooks';
-import { QuestionIcon } from '@/shared/icons';
+import { Help16Icon } from '@/shared/icons';
 import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 import cn from '@/utils/cn';
 import { CreatorRankingSectionSkeleton } from './CreatorRankingSectionSkeleton';
@@ -94,7 +94,7 @@ export const CreatorRankingSection = () => {
           }
           onClick={() => setIsTooltipVisible(true)}
         >
-          <QuestionIcon className="size-4" aria-hidden="true" />
+          <Help16Icon className="text-grey05 size-4" aria-hidden="true" />
         </button>
         <Tooltip
           id={CREATOR_RANKING_TOOLTIP_ID}

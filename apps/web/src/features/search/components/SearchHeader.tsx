@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { ArrowBackIcon } from '@/shared/icons';
+import { Back24Icon } from '@/shared/icons';
 import { SearchBar, SearchFilter, TabBar } from '@/shared/components';
 import { SearchFilterBottomSheet } from './SearchFilterBottomSheet';
 import type {
@@ -78,7 +78,7 @@ export const SearchHeader = ({
             }}
             className="shrink-0 cursor-pointer"
           >
-            <ArrowBackIcon aria-hidden="true" />
+            <Back24Icon aria-hidden="true" />
           </button>
           {/* 검색창 */}
           <SearchBar

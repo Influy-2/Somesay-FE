@@ -1,16 +1,16 @@
 import { Link, useLocation } from 'react-router';
 
 import {
-  HomeOnIcon,
-  HomeOffIcon,
-  RankingOnIcon,
-  RankingOffIcon,
-  ReviewOnIcon,
-  ReviewOffIcon,
-  CategoryOnIcon,
-  CategoryOffIcon,
-  ProfileOnIcon,
-  ProfileOffIcon,
+  Home24OnIcon,
+  Home24OffIcon,
+  Ranking24OnIcon,
+  Ranking24OffIcon,
+  Review24OnIcon,
+  Review24OffIcon,
+  Category24OnIcon,
+  Category24OffIcon,
+  MyPage24OnIcon,
+  MyPage24OffIcon,
 } from '@/shared/icons';
 
 import { PATH } from '@/routes/path';
@@ -27,33 +27,33 @@ const TAB_ITEMS: TabItem[] = [
   {
     label: '홈',
     path: PATH.ROOT,
-    IconOn: HomeOnIcon,
-    IconOff: HomeOffIcon,
+    IconOn: Home24OnIcon,
+    IconOff: Home24OffIcon,
     exact: true,
   },
   {
     label: '랭킹',
     path: PATH.RANKING.BASE,
-    IconOn: RankingOnIcon,
-    IconOff: RankingOffIcon,
+    IconOn: Ranking24OnIcon,
+    IconOff: Ranking24OffIcon,
   },
   {
     label: '리뷰',
     path: PATH.REVIEWS.BASE,
-    IconOn: ReviewOnIcon,
-    IconOff: ReviewOffIcon,
+    IconOn: Review24OnIcon,
+    IconOff: Review24OffIcon,
   },
   {
     label: '카테고리',
     path: PATH.CATEGORIES.BASE,
-    IconOn: CategoryOnIcon,
-    IconOff: CategoryOffIcon,
+    IconOn: Category24OnIcon,
+    IconOff: Category24OffIcon,
   },
   {
     label: '마이페이지',
     path: PATH.MY_PAGE.BASE,
-    IconOn: ProfileOnIcon,
-    IconOff: ProfileOffIcon,
+    IconOn: MyPage24OnIcon,
+    IconOff: MyPage24OffIcon,
   },
 ];
 

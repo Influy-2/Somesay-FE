@@ -1,5 +1,5 @@
 // Button/공감해요 컴포넌트
-import { AgreeIcon, DisagreeIcon } from '@/shared/icons';
+import { Agree18Icon, Disagree18Icon } from '@/shared/icons';
 import cn from '@/utils/cn';
 
 export type ReviewVoteType = 'agree' | 'disagree';
@@ -17,7 +17,7 @@ export const ReviewVoteButton = ({
   onClick,
   disabled = false,
 }: ReviewVoteButtonProps) => {
-  const IconComponent = type === 'agree' ? AgreeIcon : DisagreeIcon;
+  const IconComponent = type === 'agree' ? Agree18Icon : Disagree18Icon;
 
   return (
     <button

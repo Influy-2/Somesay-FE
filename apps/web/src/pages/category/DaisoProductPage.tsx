@@ -5,7 +5,7 @@ import {
   PageHeader,
   SortBar,
 } from '@/shared/components';
-import { ArrowBackIcon, SearchIcon } from '@/shared/icons';
+import { Back24Icon, Search24Icon } from '@/shared/icons';
 import { useFetchCategories } from '@/shared/hooks';
 
 const SORT_OPTIONS = [
@@ -39,13 +39,13 @@ export const DaisoProductsPage = () => {
             aria-label="뒤로 가기"
             onClick={() => navigate(-1)}
           >
-            <ArrowBackIcon aria-hidden="true" />
+            <Back24Icon aria-hidden="true" />
           </button>
         }
         title="다이소 제품"
         right={[
           <button key="search" type="button" aria-label="검색">
-            <SearchIcon aria-hidden="true" />
+            <Search24Icon aria-hidden="true" />
           </button>,
         ]}
       />

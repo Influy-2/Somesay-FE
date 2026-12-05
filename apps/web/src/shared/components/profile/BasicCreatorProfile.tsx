@@ -1,5 +1,5 @@
 // Profile/크리에이터/기본형 컴포넌트
-import { YoutubeIcon } from '@/shared/icons';
+import { YouTube14Icon } from '@/shared/icons';
 import {
   formatSubscriberCount,
   getAgeLabel,
@@ -64,7 +64,7 @@ export const BasicCreatorProfile = ({
         <div className="flex items-center gap-2">
           <span className="body1-sb shrink-0 text-black">{creatorName}</span>
           <div className="text-grey08 caption2-m flex shrink-0 items-center gap-0.5">
-            <YoutubeIcon />
+            <YouTube14Icon />
             {formatSubscriberCount(creatorSubscriberNum)}
           </div>
         </div>

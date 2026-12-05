@@ -1,5 +1,10 @@
 // apps/web/src/features/myReviewEvaluation/components/ReviewEvaluationBottomSheet.tsx
-import { AgreeIcon, DisagreeIcon, DeleteIcon, EditIcon } from '@/shared/icons';
+import {
+  Agree18Icon,
+  Disagree18Icon,
+  Delete24Icon,
+  Edit24Icon,
+} from '@/shared/icons';
 import { BottomSheet } from '@/shared/components';
 
 type SheetState =
@@ -42,7 +47,7 @@ export const ReviewEvaluationBottomSheet = ({
               }}
               className="body1-sb flex w-full items-center gap-3 py-5"
             >
-              {state.isAgreed ? <DisagreeIcon /> : <AgreeIcon />}
+              {state.isAgreed ? <Disagree18Icon /> : <Agree18Icon />}
               <span>'{state.isAgreed ? '반대해요' : '공감해요'}'로 바꾸기</span>
             </button>
           </li>
@@ -55,7 +60,7 @@ export const ReviewEvaluationBottomSheet = ({
               }}
               className="body1-sb flex w-full items-center gap-3 py-5"
             >
-              <DeleteIcon />
+              <Delete24Icon />
               <span>평가 삭제하기</span>
             </button>
           </li>
@@ -72,7 +77,7 @@ export const ReviewEvaluationBottomSheet = ({
               }}
               className="body1-sb flex w-full items-center gap-3 py-5"
             >
-              <EditIcon />
+              <Edit24Icon />
               <span>코멘트 수정하기</span>
             </button>
           </li>
@@ -85,7 +90,7 @@ export const ReviewEvaluationBottomSheet = ({
               }}
               className="body1-sb flex w-full items-center gap-3 py-5"
             >
-              <DeleteIcon />
+              <Delete24Icon />
               <span>코멘트 삭제하기</span>
             </button>
           </li>

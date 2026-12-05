@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { YoutubeIcon } from '@/shared/icons';
+import { YouTube14Icon } from '@/shared/icons';
 import { useFetchUserInfo } from '@/shared/hooks';
 
 import { FilterBottomSheet } from './FilterBottomSheet';
@@ -130,7 +130,7 @@ export const RecommendationSection = () => {
         <div className="flex flex-col items-center gap-3.5">
           {/* 데이터 규모 배지 — 좌에서 우로 옅어지는 파란 그라디언트 */}
           <span className="caption1-m text-grey06 flex items-center gap-[0.3125rem] bg-[linear-gradient(90deg,rgba(218,238,255,0.5)_0%,rgba(255,255,255,0.5)_142%)] px-2 py-1">
-            <YoutubeIcon
+            <YouTube14Icon
               className="text-primary-200 size-3.5 shrink-0 [&>path:first-child]:fill-current"
               aria-hidden="true"
             />

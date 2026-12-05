@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 
-import { SendIcon } from '@/shared/icons';
+import { Send24Icon } from '@/shared/icons';
 import useAutoResizeTextArea from '@/shared/hooks/useAutoResizeTextarea';
 
 import { createCommentSchema } from './CommentInput.schema';
@@ -111,7 +111,7 @@ export const CommentInput = ({
             aria-label="댓글 전송"
             className="cursor-pointer"
           >
-            <SendIcon aria-hidden />
+            <Send24Icon aria-hidden />
           </button>
         )}
       </form>

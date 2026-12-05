@@ -1,6 +1,6 @@
 import { Link, useNavigate, useParams } from 'react-router';
 import { PageHeader, ShareButton } from '@/shared/components';
-import { ArrowBackIcon, HomeOffIcon } from '@/shared/icons';
+import { Back24Icon, Home24OffIcon } from '@/shared/icons';
 import {
   ProductHero,
   ProductHeroSkeleton,
@@ -52,7 +52,7 @@ export const ProductDetailPage = () => {
             aria-label="뒤로 가기"
             type="button"
           >
-            <ArrowBackIcon aria-hidden="true" />
+            <Back24Icon aria-hidden="true" />
           </button>
         }
         right={[
@@ -62,7 +62,7 @@ export const ProductDetailPage = () => {
             to={PATH.HOME.BASE}
             aria-label="홈으로 이동"
           >
-            <HomeOffIcon aria-hidden="true" />
+            <Home24OffIcon aria-hidden="true" />
           </Link>,
           <ShareButton
             key="share"

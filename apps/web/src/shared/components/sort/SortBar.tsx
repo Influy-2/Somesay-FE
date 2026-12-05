@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ToggleDownIcon } from '@/shared/icons';
+import { Toggle16Icon } from '@/shared/icons';
 import { BottomSheet } from '../bottomSheet/BottomSheet';
 import { SkeletonText } from '../loading/SkeletonText';
 import cn from '@/utils/cn';
@@ -65,7 +65,7 @@ export const SortBar = ({
           <span className="body2-m" aria-hidden="true">
             {currentSortLabel}
           </span>
-          <ToggleDownIcon aria-hidden="true" />
+          <Toggle16Icon aria-hidden="true" />
         </button>
       </div>
       <BottomSheet

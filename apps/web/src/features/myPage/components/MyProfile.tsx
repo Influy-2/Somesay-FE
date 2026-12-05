@@ -5,7 +5,7 @@ import { getAgeLabel } from '@somesay/shared';
 
 import { PATH } from '@/routes/path';
 import { ChipBasic } from '@/shared/components';
-import { MainArrow20Icon } from '@/shared/icons';
+import { ArrowMain20Icon } from '@/shared/icons';
 
 import type { AgeType, MyPageResponse } from '@somesay/shared';
 
@@ -59,7 +59,7 @@ export const MyProfile = ({
         aria-label="계정 설정으로 이동"
         className="shrink-0"
       >
-        <MainArrow20Icon />
+        <ArrowMain20Icon className="text-grey06" />
       </Link>
     </section>
   );

@@ -1,6 +1,6 @@
 // Profile/리뷰카드 컴포넌트
 
-import { SomesaySmIcon, YoutubeIcon } from '@/shared/icons';
+import { SomesaySmIcon, YouTube14Icon } from '@/shared/icons';
 import { ChipBasic } from '../chips/ChipBasic';
 import { getTrustScoreLabel, getTrustScoreText } from './trustScore.utils';
 import { formatSubscriberCount, getAgeLabel } from '@somesay/shared';
@@ -77,7 +77,7 @@ export const EvaluationCardProfile = ({
           )}
           {/* 유튜브 */}
           <div className="caption2-m flex shrink-0 items-center gap-0.5 text-black">
-            <YoutubeIcon />
+            <YouTube14Icon />
             {evaluated ? formatSubscriberCount(creatorSubscriberNum) : '???만'}
           </div>
         </div>

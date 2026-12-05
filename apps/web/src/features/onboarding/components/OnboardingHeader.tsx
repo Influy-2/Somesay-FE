@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { PageHeader } from '@/shared/components';
-import { ArrowBackIcon, X24Icon } from '@/shared/icons';
+import { Back24Icon, Close24Icon } from '@/shared/icons';
 import type { OnboardingProgressStep } from '../constants/onboarding.constants';
 import { OnboardingProgressBar } from './OnboardingProgressBar';
 
@@ -42,7 +42,7 @@ export const OnboardingHeader = ({
 }: OnboardingHeaderProps) => {
   const exitButton = (
     <HeaderIconButton label="회원가입 종료" onClick={onExit}>
-      <X24Icon />
+      <Close24Icon />
     </HeaderIconButton>
   );
 
@@ -52,7 +52,7 @@ export const OnboardingHeader = ({
         title="약관 동의"
         left={
           <HeaderIconButton label="이전 화면으로 이동" onClick={onBack}>
-            <ArrowBackIcon />
+            <Back24Icon />
           </HeaderIconButton>
         }
         right={[exitButton]}

@@ -1,5 +1,5 @@
 import { ChipLarge, getPastelChipColor } from '@/shared/components';
-import { MainArrowIcon } from '@/shared/icons';
+import { ArrowMain24Icon } from '@/shared/icons';
 
 // 위 행부터 차례로, 한 행 안에서도 왼쪽 칩부터 튀어오르도록 시간차를 둡니다.
 // Tailwind는 클래스 문자열을 정적으로 수집하므로 조합을 미리 적어 둡니다.
@@ -65,7 +65,7 @@ export const TypeRow = ({
           className="cursor-pointer"
           aria-label={`${rowTitle} 선택하기`}
         >
-          <MainArrowIcon />
+          <ArrowMain24Icon />
         </button>
       </div>
     </div>

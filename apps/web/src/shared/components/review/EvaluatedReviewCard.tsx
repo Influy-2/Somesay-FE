@@ -1,7 +1,7 @@
 //Review/내리뷰평가
 
 import { useState, useEffect, useRef } from 'react';
-import { MoreIcon, ToggleDown10Icon, ToggleUp10Icon } from '@/shared/icons';
+import { More24Icon, Toggle10Icon } from '@/shared/icons';
 import cn from '@/utils/cn';
 import { ChipAgreement } from '../chips/ChipAgreement';
 import { ReviewVoteStatusButton } from '../buttons/ReviewVoteStatusButton';
@@ -83,11 +83,11 @@ export const EvaluatedReviewCard = ({
           >
             {isExpanded ? (
               <>
-                접기 <ToggleUp10Icon aria-hidden="true" />
+                접기 <Toggle10Icon className="rotate-180" aria-hidden="true" />
               </>
             ) : (
               <>
-                더보기 <ToggleDown10Icon aria-hidden="true" />
+                더보기 <Toggle10Icon aria-hidden="true" />
               </>
             )}
           </button>
@@ -115,7 +115,7 @@ export const EvaluatedReviewCard = ({
             aria-label="더보기 메뉴"
             onClick={onOpenCommentMenu}
           >
-            <MoreIcon />
+            <More24Icon />
           </button>
         </div>
       </div>
@@ -141,7 +141,7 @@ export const EvaluatedReviewCard = ({
                 className="ml-auto"
                 onClick={onOpenVoteMenu}
               >
-                <MoreIcon />
+                <More24Icon />
               </button>
             </div>
             {/* 코멘트 텍스트 */}

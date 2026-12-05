@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { YoutubeIcon } from '@/shared/icons';
-import { Move12Icon } from '@/shared/icons';
+import { YouTube14Icon } from '@/shared/icons';
+import { Link12Icon } from '@/shared/icons';
 import { ChipBasic } from '../chips/ChipBasic';
 import {
   formatSubscriberCount,
@@ -87,13 +87,13 @@ export const CreatorHomeProfile = ({
               className="caption-m text-grey08 flex shrink-0 items-center gap-0.5"
               aria-label={`${creatorName} 유튜브 채널로 이동`}
             >
-              <YoutubeIcon />
+              <YouTube14Icon />
               {formatSubscriberCount(creatorSubscriberNum)}
-              <Move12Icon />
+              <Link12Icon />
             </a>
           ) : (
             <span className="caption-m text-grey08 flex shrink-0 items-center gap-0.5">
-              <YoutubeIcon />
+              <YouTube14Icon />
               {formatSubscriberCount(creatorSubscriberNum)}
             </span>
           )}

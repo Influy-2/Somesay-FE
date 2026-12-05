@@ -1,5 +1,5 @@
 // filter/검색필터 컴포넌트
-import ToggleDownIcon from '@/shared/icons/ToggleDownIcon.svg?react';
+import Toggle16Icon from '@/shared/icons/Toggle16Icon.svg?react';
 import cn from '@/utils/cn';
 
 interface SearchFilterProps {
@@ -25,7 +25,7 @@ export const SearchFilter = ({
       <span className="body2-m whitespace-nowrap">
         {selectedLabel.length > 0 ? selectedLabel.join(', ') : placeholder}
       </span>
-      <ToggleDownIcon className="size-[.625rem]" aria-hidden="true" />
+      <Toggle16Icon className="size-[.625rem]" aria-hidden="true" />
     </button>
   );
 };
