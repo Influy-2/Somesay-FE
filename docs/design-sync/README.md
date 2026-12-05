@@ -201,3 +201,17 @@
 | `Snackbar` | `error` 변형(빨간 바탕, `role="alert"`)    | 삭제 (사용자 결정). API 오류 등 7곳은 기본 모양으로 띄움 |
 | `Snackbar` | 3초 뒤 자동으로 사라짐 + 페이드아웃        | 유지 (계획 권장안)                                       |
 | `Snackbar` | `SnackbarHost`가 폭을 내용에 맞춤(`w-fit`) | 삭제. 피그마는 358px 고정                                |
+
+## Modal 단계 (`shared/components/modal/`)
+
+피그마 `Modal`에 맞춰 모서리 20px(`rounded-[1.25rem]`), 설명 글자색 grey07로 바꾸고, 버튼을 `CTAButton` Medium(Secondary·Primary 알약형)으로 바꿨습니다. 설명은 피그마 `showDescription`처럼 생략할 수 있습니다.
+
+짝이 없는 컴포넌트 없음.
+
+### 피그마에 없는 상태·동작
+
+| 컴포넌트 | 상태·동작                | 결정                                                            |
+| -------- | ------------------------ | --------------------------------------------------------------- |
+| `Modal`  | 버튼 `isLoading`(스피너) | 유지 (사용자 결정)                                              |
+| `Modal`  | 버튼 `disabled`          | 유지 (계획 권장안). 모양은 `CTAButton` 비활성(흰 바탕 + grey04) |
+| `Modal`  | ESC·배경 클릭으로 닫기   | 유지 (계획 권장안)                                              |

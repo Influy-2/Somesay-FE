@@ -61,7 +61,6 @@ export const RemovableProductItem = ({
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         title={`해당 제품을\n${description}`}
-        description=""
         leftButton={{
           label: '취소',
           onClick: () => setIsModalOpen(false),

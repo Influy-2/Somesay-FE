@@ -157,7 +157,6 @@ export const MyReviewEvaluationPage = () => {
             ? '평가를 삭제하시겠습니까?'
             : '코멘트를 삭제하시겠습니까?'
         }
-        description=""
         leftButton={{
           label: '취소',
           onClick: () => setModalState(null),

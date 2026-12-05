@@ -1,9 +1,8 @@
+// 컴포넌트 Modal — 제목 + 설명(생략 가능) + Secondary·Primary 버튼
 import { type ReactNode, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
-import cn from '@/utils/cn';
-
-import { Spinner } from '../loading/Spinner';
+import { CTAButton } from '../buttons/CTAButton';
 
 interface ModalButton {
   label: string;
@@ -17,7 +16,8 @@ interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   title: string;
-  description: ReactNode;
+  /** 피그마 showDescription — 없으면 제목만 보인다 */
+  description?: ReactNode;
   leftButton: ModalButton;
   rightButton: ModalButton;
 }
@@ -49,54 +49,37 @@ export const Modal = ({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="flex w-[17.9375rem] flex-col items-center gap-5 overflow-hidden bg-white px-4 pt-[1.875rem] pb-4"
+        // 피그마 모서리 20px은 Tailwind 단계에 없어 임의값으로 둔다
+        className="flex w-[17.9375rem] flex-col items-center gap-5 overflow-hidden rounded-[1.25rem] bg-white px-4 pt-[1.875rem] pb-4"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* 상단 타이틀 설명 */}
-        <div className="flex flex-col gap-2 text-center">
+        <div className="flex w-full flex-col gap-2 text-center">
           <p className="body1-b whitespace-pre-line text-black">{title}</p>
-          <div className="body2-m text-grey08">{description}</div>
+          {description && (
+            <div className="body2-m text-grey07 whitespace-pre-line">
+              {description}
+            </div>
+          )}
         </div>
 
-        {/* 버튼 */}
-        <div className="flex w-full gap-2">
-          <button
-            type="button"
+        {/* 피그마 Buttons/CTA Medium 두 개를 반씩 나눠 쓴다. grid 칸이 버튼을 칸 폭으로 늘린다. */}
+        <div className="grid w-full grid-cols-2 gap-2">
+          <CTAButton
+            size="medium"
+            variant="secondary"
+            label={leftButton.label}
             onClick={leftButton.onClick}
-            disabled={leftButton.disabled || leftButton.isLoading}
-            aria-busy={leftButton.isLoading}
-            aria-label={leftButton.label}
-            className={cn(
-              'body2-m flex h-10 flex-1 cursor-pointer items-center justify-center border border-black text-black disabled:cursor-not-allowed disabled:opacity-50',
-              leftButton.isLoading &&
-                'disabled:cursor-progress disabled:opacity-100'
-            )}
-          >
-            {leftButton.isLoading ? (
-              <Spinner className="text-black" />
-            ) : (
-              leftButton.label
-            )}
-          </button>
-          <button
-            type="button"
+            disabled={leftButton.disabled ?? false}
+            isLoading={leftButton.isLoading ?? false}
+          />
+          <CTAButton
+            size="medium"
+            variant="primary"
+            label={rightButton.label}
             onClick={rightButton.onClick}
-            disabled={rightButton.disabled || rightButton.isLoading}
-            aria-busy={rightButton.isLoading}
-            aria-label={rightButton.label}
-            // 처리 중에는 흐리게 하지 않는다. 흐리면 '누를 수 없는 버튼'과 구분되지 않는다.
-            className={cn(
-              'body2-m flex h-10 flex-1 cursor-pointer items-center justify-center bg-black text-white disabled:cursor-not-allowed disabled:opacity-50',
-              rightButton.isLoading &&
-                'disabled:cursor-progress disabled:opacity-100'
-            )}
-          >
-            {rightButton.isLoading ? (
-              <Spinner className="text-white" />
-            ) : (
-              rightButton.label
-            )}
-          </button>
+            disabled={rightButton.disabled ?? false}
+            isLoading={rightButton.isLoading ?? false}
+          />
         </div>
       </div>
     </div>,
