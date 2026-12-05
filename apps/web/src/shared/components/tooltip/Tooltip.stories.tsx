@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+
 import { Tooltip } from './Tooltip';
 
 const meta: Meta<typeof Tooltip> = {
@@ -10,45 +11,74 @@ const meta: Meta<typeof Tooltip> = {
       control: 'radio',
       options: ['default', 'withClose'],
     },
-    arrowPosition: {
+    arrow: {
       control: 'radio',
-      options: ['top', 'bottom'],
+      options: ['topLeft', 'topRight', 'bottomLeft', 'bottomRight'],
     },
-    size: {
-      control: 'radio',
-      options: ['default', 'compact'],
-    },
+  },
+  // 꼬리가 상자 밖으로 나오므로 위아래 여백을 둔다
+  decorators: [
+    (Story) => (
+      <div className="relative h-20">
+        <Story />
+      </div>
+    ),
+  ],
+  args: {
+    isVisible: true,
+    className: 'top-4 left-4',
   },
 };
 
 export default meta;
 type Story = StoryObj<typeof Tooltip>;
 
+/** 피그마 Tooltip/Default (TopLeft) */
 export const Default: Story = {
   args: {
     label: '크리에이터 이름',
-    isVisible: true,
     variant: 'default',
+    arrow: 'topLeft',
   },
 };
 
+/** 피그마 Tooltip/WithClose (BottomLeft) */
 export const WithClose: Story = {
   args: {
-    label: '프로필을 누르면 크리에이터의\n이름을 확인할 수 있어요.',
-    isVisible: true,
+    label: '리뷰를 많이 평가할 수록 추천이 정확해져요!',
     variant: 'withClose',
+    arrow: 'bottomLeft',
     onClose: () => {},
   },
 };
 
-export const CompactGuide: Story = {
+export const WithCloseBottomRight: Story = {
   args: {
-    label: '이 크리에이터의 리뷰에 사용자들이 많이 공감했어요',
-    isVisible: true,
+    ...WithClose.args,
+    arrow: 'bottomRight',
+  },
+};
+
+export const WithCloseTopLeft: Story = {
+  args: {
+    ...WithClose.args,
+    arrow: 'topLeft',
+  },
+};
+
+export const WithCloseTopRight: Story = {
+  args: {
+    ...WithClose.args,
+    arrow: 'topRight',
+  },
+};
+
+/** 두 줄 문구 */
+export const TwoLines: Story = {
+  args: {
+    label: '프로필을 누르면 크리에이터의\n이름을 확인할 수 있어요.',
     variant: 'withClose',
-    size: 'compact',
-    arrowPosition: 'top',
-    arrowOffset: 150,
+    arrow: 'bottomLeft',
     onClose: () => {},
   },
 };

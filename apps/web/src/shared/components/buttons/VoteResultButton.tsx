@@ -51,8 +51,9 @@ export const VoteResultButton = ({
           <Tooltip
             label={creatorName}
             isVisible={showTooltip}
-            className="top-7 left-1/2 -translate-x-1/2"
-            arrowClassName="left-1/2 -translate-x-1/2"
+            arrow="topLeft"
+            // 꼬리 끝(왼쪽에서 24px)이 프로필 중앙에 오도록 그만큼 당긴다
+            className="top-7 left-1/2 -translate-x-6"
           />
         )}
       </div>

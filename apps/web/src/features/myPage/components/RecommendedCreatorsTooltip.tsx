@@ -12,9 +12,8 @@ export const RecommendedCreatorsTooltip = () => {
       isVisible={isVisible}
       variant="withClose"
       onClose={() => setIsVisible(false)}
+      arrow="bottomLeft"
       className="-top-12 left-4"
-      arrowPosition="top"
-      arrowClassName="left-6"
     />
   );
 };

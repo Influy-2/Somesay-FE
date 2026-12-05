@@ -102,9 +102,8 @@ export const EvaluatedReviewCard = ({
               isVisible={showGuideTooltip}
               variant="withClose"
               {...(onCloseGuideTooltip ? { onClose: onCloseGuideTooltip } : {})}
+              arrow="bottomLeft"
               className="bottom-full left-14 mb-2"
-              arrowPosition="top"
-              arrowClassName="left-4"
             />
           )}
           <VoteResultButton
