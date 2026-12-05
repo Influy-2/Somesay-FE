@@ -1,4 +1,4 @@
-import { createBrowserRouter, Outlet } from 'react-router';
+import { createBrowserRouter, Navigate, Outlet } from 'react-router';
 import { PATH } from '@/routes/path';
 
 import { GlobalLayout } from '@/shared/components';
@@ -28,6 +28,7 @@ import { SkinTypePage } from '@/pages/mypage/account/SkinTypePage';
 import { SkinConcernPage } from '@/pages/mypage/account/SkinConcernPage';
 import { ProductFitPage } from '@/pages/mypage/account/ProductFitPage';
 import { AddProductPage } from '@/pages/mypage/account/AddProductPage';
+import { AddProductSearchPage } from '@/pages/mypage/account/AddProductSearchPage';
 import { LoginPage } from '@/pages/login/LoginPage';
 import { KakaoCallbackPage } from '@/pages/login/KakaoCallbackPage';
 import { EmailPage } from '@/pages/onboarding/EmailPage';
@@ -50,6 +51,9 @@ import { ProtectedRoute } from '@/features/auth';
 import { MyReviewEvaluationPage } from '@/pages/mypage/myReviewEvaluation/MyReviewEvaluationPage';
 import { MyReviewEvaluationProductListPage } from '@/pages/mypage/myReviewEvaluation/MyReviewEvaluationProductListPage';
 import { MyReviewEvaluationCreatorListPage } from '@/pages/mypage/myReviewEvaluation/MyReviewEvaluationCreatorListPage';
+import { WishListPage } from '@/pages/mypage/wish/WishListPage';
+import { WishProductsTab } from '@/pages/mypage/wish/WishProductsTab';
+import { WishCreatorsTab } from '@/pages/mypage/wish/WishCreatorsTab';
 
 export const appRouter = createBrowserRouter([
   {
@@ -270,6 +274,24 @@ export const appRouter = createBrowserRouter([
             ],
           },
           {
+            path: PATH.MY_PAGE.WISH.BASE,
+            element: <WishListPage />,
+            children: [
+              {
+                index: true,
+                element: <Navigate to={PATH.MY_PAGE.WISH.PRODUCTS} replace />,
+              },
+              {
+                path: PATH.MY_PAGE.WISH.PRODUCTS,
+                element: <WishProductsTab />,
+              },
+              {
+                path: PATH.MY_PAGE.WISH.CREATORS,
+                element: <WishCreatorsTab />,
+              },
+            ],
+          },
+          {
             path: PATH.MY_PAGE.ACCOUNT.BASE,
             element: <Outlet />,
             children: [
@@ -306,6 +328,10 @@ export const appRouter = createBrowserRouter([
                   {
                     path: PATH.MY_PAGE.ACCOUNT.PRODUCT_FIT.ADD_PRODUCTS,
                     element: <AddProductPage />,
+                  },
+                  {
+                    path: PATH.MY_PAGE.ACCOUNT.PRODUCT_FIT.ADD_PRODUCTS_SEARCH,
+                    element: <AddProductSearchPage />,
                   },
                 ],
               },

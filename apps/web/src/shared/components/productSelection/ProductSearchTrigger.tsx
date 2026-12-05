@@ -1,9 +1,11 @@
 import { SearchIcon } from '@/shared/icons';
 
+// 눌렀을 때 검색 화면으로 넘어가는 콜백만 받습니다.
 interface ProductSearchTriggerProps {
   onClick: () => void;
 }
 
+// 입력처럼 보이지만 실제로는 검색 화면 진입용 버튼입니다.
 export const ProductSearchTrigger = ({
   onClick,
 }: ProductSearchTriggerProps) => (
