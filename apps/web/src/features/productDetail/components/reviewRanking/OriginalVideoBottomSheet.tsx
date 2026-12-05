@@ -1,18 +1,19 @@
+// 컴포넌트 BottomSheet/OriginalVideo — 상품 상세 리뷰 랭킹에서만 쓴다
 import { BottomSheet, OriginalVideo } from '@/shared/components';
 import { useFetchTimeLinks } from '@/shared/hooks';
 import type { ProductReviewResponse } from '@somesay/shared';
 
-interface ReviewTimeLinkSheetProps {
+interface OriginalVideoBottomSheetProps {
   /** 열려 있을 때만 리뷰가 담기고, 닫히면 null이다. */
   review: ProductReviewResponse | null;
   onClose: () => void;
 }
 
 // 시트가 자기 쿼리를 들고 있어 타임링크 조회가 리뷰 목록을 리렌더시키지 않습니다.
-export const ReviewTimeLinkSheet = ({
+export const OriginalVideoBottomSheet = ({
   review,
   onClose,
-}: ReviewTimeLinkSheetProps) => {
+}: OriginalVideoBottomSheetProps) => {
   const { data: timeLinkGroup } = useFetchTimeLinks(review?.reviewId);
 
   return (

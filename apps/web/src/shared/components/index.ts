@@ -135,6 +135,7 @@ export {
   BottomSheetActionList,
   type BottomSheetAction,
 } from './bottomSheet/BottomSheetActionList';
+export { CommentBottomSheet } from './bottomSheet/CommentBottomSheet';
 
 /* filter chip */
 export { FilterChip } from './filter/FilterChip';
