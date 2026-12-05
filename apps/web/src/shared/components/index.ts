@@ -12,12 +12,10 @@ export { PageHeader } from './pageHeader/PageHeader';
 export { ReviewComment } from './comment/ReviewComment';
 
 /* chips */
-export { ChipLarge } from './chips/ChipLarge';
-export type { ChipLargeColor } from './chips/ChipLarge';
-export { CHIP_PASTEL_COLORS, getPastelChipColor } from './chips/chip.constants';
-export { ChipBasic, type ChipBasicVariant } from './chips/ChipBasic';
+export { Chip, type ChipSize } from './chips/Chip';
 export { SearchFilter } from './filter/SearchFilter';
 export { ChipAgreement } from './chips/ChipAgreement';
+export { AgreementTag } from './chips/AgreementTag';
 
 /* thumbnail */
 export { ProductCardThumbnail } from './thumbnail/ProductCardThumbnail';

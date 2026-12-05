@@ -5,7 +5,7 @@ import {
   getAgeLabel,
   type BasicCreatorProfileType,
 } from '@somesay/shared';
-import { ChipBasic } from '../chips/ChipBasic';
+import { Chip } from '../chips/Chip';
 
 interface BasicCreatorProfileProps extends BasicCreatorProfileType {
   trustRank?: number;
@@ -81,17 +81,15 @@ export const BasicCreatorProfile = ({
           )}
 
           <div className="flex items-center gap-1 p-0">
-            <ChipBasic
+            <Chip
               label={ageLabel}
-              variant={highlightedLabelSet.has(ageLabel) ? 'blue' : 'default'}
+              highlighted={highlightedLabelSet.has(ageLabel)}
             />
             {creatorSkinTypes.map(({ skinTypeId, skinTypeName }) => (
-              <ChipBasic
+              <Chip
                 key={skinTypeId}
                 label={skinTypeName}
-                variant={
-                  highlightedLabelSet.has(skinTypeName) ? 'blue' : 'default'
-                }
+                highlighted={highlightedLabelSet.has(skinTypeName)}
               />
             ))}
           </div>

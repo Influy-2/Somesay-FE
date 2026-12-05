@@ -7,7 +7,7 @@ import { Link } from 'react-router';
 
 import { PATH } from '@/routes/path';
 import { getTrustScoreLabel, getTrustScoreText } from './trustScore.utils';
-import { ChipBasic } from '@/shared/components/chips/ChipBasic';
+import { Chip } from '@/shared/components/chips/Chip';
 import { Arrow12Icon, RankNoChange12Icon, YouTube14Icon } from '@/shared/icons';
 
 export const CreatorRankingCard = ({
@@ -91,9 +91,9 @@ export const CreatorRankingCard = ({
             </div>
 
             <div className="flex min-w-0 items-center gap-1 overflow-hidden">
-              <ChipBasic label={ageLabel} />
+              <Chip label={ageLabel} />
               {skinTypeLabels.map((label) => (
-                <ChipBasic key={label} label={label} />
+                <Chip key={label} label={label} />
               ))}
             </div>
           </div>

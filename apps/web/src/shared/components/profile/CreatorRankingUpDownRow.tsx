@@ -8,7 +8,7 @@ import {
 } from '@somesay/shared';
 
 import { PATH } from '@/routes/path';
-import { ChipBasic } from '../chips/ChipBasic';
+import { Chip } from '../chips/Chip';
 import { getTrustScoreLabel, getTrustScoreText } from './trustScore.utils';
 import { YouTube14Icon, Arrow12Icon, RankNoChange12Icon } from '@/shared/icons';
 
@@ -104,15 +104,12 @@ export const CreatorRankingUpDownRow = ({
 
           {/* 칩: 나이대 + 피부타입 (내 조건과 일치하면 강조) */}
           <div className="flex items-center gap-1">
-            <ChipBasic
-              label={ageLabel}
-              variant={isMyAge(creatorAge) ? 'blue' : 'default'}
-            />
+            <Chip label={ageLabel} highlighted={isMyAge(creatorAge)} />
             {creatorSkinTypes.map(({ skinTypeId, skinTypeName }) => (
-              <ChipBasic
+              <Chip
                 key={skinTypeId}
                 label={skinTypeName}
-                variant={isMySkinTypeId(skinTypeId) ? 'blue' : 'default'}
+                highlighted={isMySkinTypeId(skinTypeId)}
               />
             ))}
           </div>

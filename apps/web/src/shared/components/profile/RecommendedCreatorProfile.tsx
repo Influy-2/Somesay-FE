@@ -5,7 +5,7 @@ import { Link } from 'react-router';
 import { getAgeLabel, type AgeType } from '@somesay/shared';
 
 import { PATH } from '@/routes/path';
-import { ChipBasic } from '../chips/ChipBasic';
+import { Chip } from '../chips/Chip';
 interface RecommendedCreatorProfileProps {
   creatorId: number;
   name: string;
@@ -39,8 +39,8 @@ export const RecommendedCreatorProfile = ({
       <div className="flex flex-col gap-1">
         <span className="body2-sb line-clamp-1">{name}</span>
         <div className="flex gap-1">
-          <ChipBasic label={getAgeLabel(age)} />
-          <ChipBasic label={skinType} />
+          <Chip label={getAgeLabel(age)} />
+          <Chip label={skinType} />
         </div>
       </div>
     </Link>

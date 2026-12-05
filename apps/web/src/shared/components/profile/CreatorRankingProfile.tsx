@@ -1,7 +1,7 @@
 // Profile/크리에이터/순위형
 
 import { YouTube14Icon } from '@/shared/icons';
-import { ChipBasic } from '../chips/ChipBasic';
+import { Chip } from '../chips/Chip';
 import { formatSubscriberCount, getSkinTypeLabels } from '@somesay/shared';
 import { getTrustScoreText } from './trustScore.utils';
 
@@ -71,7 +71,7 @@ export const CreatorRankingProfile = ({
             aria-label={`태그: ${skinTypeLabels.join(', ')}`}
           >
             {skinTypeLabels.map((tag) => (
-              <ChipBasic key={tag} label={tag} />
+              <Chip key={tag} label={tag} />
             ))}
           </div>
         </div>

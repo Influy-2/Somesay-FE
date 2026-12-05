@@ -1,7 +1,7 @@
 // Profile/리뷰카드 컴포넌트
 
 import { SomesaySmIcon, YouTube14Icon } from '@/shared/icons';
-import { ChipBasic } from '../chips/ChipBasic';
+import { Chip } from '../chips/Chip';
 import { getTrustScoreLabel, getTrustScoreText } from './trustScore.utils';
 import { formatSubscriberCount, getAgeLabel } from '@somesay/shared';
 import type { CreatorRankingResponse } from '@somesay/shared';
@@ -102,9 +102,9 @@ export const EvaluationCardProfile = ({
           </div>
           {evaluated && (
             <div className="flex items-center gap-1">
-              <ChipBasic label={getAgeLabel(creatorAge)} />
+              <Chip label={getAgeLabel(creatorAge)} />
               {creatorSkinTypes.map(({ skinTypeName: label }) => (
-                <ChipBasic key={label} label={label} />
+                <Chip key={label} label={label} />
               ))}
             </div>
           )}

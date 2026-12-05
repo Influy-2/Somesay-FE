@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { More24Icon, Toggle10Icon } from '@/shared/icons';
 import cn from '@/utils/cn';
-import { ChipAgreement } from '../chips/ChipAgreement';
+import { AgreementTag } from '../chips/AgreementTag';
 import { ReviewVoteStatusButton } from '../buttons/ReviewVoteStatusButton';
 import { Tooltip } from '../tooltip/Tooltip';
 import { ReviewProductLink } from '../product/ReviewProductLink';
@@ -132,7 +132,7 @@ export const EvaluatedReviewCard = ({
               <span className="caption1-m text-grey06 mr-0.5">
                 {review.myComment.nickname}
               </span>
-              <ChipAgreement
+              <AgreementTag
                 type={review.myComment.isAgree ? 'agree' : 'disagree'}
               />
               <button

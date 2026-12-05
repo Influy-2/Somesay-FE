@@ -4,8 +4,9 @@ import {
   type ProductReviewOverviewResponse,
 } from '@somesay/shared';
 import { useMySkinProfile } from '@/shared/hooks';
-import { ChipLarge, StarRating } from '@/shared/components';
+import { StarRating } from '@/shared/components';
 import { DotIcon, QuoteCloseIcon, QuoteOpenIcon } from '@/shared/icons';
+import { CreatorReviewSummaryChip } from './CreatorReviewSummaryChip';
 
 // 크리에이터 리뷰 요약 정보를 표시하는 섹션입니다.
 export const CreatorReviewSummarySection = ({
@@ -70,10 +71,10 @@ export const CreatorReviewSummarySection = ({
           <p className="body2-m text-grey06 mb-1.5">잘 맞는 피부 타입</p>
           <div className="flex flex-wrap gap-2.5">
             {productSkinTypes.map(({ skinTypeId, skinTypeName }) => (
-              <ChipLarge
+              <CreatorReviewSummaryChip
                 key={skinTypeId}
                 label={skinTypeName}
-                color={isMySkinTypeId(skinTypeId) ? 'blue100' : 'white'}
+                highlighted={isMySkinTypeId(skinTypeId)}
               />
             ))}
           </div>
@@ -82,10 +83,9 @@ export const CreatorReviewSummarySection = ({
           <p className="body2-m text-grey06 mb-1.5">기대 효과</p>
           <div className="flex flex-wrap gap-2.5">
             {productEffectChips.map((effect) => (
-              <ChipLarge
+              <CreatorReviewSummaryChip
                 key={effect.chipId}
                 label={effect.chipName}
-                color="white"
               />
             ))}
           </div>

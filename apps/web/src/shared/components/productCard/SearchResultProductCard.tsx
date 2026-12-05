@@ -5,7 +5,7 @@ import {
   formatPrice,
   type ProductCard,
 } from '@somesay/shared';
-import { ChipBasic } from '@/shared/components/chips/ChipBasic';
+import { Chip } from '@/shared/components/chips/Chip';
 import { AvatarStack } from './AvatarStack';
 import { Star16Icon as StarIcon } from '@/shared/icons';
 import { Link } from 'react-router';
@@ -112,10 +112,10 @@ export const SearchResultProductCard = ({
               MOCK_USER_SKIN_PROFILE.skinTypeIds.includes(skinTypeId);
 
             return (
-              <ChipBasic
+              <Chip
                 key={skinTypeId}
                 label={skinTypeName}
-                variant={isMatched ? 'blue' : 'default'}
+                highlighted={isMatched}
               />
             );
           })}
@@ -131,11 +131,7 @@ export const SearchResultProductCard = ({
               MOCK_USER_SKIN_PROFILE.expectedEffects.includes(chipName);
 
             return (
-              <ChipBasic
-                key={chipId}
-                label={chipName}
-                variant={isMatched ? 'blue' : 'default'}
-              />
+              <Chip key={chipId} label={chipName} highlighted={isMatched} />
             );
           })}
         </div>

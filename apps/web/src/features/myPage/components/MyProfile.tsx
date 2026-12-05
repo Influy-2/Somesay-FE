@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { getAgeLabel } from '@somesay/shared';
 
 import { PATH } from '@/routes/path';
-import { ChipBasic } from '@/shared/components';
+import { Chip } from '@/shared/components';
 import { ArrowMain20Icon } from '@/shared/icons';
 
 import type { AgeType, MyPageResponse } from '@somesay/shared';
@@ -47,9 +47,9 @@ export const MyProfile = ({
           {userNickname}
         </span>
         <div className="flex flex-wrap gap-1">
-          <ChipBasic label={getAgeLabel(userAge)} />
+          <Chip label={getAgeLabel(userAge)} />
           {userSkinTypes.map(({ skinTypeId, skinTypeName }) => (
-            <ChipBasic key={skinTypeId} label={skinTypeName} />
+            <Chip key={skinTypeId} label={skinTypeName} />
           ))}
         </div>
       </div>

@@ -6,7 +6,7 @@ import { getAgeLabel, type AgeType } from '@somesay/shared';
 
 import { PATH } from '@/routes/path';
 import { ArrowRight16Icon } from '@/shared/icons';
-import { ChipBasic } from '../chips/ChipBasic';
+import { Chip } from '../chips/Chip';
 interface EvaluatedCreatorItemHorizontalProps {
   creatorId: number;
   creatorProfileImgUrl: string | null;
@@ -43,8 +43,8 @@ export const EvaluatedCreatorItemHorizontal = ({
       <div className="flex flex-col gap-1">
         <span className="body1-sb line-clamp-1">{name}</span>
         <div className="flex gap-1">
-          <ChipBasic label={getAgeLabel(age)} />
-          <ChipBasic label={skinType} />
+          <Chip label={getAgeLabel(age)} />
+          <Chip label={skinType} />
         </div>
       </div>
       <div className="ml-auto flex shrink-0 items-center gap-1">

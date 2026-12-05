@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { YouTube14Icon } from '@/shared/icons';
 import { Link12Icon } from '@/shared/icons';
-import { ChipBasic } from '../chips/ChipBasic';
+import { Chip } from '../chips/Chip';
 import {
   formatSubscriberCount,
   getAgeLabel,
@@ -101,9 +101,9 @@ export const CreatorHomeProfile = ({
 
         {/* 피부/나이 칩 */}
         <div className="flex items-center gap-1 p-0">
-          <ChipBasic label={ageLabel} />
+          <Chip label={ageLabel} />
           {skinTypeLabels.map((label) => (
-            <ChipBasic key={label} label={label} />
+            <Chip key={label} label={label} />
           ))}
         </div>
       </div>

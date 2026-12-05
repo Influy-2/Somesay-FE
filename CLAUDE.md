@@ -100,8 +100,8 @@ node apps/web/scripts/feature-impact.mjs [base]           # 변경이 닿는 기
 
 ## 디자인 토큰 (`apps/web/src/styles/global.css`)
 
-- 타이포 — `headline1~4` / `subhead-{b,sb,m}` / `body{1,2}-{b,sb,m}` / `caption1-{b,sb,m}` / `caption2-m`
-- 컬러 — `grey01~09` `black` `white` `background` `error` `primary-{100,200,300,400}` `secondary-{100,200}`
+- 타이포 — `headline1~4` / `subhead-{b,sb,m}` / `body{1,2}-{b,sb,m}` / `caption1-{b,sb,m}` / `caption1.5-m` / `caption2-m`
+- 컬러 — `grey01~09` `black` `white` `background` `error` `primary-{100,200,300,400}` `secondary-{100,200}` `green-100` `red-100`
 - z-index — header 10 / dropdown 20 / overlay 30 / modal 40 / toast 50
 
 목록에 없는 값은 임의로 만들지 말고 **어떤 토큰을 쓸지 물어본다.**
