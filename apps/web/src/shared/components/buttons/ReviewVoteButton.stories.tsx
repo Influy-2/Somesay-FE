@@ -11,15 +11,22 @@ const meta: Meta<typeof ReviewVoteButton> = {
     isActive: { control: 'boolean' },
     disabled: { control: 'boolean' },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof ReviewVoteButton>;
-
-export const Default: Story = {
   args: {
     type: 'agree',
     isActive: false,
     onClick: () => {},
   },
+};
+
+export default meta;
+type Story = StoryObj<typeof ReviewVoteButton>;
+
+export const Agree: Story = {};
+
+export const Disagree: Story = {
+  args: { type: 'disagree' },
+};
+
+export const Active: Story = {
+  args: { isActive: true, disabled: true },
 };

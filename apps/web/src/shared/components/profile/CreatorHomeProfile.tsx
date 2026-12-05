@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { YouTube14Icon } from '@/shared/icons';
 import { Link12Icon } from '@/shared/icons';
 import { Chip } from '../chips/Chip';
+import { ProfileImage } from './ProfileImage';
 import {
   formatSubscriberCount,
   getAgeLabel,
@@ -55,18 +56,12 @@ export const CreatorHomeProfile = ({
       aria-label={`크리에이터: ${creatorName}, 유튜브 구독자 ${formatSubscriberCount(creatorSubscriberNum)}, ${ageLabel}, ${skinTypeLabel}`}
     >
       {/* 프로필 사진 */}
-      <div
-        className="bg-grey02 flex aspect-square h-15.25 w-15.25 shrink-0 items-center justify-center overflow-hidden rounded-full"
-        aria-hidden="true"
-      >
-        {creatorProfileImgUrl && (
-          <img
-            className="h-full w-full object-cover"
-            src={creatorProfileImgUrl}
-            alt={`${creatorName} 프로필 사진`}
-          />
-        )}
-      </div>
+      <ProfileImage
+        src={creatorProfileImgUrl}
+        size={60}
+        seed={creatorName}
+        alt={`${creatorName} 프로필 사진`}
+      />
 
       {/* 텍스트 정보 */}
       <div

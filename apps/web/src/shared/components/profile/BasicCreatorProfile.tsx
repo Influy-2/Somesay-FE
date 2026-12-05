@@ -6,6 +6,7 @@ import {
   type BasicCreatorProfileType,
 } from '@somesay/shared';
 import { Chip } from '../chips/Chip';
+import { ProfileImage } from './ProfileImage';
 
 interface BasicCreatorProfileProps extends BasicCreatorProfileType {
   trustRank?: number;
@@ -40,20 +41,7 @@ export const BasicCreatorProfile = ({
       key={creatorId}
     >
       {/* 프로필 사진 */}
-      <div
-        className="bg-grey02 flex aspect-square h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full"
-        aria-hidden="true"
-      >
-        {creatorProfileImgUrl && (
-          <img
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover"
-            src={creatorProfileImgUrl}
-            alt=""
-          />
-        )}
-      </div>
+      <ProfileImage src={creatorProfileImgUrl} size={44} seed={creatorId} />
 
       {/* 텍스트 정보 */}
       <div

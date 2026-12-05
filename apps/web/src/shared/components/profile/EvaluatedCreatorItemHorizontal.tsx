@@ -7,6 +7,7 @@ import { getAgeLabel, type AgeType } from '@somesay/shared';
 import { PATH } from '@/routes/path';
 import { ArrowRight16Icon } from '@/shared/icons';
 import { Chip } from '../chips/Chip';
+import { ProfileImage } from './ProfileImage';
 interface EvaluatedCreatorItemHorizontalProps {
   creatorId: number;
   creatorProfileImgUrl: string | null;
@@ -31,15 +32,12 @@ export const EvaluatedCreatorItemHorizontal = ({
       className="flex items-center gap-3.5 px-4 py-3"
       aria-label={`${name} 크리에이터 리뷰 평가 보기`}
     >
-      <div className="bg-grey02 size-15 shrink-0 overflow-hidden rounded-full">
-        {creatorProfileImgUrl && (
-          <img
-            src={creatorProfileImgUrl}
-            alt={name}
-            className="h-full w-full object-cover"
-          />
-        )}
-      </div>
+      <ProfileImage
+        src={creatorProfileImgUrl}
+        size={60}
+        seed={creatorId}
+        alt={name}
+      />
       <div className="flex flex-col gap-1">
         <span className="body1-sb line-clamp-1">{name}</span>
         <div className="flex gap-1">

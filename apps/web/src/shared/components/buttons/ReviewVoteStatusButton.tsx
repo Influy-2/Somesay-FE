@@ -1,64 +1,34 @@
-//Button/님리뷰에 공감/반대했어요
-
+// 컴포넌트 Buttons/ReviewVoteStatusButton — 평가 후 'N명 공감/반대'
 import { Agree18Icon, Disagree18Icon } from '@/shared/icons';
-import { useState } from 'react';
-import { Tooltip } from '../tooltip/Tooltip';
+
+import type { ReviewVoteType } from './ReviewVoteButton';
+
 interface ReviewVoteStatusButtonProps {
-  type: 'agree' | 'disagree';
-  creatorProfileImgUrl?: string;
-  creatorName?: string;
+  type: ReviewVoteType;
+  count: number;
+  onClick?: () => void;
 }
 
 export const ReviewVoteStatusButton = ({
   type,
-  creatorProfileImgUrl,
-  creatorName,
+  count,
+  onClick,
 }: ReviewVoteStatusButtonProps) => {
   const isAgree = type === 'agree';
-  const [showTooltip, setShowTooltip] = useState(false);
-
-  const handleProfileClick = () => {
-    setShowTooltip(true);
-    setTimeout(() => setShowTooltip(false), 4000);
-  };
+  const label = `${count.toLocaleString('ko-KR')}명 ${isAgree ? '공감' : '반대'}`;
 
   return (
-    <div className="bg-grey08 flex flex-1 items-center justify-center self-stretch px-2.5 py-3">
-      <div className="relative mr-2 flex items-center">
-        <button
-          type="button"
-          onClick={handleProfileClick}
-          className={`bg-grey06 size-5 shrink-0 overflow-hidden rounded-full ${
-            showTooltip
-              ? 'outline-grey01 outline outline-[1.2px] outline-offset-1'
-              : ''
-          }`}
-        >
-          {creatorProfileImgUrl && (
-            <img
-              src={creatorProfileImgUrl}
-              alt=""
-              className="h-full w-full object-cover"
-            />
-          )}
-        </button>
-        {creatorName && (
-          <Tooltip
-            label={creatorName}
-            isVisible={showTooltip}
-            className="top-7 left-1/2 -translate-x-1/2"
-            arrowClassName="left-1/2 -translate-x-1/2"
-          />
-        )}
-      </div>
-      <span className="body2-m mr-1 text-white">
-        님 리뷰에 {isAgree ? '공감했어요' : '반대했어요'}
-      </span>
+    <button
+      type="button"
+      onClick={onClick}
+      className="body2-m flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-black bg-black px-4 py-3 whitespace-nowrap text-white"
+    >
       {isAgree ? (
-        <Agree18Icon className="text-white" />
+        <Agree18Icon className="size-5" aria-hidden="true" />
       ) : (
-        <Disagree18Icon className="text-white" />
+        <Disagree18Icon className="size-5" aria-hidden="true" />
       )}
-    </div>
+      {label}
+    </button>
   );
 };

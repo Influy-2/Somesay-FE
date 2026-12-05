@@ -6,7 +6,7 @@ import { EMPTY_FILTERS } from '../constants/search.constants';
 import {
   BottomSheet,
   FilterGroupTab,
-  ResetButton,
+  FilterResetButton,
   CTAButton,
   FilterChip,
 } from '@/shared/components';
@@ -130,7 +130,7 @@ export const SearchFilterBottomSheet = ({
       footer={
         <div className="border-grey02 flex w-full shrink-0 flex-col items-center justify-center border-t bg-white px-4 pt-2 pb-7.5">
           <div className="flex w-full items-start gap-2">
-            <ResetButton onClick={handleReset} />
+            <FilterResetButton onClick={handleReset} />
             <CTAButton label="적용하기" onClick={handleSubmit} />
           </div>
         </div>

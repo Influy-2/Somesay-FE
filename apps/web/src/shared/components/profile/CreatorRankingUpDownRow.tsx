@@ -10,6 +10,7 @@ import {
 import { PATH } from '@/routes/path';
 import { Chip } from '../chips/Chip';
 import { getTrustScoreLabel, getTrustScoreText } from './trustScore.utils';
+import { ProfileImage } from './ProfileImage';
 import { YouTube14Icon, Arrow12Icon, RankNoChange12Icon } from '@/shared/icons';
 
 type CreatorRankingUpDownRowProps = CreatorRankingUpDownType & {
@@ -77,15 +78,7 @@ export const CreatorRankingUpDownRow = ({
         </div>
 
         {/* 프로필 이미지 */}
-        <div className="bg-grey02 size-[3.375rem] shrink-0 overflow-hidden rounded-full">
-          {creatorProfileImgUrl && (
-            <img
-              src={creatorProfileImgUrl}
-              alt=""
-              className="size-full object-cover"
-            />
-          )}
-        </div>
+        <ProfileImage src={creatorProfileImgUrl} size={54} seed={creatorId} />
 
         {/* 이름 + 채널 + 칩 */}
         <div className="flex flex-col gap-1.5">

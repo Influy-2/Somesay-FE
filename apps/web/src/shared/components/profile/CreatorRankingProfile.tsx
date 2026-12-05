@@ -2,6 +2,7 @@
 
 import { YouTube14Icon } from '@/shared/icons';
 import { Chip } from '../chips/Chip';
+import { ProfileImage } from './ProfileImage';
 import { formatSubscriberCount, getSkinTypeLabels } from '@somesay/shared';
 import { getTrustScoreText } from './trustScore.utils';
 
@@ -37,15 +38,12 @@ export const CreatorRankingProfile = ({
           {ranking}
         </span>
       )}
-      <div className="bg-grey02 h-11 w-11 shrink-0 overflow-hidden rounded-full">
-        {creatorProfileImgUrl && (
-          <img
-            src={creatorProfileImgUrl}
-            alt={`${nickname} 프로필 이미지`}
-            className="h-full w-full object-cover"
-          />
-        )}
-      </div>
+      <ProfileImage
+        src={creatorProfileImgUrl}
+        size={44}
+        seed={nickname}
+        alt={`${nickname} 프로필 이미지`}
+      />
       <div className="flex flex-1 flex-col">
         <div className="flex items-center gap-2">
           <span className="body1-sb">{nickname}</span>

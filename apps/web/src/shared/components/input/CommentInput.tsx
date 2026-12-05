@@ -3,6 +3,7 @@ import { useMemo, useRef, useState } from 'react';
 import { Send24Icon } from '@/shared/icons';
 import useAutoResizeTextArea from '@/shared/hooks/useAutoResizeTextarea';
 
+import { ProfileImage } from '../profile/ProfileImage';
 import { createCommentSchema } from './CommentInput.schema';
 
 interface CommentInputProps {
@@ -52,18 +53,7 @@ export const CommentInput = ({
   return (
     <div className="flex w-full items-start gap-2">
       {/* 프로필 이미지 */}
-      <div
-        className="bg-grey03 size-7 shrink-0 overflow-hidden rounded-full"
-        aria-hidden
-      >
-        {profileImageSrc && (
-          <img
-            src={profileImageSrc}
-            alt=""
-            className="size-full object-cover"
-          />
-        )}
-      </div>
+      <ProfileImage src={profileImageSrc} size={28} />
 
       {/* 텍스트 입력 및 버튼 영역 */}
       <form className="flex flex-1 gap-2" onSubmit={handleSubmit}>

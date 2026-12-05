@@ -4,7 +4,8 @@ import { useState, useEffect, useRef } from 'react';
 import { More24Icon, Toggle10Icon } from '@/shared/icons';
 import cn from '@/utils/cn';
 import { AgreementTag } from '../chips/AgreementTag';
-import { ReviewVoteStatusButton } from '../buttons/ReviewVoteStatusButton';
+import { VoteResultButton } from '../buttons/VoteResultButton';
+import { ProfileImage } from '../profile/ProfileImage';
 import { Tooltip } from '../tooltip/Tooltip';
 import { ReviewProductLink } from '../product/ReviewProductLink';
 import { StarRating } from '../rating/StarRating';
@@ -106,7 +107,7 @@ export const EvaluatedReviewCard = ({
               arrowClassName="left-4"
             />
           )}
-          <ReviewVoteStatusButton
+          <VoteResultButton
             type={review.isAgreed ? 'agree' : 'disagree'}
             {...(review.creatorName ? { creatorName: review.creatorName } : {})}
           />
@@ -128,7 +129,7 @@ export const EvaluatedReviewCard = ({
           <div className="flex flex-col gap-2">
             {/* 프로필 + 아이디 + chip + 더보기 */}
             <div className="flex items-center gap-1.5">
-              <div className="bg-grey03 size-5 shrink-0 overflow-hidden rounded-full" />
+              <ProfileImage size={20} seed={review.myComment.nickname} />
               <span className="caption1-m text-grey06 mr-0.5">
                 {review.myComment.nickname}
               </span>

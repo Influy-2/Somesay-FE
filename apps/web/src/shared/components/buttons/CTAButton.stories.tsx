@@ -8,26 +8,39 @@ const meta: Meta<typeof CTAButton> = {
   tags: ['autodocs'],
   argTypes: {
     label: { control: 'text' },
+    variant: { control: 'radio', options: ['primary', 'secondary'] },
+    size: { control: 'radio', options: ['large', 'medium'] },
     disabled: { control: 'boolean' },
     isLoading: { control: 'boolean' },
+  },
+  args: {
+    label: '평가 시작하기',
+    onClick: () => {},
   },
 };
 
 export default meta;
 type Story = StoryObj<typeof CTAButton>;
 
-export const Default: Story = {
-  args: {
-    label: '샘플 텍스트',
-    onClick: () => {},
-  },
+export const Default: Story = {};
+
+export const Secondary: Story = {
+  args: { variant: 'secondary' },
 };
 
 export const Disabled: Story = {
-  args: { ...Default.args, disabled: true },
+  args: { disabled: true },
 };
 
-/** 처리 중 — 검정 유지 + 흰 스피너 (가이드 7) */
+export const Medium: Story = {
+  args: { size: 'medium', label: '버튼' },
+};
+
+export const MediumSecondary: Story = {
+  args: { size: 'medium', variant: 'secondary', label: '버튼' },
+};
+
+/** 처리 중 — 원래 색 유지 + 스피너 (가이드 7) */
 export const Loading: Story = {
-  args: { ...Default.args, isLoading: true },
+  args: { isLoading: true },
 };

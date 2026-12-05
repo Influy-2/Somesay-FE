@@ -7,6 +7,7 @@ import { Link } from 'react-router';
 
 import { PATH } from '@/routes/path';
 import { getTrustScoreLabel, getTrustScoreText } from './trustScore.utils';
+import { ProfileImage } from './ProfileImage';
 import { Chip } from '@/shared/components/chips/Chip';
 import { Arrow12Icon, RankNoChange12Icon, YouTube14Icon } from '@/shared/icons';
 
@@ -65,17 +66,7 @@ export const CreatorRankingCard = ({
         </div>
 
         <div className="flex min-w-0 flex-1 items-center gap-4">
-          <div className="bg-grey02 size-[3.375rem] shrink-0 overflow-hidden rounded-full">
-            {creatorProfileImgUrl && (
-              <img
-                src={creatorProfileImgUrl}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="size-full object-cover"
-              />
-            )}
-          </div>
+          <ProfileImage src={creatorProfileImgUrl} size={54} seed={creatorId} />
 
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
             <div className="flex min-w-0 items-center gap-2">

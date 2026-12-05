@@ -43,22 +43,28 @@ export { RecommendedCreatorProfile } from './profile/RecommendedCreatorProfile';
 export { EvaluatedCreatorItemVertical } from './profile/EvaluatedCreatorItemVertical';
 export { EvaluatedCreatorItemHorizontal } from './profile/EvaluatedCreatorItemHorizontal';
 export { ConsumerReviewProfile } from './profile/ConsumerReviewProfile';
-export { ProfileNoImage } from './profile/ProfileNoImage';
+export { ProfileImage } from './profile/ProfileImage';
 export { formatTrustScore } from './profile/trustScore.utils';
 
 /* buttons */
 export { HeartButton } from './buttons/HeartButton';
 export { BlackHeartButton } from './buttons/BlackHeartButton';
 export { MoreButton } from './buttons/MoreButton';
+export type { MoreButtonIcon, MoreButtonVariant } from './buttons/MoreButton';
 export { ReviewVoteButton } from './buttons/ReviewVoteButton';
 export type { ReviewVoteType } from './buttons/ReviewVoteButton';
 export { CTAButton } from './buttons/CTAButton';
-export { ResetButton } from './buttons/ResetButton';
+export type { CTAButtonVariant, CTAButtonSize } from './buttons/CTAButton';
+export { FilterResetButton } from './buttons/FilterResetButton';
 export { OnOffButton } from './buttons/OnOffButton';
 export { FloatingButtonPlus } from './buttons/FloatingButtonPlus';
 export { ShareButton } from './buttons/ShareButton';
 export { FloatingButtonScrollToTop } from './buttons/FloatingButtonScrollToTop';
 export { ReviewVoteStatusButton } from './buttons/ReviewVoteStatusButton';
+export { VoteResultButton } from './buttons/VoteResultButton';
+export { CommentCountButton } from './buttons/CommentCountButton';
+export { KeywordToggleButton } from './buttons/KeywordToggleButton';
+export { YouTubeChannelButton } from './buttons/YouTubeChannelButton';
 
 /* ratebar */
 export { RateBar } from './ratebar/RateBar';

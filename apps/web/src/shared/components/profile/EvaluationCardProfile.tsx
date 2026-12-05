@@ -2,6 +2,7 @@
 
 import { SomesaySmIcon, YouTube14Icon } from '@/shared/icons';
 import { Chip } from '../chips/Chip';
+import { ProfileImage } from './ProfileImage';
 import { getTrustScoreLabel, getTrustScoreText } from './trustScore.utils';
 import { formatSubscriberCount, getAgeLabel } from '@somesay/shared';
 import type { CreatorRankingResponse } from '@somesay/shared';
@@ -47,18 +48,12 @@ export const EvaluationCardProfile = ({
     >
       {/* 프로필 이미지 */}
       {evaluated ? (
-        <div
-          className="bg-grey02 size-11 shrink-0 overflow-hidden rounded-full"
-          aria-hidden="true"
-        >
-          {creatorProfileImgUrl && (
-            <img
-              src={creatorProfileImgUrl}
-              alt={`${creatorName} 프로필`}
-              className="size-full object-cover"
-            />
-          )}
-        </div>
+        <ProfileImage
+          src={creatorProfileImgUrl}
+          size={44}
+          seed={creatorName}
+          alt={`${creatorName} 프로필`}
+        />
       ) : (
         <div
           className="bg-grey04 size-11 shrink-0 rounded-full"
