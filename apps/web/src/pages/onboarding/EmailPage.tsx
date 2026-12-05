@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import {
+  EmailInput,
   emailSchema,
   getNextOnboardingPath,
   OnboardingLayout,
   useOnboardingStore,
 } from '@/features/onboarding';
-import { EmailInput } from '@/shared/components';
 
 const EMAIL_DOMAINS = ['gmail.com', 'naver.com', 'daum.net', 'nate.com'];
 

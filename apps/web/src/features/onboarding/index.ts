@@ -6,6 +6,8 @@ export { OnboardingProgressBar } from './components/OnboardingProgressBar';
 export { OnboardingProductSearch } from './components/OnboardingProductSearch';
 export { OnboardingProductSelection } from './components/OnboardingProductSelection';
 export { AgreementCheckbox } from './components/AgreementCheckbox';
+export { EmailInput } from './components/EmailInput';
+export { VerificationCodeInput } from './components/VerificationCodeInput';
 export {
   OnboardingIndexRedirect,
   OnboardingRouteGuard,

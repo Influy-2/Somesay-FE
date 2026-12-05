@@ -92,9 +92,7 @@ export const useCreatorWish = () => {
     onError: (_error, { creatorId, isWished }) => {
       // 바뀐 값이 boolean 하나뿐이라 스냅샷 없이 이전 값을 다시 써서 되돌립니다.
       setCreatorWishInCache(queryClient, creatorId, isWished);
-      showSnackbar('크리에이터 찜 상태를 변경하지 못했어요.', {
-        variant: 'error',
-      });
+      showSnackbar('크리에이터 찜 상태를 변경하지 못했어요.');
     },
     onSuccess: ({ creatorId, wishStatus }) => {
       setCreatorWishInCache(queryClient, creatorId, wishStatus === 'LIKE');

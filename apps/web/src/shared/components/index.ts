@@ -159,16 +159,15 @@ export { Modal } from './modal/Modal';
 
 /* input */
 export { CommentInput } from './input/CommentInput';
-
-/* input field */
-export { InputField } from './inputField/InputField';
+export {
+  InputFieldBase,
+  type InputFieldBaseProps,
+} from './input/InputFieldBase';
+export { TextFieldInput } from './input/TextFieldInput';
+export { NicknameInput } from './input/NicknameInput';
 
 /* tooltip */
 export { Tooltip } from './tooltip/Tooltip';
-export { CharacterCountInput } from './inputField/CharacterCountInput';
-export { TextArea } from './inputField/TextArea';
-export { VerificationCodeInput } from './inputField/VerificationCodeInput';
-export { EmailInput } from './inputField/EmailInput';
 
 /* product selection */
 export * from './productSelection';

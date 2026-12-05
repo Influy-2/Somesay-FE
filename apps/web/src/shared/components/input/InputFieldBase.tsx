@@ -1,3 +1,4 @@
+// 입력 필드 골격 — 피그마 Input/TextField·Onboarding 입력들이 공유하는 상자 + 안내 문구
 import {
   useId,
   type ChangeEventHandler,
@@ -55,7 +56,7 @@ export const InputFieldBase = ({
     <div className={cn('flex w-full flex-col items-center', className)}>
       <div
         className={cn(
-          'bg-grey01 flex h-[42px] w-full items-center px-3 py-2',
+          'bg-grey01 flex h-10.5 w-full items-center rounded-lg px-3 py-2',
           state === 'error' && 'border-error border',
           fieldClassName
         )}

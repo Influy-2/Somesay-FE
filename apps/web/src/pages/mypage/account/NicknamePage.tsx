@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { CharacterCountInput, PageHeader } from '@/shared/components';
+import { NicknameInput, PageHeader } from '@/shared/components';
 import { Back24Icon } from '@/shared/icons';
 import { useAuth, usePatchUserBasicInfo } from '@/shared/hooks';
 import { NICKNAME_MAX_LENGTH, nicknameSchema } from '@/shared/schemas';
@@ -60,7 +60,7 @@ export const NicknamePage = () => {
         ]}
       />
       <div className="px-4 pt-10">
-        <CharacterCountInput
+        <NicknameInput
           value={nickname}
           onChange={handleChange}
           placeholder="닉네임을 입력해주세요"

@@ -1,5 +1,6 @@
+// 컴포넌트 Input/Onboarding/VerificationCode — 회원가입 인증번호 화면에서만 쓴다
 import cn from '@/utils/cn';
-import { InputFieldBase, type InputFieldBaseProps } from './InputFieldBase';
+import { InputFieldBase, type InputFieldBaseProps } from '@/shared/components';
 
 export interface VerificationCodeInputProps extends Omit<
   InputFieldBaseProps,

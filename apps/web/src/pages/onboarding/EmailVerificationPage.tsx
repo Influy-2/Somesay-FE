@@ -5,8 +5,8 @@ import {
   OnboardingLayout,
   useEmailVerification,
   useOnboardingStore,
+  VerificationCodeInput,
 } from '@/features/onboarding';
-import { VerificationCodeInput } from '@/shared/components';
 import { CheckOnIcon } from '@/shared/icons';
 import { useSnackbarStore } from '@/shared/stores';
 

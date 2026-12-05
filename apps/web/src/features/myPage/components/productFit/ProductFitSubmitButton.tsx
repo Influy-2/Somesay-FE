@@ -43,12 +43,7 @@ export const ProductFitSubmitButton = ({
           onSuccess();
         },
         onError: () =>
-          showSnackbar(
-            '상품을 추가하지 못했어요. 잠시 후 다시 시도해 주세요.',
-            {
-              variant: 'error',
-            }
-          ),
+          showSnackbar('상품을 추가하지 못했어요. 잠시 후 다시 시도해 주세요.'),
       }
     );
   };

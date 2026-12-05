@@ -1,4 +1,5 @@
-import { InputFieldBase, type InputFieldBaseProps } from './InputFieldBase';
+// 컴포넌트 Input/Onboarding/Email — 회원가입 이메일 화면에서만 쓴다
+import { InputFieldBase, type InputFieldBaseProps } from '@/shared/components';
 
 type EmailInputBaseProps = Omit<
   InputFieldBaseProps,
@@ -39,7 +40,7 @@ export const EmailInput = ({
         hasSuggestions ? (
           <ul
             aria-label="이메일 주소 추천"
-            className="border-grey02 mt-1 flex w-full flex-col gap-4 border bg-white p-3"
+            className="border-grey02 mt-1 flex w-full flex-col gap-4 rounded-lg border bg-white p-3"
           >
             {suggestionItems.map((suggestion) => (
               <li key={suggestion}>

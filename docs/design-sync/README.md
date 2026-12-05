@@ -280,3 +280,34 @@
 | ------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------- |
 | `CategoryAccordion` | 열리면 제목이 굵어짐 (`subhead-b`)               | 삭제. 피그마 Default·Open 변형과 리디자인 화면 인스턴스 4개 모두 Subhead_sb로 같음 |
 | `CategoryAccordion` | 대분류 이미지가 없으면 `grey04` 원으로 자리 채움 | 유지. 서버 응답에 이미지가 빠질 때의 대비                                          |
+
+## Input Field 단계 (`shared/components/input/` · `features/onboarding/components/`)
+
+`shared/components/inputField/` 폴더를 없애고 공용 입력을 `input/`으로 모았습니다. 기준은 화면 2곳 이상 사용입니다.
+
+- 공용 — `InputFieldBase`(입력 상자 골격, 모서리 8px), `TextFieldInput`(피그마 `Input/TextField`, 상자 안 글자 수),
+  `NicknameInput`(피그마 `Input/Onboarding/Nickname`, 회원가입·내 계정 두 화면. 이전 `CharacterCountInput`), `CommentInput`
+- 온보딩 전용으로 내림 — `EmailInput`(`Input/Onboarding/Email`), `VerificationCodeInput`(`Input/Onboarding/VerificationCode`). 각각 한 화면에서만 써서 스토리도 지웠습니다
+- 삭제 — 사용처가 없던 `InputField`, `TextArea`. 피그마 `Input/TextArea`·`Input/SelectField`는 쓰는 화면(1:1 문의 등)을 만들 때 다시 만듭니다
+
+글자 수 오류(닉네임 InvalidLength, 코멘트 최소 글자)일 때만 현재 글자 수가 빨갛게 바뀝니다. 다른 오류(중복·문자 규칙)는 회색 그대로입니다.
+이메일 추천 목록에 모서리 8px을 넣었습니다.
+`CommentInput`은 프로필 28 → 36, 빈 상태는 알약(`h-10 rounded-full`) 안에 안내 문구와 글자 수를 한 줄로, 작성 중에는 모서리 16px 상자에 글 아래 글자 수(현재 `grey07`/전체 `grey05`)와 바깥 전송 버튼으로 바꿨습니다.
+안내 문구 색 `grey06` → `grey05`, 오류는 `Input/TextField` Error처럼 빨간 테두리 + `caption1-m` 문구로 바꿨고, 최소 글자 문구를 피그마대로 "20자 이상 작성해 주세요."로 고쳤습니다.
+
+| 코드 이름 | 위치                                        | 사용처 수 | 메모                                              |
+| --------- | ------------------------------------------- | --------- | ------------------------------------------------- |
+| (없음)    | 피그마 `Input/ChatInput` · `Input/AIPrompt` | 0         | 코드에 아직 화면이 없음. 해당 화면을 만들 때 판단 |
+
+### 피그마에 없는 상태·동작
+
+| 컴포넌트        | 상태·동작                                                                     | 결정                                          |
+| --------------- | ----------------------------------------------------------------------------- | --------------------------------------------- |
+| `CommentInput`  | 빈 채로 포커스만 받아도 작성 중 모양 + 전송 버튼 표시                         | 미정 (사용자 확인 필요). 기존 동작 유지       |
+| `CommentInput`  | Enter는 전송, Shift+Enter는 줄바꿈 (한글 조합 중 Enter는 무시)                | 미정. 기존 동작 유지                          |
+| `CommentInput`  | 글이 길어지면 상자가 늘어나다 100px(약 4줄)에서 멈추고 안에서 스크롤          | 미정. 피그마 Writing은 4줄까지만 보여 줌      |
+| `CommentInput`  | 200자를 넘는 입력은 막음                                                      | 미정. 기존 동작 유지                          |
+| `CommentInput`  | 다시 입력하면 오류 문구가 사라짐                                              | 미정. 기존 동작 유지                          |
+| `CommentInput`  | 전송하면 입력창을 비움                                                        | 미정. 기존 동작 유지                          |
+| `CommentInput`  | 링크 삽입·금칙어 오류 문구 (피그마에는 최소 글자 오류만 있음)                 | 미정. 검증 규칙이라 유지                      |
+| `NicknameInput` | `allowLengthOverflow` — 12자를 넘겨 입력하게 두고 길이 오류로 알림 (회원가입) | 유지. 피그마 InvalidLength를 보여 주려면 필요 |

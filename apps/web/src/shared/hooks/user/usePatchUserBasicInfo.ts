@@ -13,9 +13,7 @@ interface UpdateBasicInfoOptions {
 const showUpdateError = () =>
   useSnackbarStore
     .getState()
-    .showSnackbar('정보를 수정하지 못했어요. 잠시 후 다시 시도해 주세요.', {
-      variant: 'error',
-    });
+    .showSnackbar('정보를 수정하지 못했어요. 잠시 후 다시 시도해 주세요.');
 
 // 닉네임·성별·연령 중 바꾼 값만 받아 기본 정보를 수정합니다.
 export const usePatchUserBasicInfo = () => {
