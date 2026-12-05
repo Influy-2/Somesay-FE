@@ -2,8 +2,6 @@ import { create } from 'zustand';
 
 import type { SnackbarPlacement } from '@/shared/constants';
 
-export type SnackbarVariant = 'default' | 'error';
-
 export interface SnackbarAction {
   label: string;
   onClick: () => void;
@@ -12,13 +10,11 @@ export interface SnackbarAction {
 interface SnackbarItem {
   id: number;
   message: string;
-  variant: SnackbarVariant;
   placement: SnackbarPlacement;
   action?: SnackbarAction;
 }
 
 interface ShowSnackbarOptions {
-  variant?: SnackbarVariant;
   placement?: SnackbarPlacement;
   action?: SnackbarAction;
 }
@@ -38,7 +34,6 @@ export const useSnackbarStore = create<SnackbarState>((set) => ({
       current: {
         id: ++nextSnackbarId,
         message,
-        variant: options.variant ?? 'default',
         placement: options.placement ?? 'default',
         ...(options.action ? { action: options.action } : {}),
       },
