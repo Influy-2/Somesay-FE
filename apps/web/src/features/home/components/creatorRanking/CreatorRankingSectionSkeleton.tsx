@@ -1,4 +1,4 @@
-import { CreatorRankingUpDownRowSkeleton } from '@/shared/components';
+import { CreatorRankingProfileSkeleton } from '@/shared/components';
 
 const CREATOR_RANKING_SKELETON_COUNT = 5;
 
@@ -12,10 +12,9 @@ export const CreatorRankingSectionSkeleton = () => (
     className="flex flex-col items-start gap-6 self-stretch py-0"
   >
     {Array.from({ length: CREATOR_RANKING_SKELETON_COUNT }).map((_, index) => (
-      <CreatorRankingUpDownRowSkeleton
-        key={`creator-ranking-skeleton-${index}`}
-        ranking={index + 1}
-      />
+      <li key={`creator-ranking-skeleton-${index}`} className="w-full">
+        <CreatorRankingProfileSkeleton ranking={index + 1} />
+      </li>
     ))}
   </ol>
 );

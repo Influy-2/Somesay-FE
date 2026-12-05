@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { getRankingTabPath } from '@/features/ranking';
 import {
-  CreatorRankingUpDownRow,
+  CreatorRankingProfile,
   MoreButton,
   Tooltip,
 } from '@/shared/components';
@@ -87,12 +87,13 @@ export const CreatorRankingSection = () => {
             )}
           >
             {creatorRankingData?.map((creator) => (
-              <CreatorRankingUpDownRow
-                {...creator}
-                isMyAge={isMyAge}
-                isMySkinTypeId={isMySkinTypeId}
-                key={creator.creatorId}
-              />
+              <li key={creator.creatorId} className="w-full">
+                <CreatorRankingProfile
+                  {...creator}
+                  isMyAge={isMyAge}
+                  isMySkinTypeId={isMySkinTypeId}
+                />
+              </li>
             ))}
           </ol>
         )}
