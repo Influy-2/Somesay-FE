@@ -232,9 +232,10 @@
 | `Tooltip` | 꼬리 위치를 자유롭게(`arrowOffset`·`arrowClassName`, 가운데 꼬리) | 삭제 (사용자 결정). 피그마 4방향만. `VoteResultButton`은 TopLeft로 |
 | `Tooltip` | 여러 줄 문구                                                      | 피그마에도 있음 (상품 상세·내 리뷰 평가 인스턴스가 두 줄)          |
 
-## List·Divider 단계 (`shared/components/list/` · `divider/`)
+## List·Divider 단계 (`features/myPage/components/` · `shared/components/divider/`)
 
-피그마 `List`는 마이페이지·내 계정 두 화면에서 쓰여 `features/myPage`의 `InfoSection`·`InfoRow`를 `shared/components/list/`로 옮겼습니다. 이름은 그대로 두고 파일 첫 줄에 피그마 이름을 적었습니다.
+피그마 `List`는 `InfoSection`·`InfoRow`입니다. 마이페이지·내 계정·제품 적합도 모두 마이페이지 feature 안이라 `features/myPage`에 둡니다 (한때 shared로 옮겼다가 되돌림). 이름은 그대로 두고 파일 첫 줄에 피그마 이름을 적었습니다.
+`Divider`도 지금은 마이페이지에서만 쓰지만 도메인과 무관한 디자인 시스템 원자라 shared에 둡니다.
 메뉴 라벨을 없는 클래스 `text-grey-black`에서 `text-black`으로, 화살표를 `ArrowMain20`(grey06)에서 피그마 `ArrowRight16`(black)으로 바꿨습니다.
 피그마 `Divider/Big`은 `Divider`로 만들어 마이페이지의 굵은 구분선 두 개를 바꿨습니다.
 

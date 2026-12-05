@@ -1,5 +1,5 @@
 // InfoRow.tsx
-// 컴포넌트 List/MenuItem — 값(WithValue)이 있으면 화살표 앞에 붙인다
+// 피그마 컴포넌트 List/MenuItem — 값(WithValue)이 있으면 화살표 앞에 붙인다
 import { Link } from 'react-router';
 import { ArrowRight16Icon } from '@/shared/icons';
 

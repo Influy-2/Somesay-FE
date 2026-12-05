@@ -1,5 +1,7 @@
 import { PATH } from '@/routes/path';
 import {
+  InfoRow,
+  InfoSection,
   MyActivityStatistics,
   MyPageFeedback,
   MyPageSummarySkeleton,
@@ -7,7 +9,7 @@ import {
   RecommendedCreators,
   RecommendedCreatorsTooltip,
 } from '@/features/myPage';
-import { Divider, InfoRow, InfoSection, PageHeader } from '@/shared/components';
+import { Divider, PageHeader } from '@/shared/components';
 import { useAuth, useFetchUserMyPage } from '@/shared/hooks';
 import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 

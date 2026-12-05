@@ -2,6 +2,8 @@
 export { AddProductList } from './components/productFit/AddProductList';
 export { AddProductSearch } from './components/productFit/AddProductSearch';
 export { AccountProfileImage } from './components/AccountProfileImage';
+export { InfoRow } from './components/InfoRow';
+export { InfoSection } from './components/InfoSection';
 export { MyActivityStatistics } from './components/MyActivityStatistics';
 export { MyPageFeedback } from './components/MyPageFeedback';
 export { MyPageSummarySkeleton } from './components/MyPageSummarySkeleton';

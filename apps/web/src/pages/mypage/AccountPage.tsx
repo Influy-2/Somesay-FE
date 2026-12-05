@@ -3,10 +3,12 @@ import { useNavigate } from 'react-router';
 import { PATH } from '@/routes/path';
 import { getAgeLabel } from '@somesay/shared';
 
-import { InfoRow, InfoSection, Modal, PageHeader } from '@/shared/components';
+import { Modal, PageHeader } from '@/shared/components';
 import { Back24Icon } from '@/shared/icons';
 import {
   GENDER_LABELS,
+  InfoRow,
+  InfoSection,
   AccountProfileImage,
   ProductFitSection,
 } from '@/features/myPage';
