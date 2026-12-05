@@ -173,8 +173,8 @@ Props가 8개를 넘으면 **컴포넌트를 쪼갤 때다.** 표시 단위를 �
 
 ## 로딩 · 에러 · 빈 상태
 
-- 스켈레톤 — 파일명 `{대상}Skeleton.tsx`, 원자는 `shared/components/loading/LoadingBlock`.
-  실제 콘텐츠와 같은 제목을 유지하고 `role="status"` + `aria-busy="true"` + `aria-label="~를 불러오는 중"`.
+- 스켈레톤 — `{대상}Skeleton.tsx`, 원자는 `shared/components/loading/`의 `Skeleton` · `SkeletonText`.
+  `role="status"` + `aria-busy="true"` + `aria-label="~를 불러오는 중"`.
 - 빈 상태 — `{대상}EmptyState.tsx`.
 - 조회 실패 — 화면 안에서 안내할 수 있으면 `throwOnError: false`로 두고 섹션 내부에서 처리한다.
   전역 폴백은 `shared/components/error/GlobalError.tsx`.

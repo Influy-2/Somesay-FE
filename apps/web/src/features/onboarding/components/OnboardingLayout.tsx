@@ -27,6 +27,7 @@ interface OnboardingLayoutProps {
     label: string;
     onClick: () => void;
     disabled?: boolean;
+    isLoading?: boolean;
     showPrevious: boolean;
   };
 }
@@ -101,6 +102,9 @@ export const OnboardingLayout = ({
               {...(cta.disabled === undefined
                 ? {}
                 : { disabled: cta.disabled })}
+              {...(cta.isLoading === undefined
+                ? {}
+                : { isLoading: cta.isLoading })}
             />
           </div>
         </div>

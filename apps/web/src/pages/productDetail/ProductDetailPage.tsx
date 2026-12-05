@@ -3,6 +3,7 @@ import { PageHeader, ShareButton } from '@/shared/components';
 import { ArrowBackIcon, HomeOffIcon } from '@/shared/icons';
 import {
   ProductHero,
+  ProductHeroSkeleton,
   ProductReviewCtaBar,
   CreatorReviewSummarySection,
   ReviewRankingList,
@@ -10,6 +11,8 @@ import {
   useProductDetail,
 } from '@/features/productDetail';
 import { PATH } from '@/routes/path';
+import cn from '@/utils/cn';
+import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 
 export const ProductDetailPage = () => {
   const navigate = useNavigate();
@@ -29,6 +32,7 @@ export const ProductDetailPage = () => {
     hasError,
     onHeartToggle,
   } = useProductDetail(productId);
+  const fadeIn = useFadeInAfterPending(isLoading);
 
   // TODO: 리뷰 평가 페이지로 이동 (화면 준비 전까지 홈으로 보낸다)
   const handleGoToReviewEvaluation = () => navigate(PATH.HOME.BASE);
@@ -77,21 +81,17 @@ export const ProductDetailPage = () => {
           </div>
         )}
 
-        {isLoading && (
-          <div className="body2-m bg-white px-4 py-10 text-center">
-            상품 정보를 불러오는 중이에요.
-          </div>
-        )}
+        {isLoading && <ProductHeroSkeleton />}
 
         {product && (
-          <>
+          <div className={cn('flex flex-col gap-2', fadeIn)}>
             <ProductHero product={product} onHeartToggle={onHeartToggle} />
             {reviewOverview && (
               <CreatorReviewSummarySection {...reviewOverview} />
             )}
             <ReviewRankingList {...(productId ? { productId } : {})} />
             <SimilarProductsList products={similarProducts} />
-          </>
+          </div>
         )}
       </div>
 

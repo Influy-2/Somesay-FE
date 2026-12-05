@@ -11,7 +11,9 @@ const meta: Meta<typeof CreatorRankingUpDownRowSkeleton> = {
 export default meta;
 type Story = StoryObj<typeof CreatorRankingUpDownRowSkeleton>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  args: { ranking: 1 },
+};
 
 export const List: Story = {
   render: () => (
@@ -19,6 +21,7 @@ export const List: Story = {
       {Array.from({ length: 5 }).map((_, index) => (
         <CreatorRankingUpDownRowSkeleton
           key={`creator-ranking-row-skeleton-story-${index}`}
+          ranking={index + 1}
         />
       ))}
     </ol>

@@ -34,7 +34,7 @@ export const OnboardingCompleteDialog = ({
     rightButton={{
       label: '완료',
       onClick: onComplete,
-      disabled: isSubmitting,
+      isLoading: isSubmitting,
     }}
   />
 );

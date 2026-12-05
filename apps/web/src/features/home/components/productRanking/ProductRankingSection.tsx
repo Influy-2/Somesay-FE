@@ -1,6 +1,8 @@
 import { getRankingTabPath } from '@/features/ranking';
 import { HomeProductRankingCard, MoreButton } from '@/shared/components';
 import { useFetchHomeProductRanking, useProductWish } from '@/shared/hooks';
+import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
+import cn from '@/utils/cn';
 import { ProductRankingSectionSkeleton } from './ProductRankingSectionSkeleton';
 
 export const ProductRankingSection = () => {
@@ -10,6 +12,7 @@ export const ProductRankingSection = () => {
     isPending,
     isError,
   } = useFetchHomeProductRanking();
+  const fadeIn = useFadeInAfterPending(isPending);
 
   if (isError || (!isPending && productsRankingData.length === 0)) {
     return null;
@@ -29,7 +32,12 @@ export const ProductRankingSection = () => {
         {isPending ? (
           <ProductRankingSectionSkeleton />
         ) : (
-          <div className="grid grid-cols-2 grid-rows-2 content-start items-start gap-[1.5rem_.25rem] self-stretch">
+          <div
+            className={cn(
+              'grid grid-cols-2 grid-rows-2 content-start items-start gap-[1.5rem_.25rem] self-stretch',
+              fadeIn
+            )}
+          >
             {productsRankingData.map((product, index) => (
               <HomeProductRankingCard
                 {...product}

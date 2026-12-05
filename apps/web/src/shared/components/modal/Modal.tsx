@@ -1,10 +1,16 @@
 import { type ReactNode, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
+import cn from '@/utils/cn';
+
+import { Spinner } from '../loading/Spinner';
+
 interface ModalButton {
   label: string;
   onClick: () => void;
   disabled?: boolean;
+  /** 사용자 액션 처리 중 — 스피너를 띄우고 다시 누르지 못하게 한다 (가이드 7) */
+  isLoading?: boolean;
 }
 
 interface ModalProps {
@@ -57,18 +63,39 @@ export const Modal = ({
           <button
             type="button"
             onClick={leftButton.onClick}
-            disabled={leftButton.disabled}
-            className="body2-m flex h-10 flex-1 cursor-pointer items-center justify-center border border-black text-black disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={leftButton.disabled || leftButton.isLoading}
+            aria-busy={leftButton.isLoading}
+            aria-label={leftButton.label}
+            className={cn(
+              'body2-m flex h-10 flex-1 cursor-pointer items-center justify-center border border-black text-black disabled:cursor-not-allowed disabled:opacity-50',
+              leftButton.isLoading &&
+                'disabled:cursor-progress disabled:opacity-100'
+            )}
           >
-            {leftButton.label}
+            {leftButton.isLoading ? (
+              <Spinner className="text-black" />
+            ) : (
+              leftButton.label
+            )}
           </button>
           <button
             type="button"
             onClick={rightButton.onClick}
-            disabled={rightButton.disabled}
-            className="body2-m flex h-10 flex-1 cursor-pointer items-center justify-center bg-black text-white disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={rightButton.disabled || rightButton.isLoading}
+            aria-busy={rightButton.isLoading}
+            aria-label={rightButton.label}
+            // 처리 중에는 흐리게 하지 않는다. 흐리면 '누를 수 없는 버튼'과 구분되지 않는다.
+            className={cn(
+              'body2-m flex h-10 flex-1 cursor-pointer items-center justify-center bg-black text-white disabled:cursor-not-allowed disabled:opacity-50',
+              rightButton.isLoading &&
+                'disabled:cursor-progress disabled:opacity-100'
+            )}
           >
-            {rightButton.label}
+            {rightButton.isLoading ? (
+              <Spinner className="text-white" />
+            ) : (
+              rightButton.label
+            )}
           </button>
         </div>
       </div>

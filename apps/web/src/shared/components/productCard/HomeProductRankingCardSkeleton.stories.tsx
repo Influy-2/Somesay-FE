@@ -14,7 +14,7 @@ type Story = StoryObj<typeof HomeProductRankingCardSkeleton>;
 export const Default: Story = {
   render: () => (
     <div className="w-44">
-      <HomeProductRankingCardSkeleton />
+      <HomeProductRankingCardSkeleton ranking={1} />
     </div>
   ),
 };
@@ -25,6 +25,7 @@ export const List: Story = {
       {Array.from({ length: 4 }).map((_, index) => (
         <HomeProductRankingCardSkeleton
           key={`home-product-ranking-card-skeleton-story-${index}`}
+          ranking={index + 1}
         />
       ))}
     </div>

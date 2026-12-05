@@ -28,3 +28,12 @@ export const Default: Story = {
     rightButton: { label: '확인', onClick: () => {} },
   },
 };
+
+/** 확인 처리 중 — 버튼 안 스피너 + 비활성화 (가이드 7) */
+export const Loading: Story = {
+  args: {
+    ...Default.args,
+    leftButton: { label: '취소', onClick: () => {}, disabled: true },
+    rightButton: { label: '확인', onClick: () => {}, isLoading: true },
+  },
+};

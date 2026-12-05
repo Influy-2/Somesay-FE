@@ -1,4 +1,7 @@
 import { SearchResultProductCard } from '@/shared/components';
+import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
+import cn from '@/utils/cn';
+import { SubcategoryProductListSkeleton } from './SubcategoryProductListSkeleton';
 import type { ProductCard } from '@somesay/shared';
 
 interface SubcategoryProductListProps {
@@ -16,12 +19,13 @@ export const SubcategoryProductList = ({
   isError,
   onRetry,
 }: SubcategoryProductListProps) => {
-  // TODO: SubcategoryProductListSkeleton으로 교체
+  const fadeIn = useFadeInAfterPending(isLoading);
+
   if (isLoading) {
     return (
-      <p role="status" className="body2-m text-grey06 px-4 py-16 text-center">
-        상품을 불러오는 중이에요.
-      </p>
+      <div role="status" aria-busy="true" aria-label="상품을 불러오는 중">
+        <SubcategoryProductListSkeleton />
+      </div>
     );
   }
 
@@ -58,7 +62,7 @@ export const SubcategoryProductList = ({
     <ul
       data-feature="F-0049"
       aria-label="상품 목록"
-      className="flex flex-col gap-6"
+      className={cn('flex flex-col gap-6', fadeIn)}
     >
       {products.map((product) => (
         <li key={product.productId}>

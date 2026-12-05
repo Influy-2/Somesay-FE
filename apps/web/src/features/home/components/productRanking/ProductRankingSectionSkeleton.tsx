@@ -12,6 +12,7 @@ export const ProductRankingSectionSkeleton = () => (
     {Array.from({ length: PRODUCT_RANKING_SKELETON_COUNT }).map((_, index) => (
       <HomeProductRankingCardSkeleton
         key={`product-ranking-skeleton-${index}`}
+        ranking={index + 1}
       />
     ))}
   </div>

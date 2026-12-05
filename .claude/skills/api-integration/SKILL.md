@@ -48,7 +48,8 @@ git diff packages/shared/src/api/generated/openapi.ts
 3. `apps/web/src/shared/hooks/{도메인}/use{X}.ts` — 아래 패턴
 4. 상품 카드·상세를 담는 GET이면 `packages/shared/src/query/productWishCache.ts`의 `WISH_QUERY_PREFIXES`에 경로 추가
 5. barrel 등록 — `shared/hooks/index.ts`
-6. `pnpm type-check`
+6. 화면의 `MOCK_*`를 훅으로 바꿔 `isPending` 분기가 생기면 로딩 UI는 `skeleton` 스킬로 만든다
+7. `pnpm type-check`
 
 ## 4. React Query 옵션 판단
 

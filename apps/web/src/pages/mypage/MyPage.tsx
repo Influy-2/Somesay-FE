@@ -11,11 +11,13 @@ import {
 } from '@/features/myPage';
 import { PageHeader } from '@/shared/components';
 import { useAuth, useFetchUserMyPage } from '@/shared/hooks';
+import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 
 export const MyPage = () => {
   // 마이페이지 응답에 연령이 없어 /users/info 캐시에서 채웁니다.
   const { user } = useAuth();
   const { data, isPending, isError, refetch } = useFetchUserMyPage();
+  const fadeIn = useFadeInAfterPending(isPending);
 
   // 프로필과 활동 통계는 같은 쿼리에서 오므로 로딩·에러를 한 덩어리로 다룹니다.
   const renderSummary = () => {
@@ -31,7 +33,7 @@ export const MyPage = () => {
     }
 
     return (
-      <>
+      <div className={fadeIn}>
         <MyProfile
           userProfileImgUrl={data.userProfileImgUrl}
           userNickname={data.userNickname}
@@ -45,7 +47,7 @@ export const MyPage = () => {
           userDisagreeCount={data.userDisagreeCount}
           userCommentCount={data.userCommentCount}
         />
-      </>
+      </div>
     );
   };
 

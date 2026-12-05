@@ -26,7 +26,11 @@ export { ProductCardThumbnail } from './thumbnail/ProductCardThumbnail';
 export { LoadingImage } from './image/LoadingImage';
 
 /* loading */
-export { LoadingBlock } from './loading/LoadingBlock';
+export { Skeleton } from './loading/Skeleton';
+export { SkeletonText } from './loading/SkeletonText';
+export { Spinner } from './loading/Spinner';
+export { ZERO_WIDTH_SPACE } from './loading/skeleton.constants';
+export type { SkeletonTone, TypoToken } from './loading/skeleton.constants';
 
 /* profile */
 export { BasicCreatorProfile } from './profile/BasicCreatorProfile';
@@ -86,6 +90,7 @@ export { BasicProductCard } from './productCard/BasicProductCard';
 export { BasicProductCardSkeleton } from './productCard/BasicProductCardSkeleton';
 export { HomeProductRankingCard } from './productCard/HomeProductRankingCard';
 export { HomeProductRankingCardSkeleton } from './productCard/HomeProductRankingCardSkeleton';
+export { SearchResultProductCardSkeleton } from './productCard/SearchResultProductCardSkeleton';
 export { ProductRankingCard } from './productCard/ProductRankingCard';
 export { SearchResultProductCard } from './productCard/SearchResultProductCard';
 export { HorizontalScrollProductCard } from './productCard/HorizontalScrollProductCard';

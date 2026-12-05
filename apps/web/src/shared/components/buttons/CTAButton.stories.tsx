@@ -9,6 +9,7 @@ const meta: Meta<typeof CTAButton> = {
   argTypes: {
     label: { control: 'text' },
     disabled: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
   },
 };
 
@@ -20,4 +21,13 @@ export const Default: Story = {
     label: '샘플 텍스트',
     onClick: () => {},
   },
+};
+
+export const Disabled: Story = {
+  args: { ...Default.args, disabled: true },
+};
+
+/** 처리 중 — 검정 유지 + 흰 스피너 (가이드 7) */
+export const Loading: Story = {
+  args: { ...Default.args, isLoading: true },
 };

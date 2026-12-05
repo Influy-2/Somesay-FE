@@ -3,6 +3,8 @@ import { Link } from 'react-router';
 import { ProductCardThumbnail, CreatorReviewCard } from '@/shared/components';
 import { SummaryBox } from './SummaryBox';
 import { useCarousel } from '@/shared/hooks/useCarousel';
+import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
+import cn from '@/utils/cn';
 import { CarouselIndicator } from '@/shared/components/indicator/CarouselIndicator';
 import { PATH } from '@/routes/path';
 import { useFetchHomeCuration, useFetchUserInfo } from '@/shared/hooks';
@@ -20,8 +22,11 @@ export const BestReviewSection = () => {
     isPending,
     isError,
   } = useFetchHomeCuration(selectedSkinTypeId, canFetchCuration);
+  // 회원 정보를 기다리는 동안도 스켈레톤이 보이므로 함께 로딩으로 본다
+  const isLoading = !canFetchCuration || isPending;
+  const fadeIn = useFadeInAfterPending(isLoading);
 
-  if (!canFetchCuration || isPending) {
+  if (isLoading) {
     return <BestReviewSkeleton />;
   }
 
@@ -33,7 +38,7 @@ export const BestReviewSection = () => {
   const { reviews, skinTypeName } = curation;
 
   return (
-    <div data-feature="F-0007" className="w-full overflow-auto">
+    <div data-feature="F-0007" className={cn('w-full overflow-auto', fadeIn)}>
       <section
         aria-labelledby="best-review-title"
         aria-busy={isPending}
