@@ -13,7 +13,7 @@ export { ReviewComment } from './comment/ReviewComment';
 
 /* chips */
 export { Chip, type ChipSize } from './chips/Chip';
-export { SearchFilter } from './filter/SearchFilter';
+export { DropdownFilter } from './filter/DropdownFilter';
 export { ChipAgreement } from './chips/ChipAgreement';
 export { AgreementTag } from './chips/AgreementTag';
 

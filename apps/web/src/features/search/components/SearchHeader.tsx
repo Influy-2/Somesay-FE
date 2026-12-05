@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Back24Icon } from '@/shared/icons';
-import { SearchBar, SearchFilter, TabBar } from '@/shared/components';
+import { DropdownFilter, SearchBar, TabBar } from '@/shared/components';
 import { SearchFilterBottomSheet } from './SearchFilterBottomSheet';
 import type {
   SearchFilterGroupType,
@@ -111,7 +111,7 @@ export const SearchHeader = ({
               className="scrollbar-hide border-b-grey03 flex w-full gap-3 overflow-x-auto border-b px-4 py-3.5"
             >
               {FILTER_GROUP_CONFIG.map(({ key, placeholder }) => (
-                <SearchFilter
+                <DropdownFilter
                   key={key}
                   placeholder={placeholder}
                   selectedLabel={selectedFilters[key].map((v) =>

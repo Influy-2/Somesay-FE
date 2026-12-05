@@ -12,7 +12,7 @@ import {
 import {
   HorizontalCategoriesTab,
   PageHeader,
-  SearchFilter,
+  DropdownFilter,
   SortBar,
 } from '@/shared/components';
 import { Back24Icon, Search24Icon } from '@/shared/icons';
@@ -60,12 +60,12 @@ export const SubcategoriesPage = () => {
   // 필터는 데이터 없이 동작해 카테고리 로딩 중에도 그대로 둡니다 (가이드 6-7).
   const filterRow = (
     <div className="border-grey02 flex gap-3 border-y px-4 py-3.5">
-      <SearchFilter
+      <DropdownFilter
         placeholder="피부타입"
         selectedLabel={selectedFilters.skinType}
         onClick={() => openFilter('skinType')}
       />
-      <SearchFilter
+      <DropdownFilter
         placeholder="기대효과"
         selectedLabel={selectedFilters.effect}
         onClick={() => openFilter('effect')}

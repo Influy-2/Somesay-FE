@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { SearchFilter } from './SearchFilter';
+import { DropdownFilter } from './DropdownFilter';
 
-const meta: Meta<typeof SearchFilter> = {
-  title: 'Shared/Filter/SearchFilter',
-  component: SearchFilter,
+const meta: Meta<typeof DropdownFilter> = {
+  title: 'Shared/Filter/DropdownFilter',
+  component: DropdownFilter,
   tags: ['autodocs'],
   argTypes: {
     placeholder: { control: 'text' },
@@ -13,7 +13,7 @@ const meta: Meta<typeof SearchFilter> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof SearchFilter>;
+type Story = StoryObj<typeof DropdownFilter>;
 
 // 선택 없음 — placeholder 표시
 export const Default: Story = {

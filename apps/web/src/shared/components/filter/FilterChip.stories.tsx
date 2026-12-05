@@ -6,20 +6,32 @@ const meta: Meta<typeof FilterChip> = {
   title: 'Shared/Filter/FilterChip',
   component: FilterChip,
   tags: ['autodocs'],
+  args: {
+    label: '코 피지',
+    isSelected: false,
+    disabled: false,
+    onClick: () => {},
+  },
   argTypes: {
     label: { control: 'text' },
     isSelected: { control: 'boolean' },
+    disabled: { control: 'boolean' },
   },
 };
 
 export default meta;
 type Story = StoryObj<typeof FilterChip>;
 
-export const Default: Story = {
-  args: {
-    label: '샘플 텍스트',
-    isSelected: false,
+export const Default: Story = {};
 
-    onClick: () => {},
+export const Selected: Story = {
+  args: {
+    isSelected: true,
+  },
+};
+
+export const Disabled: Story = {
+  args: {
+    disabled: true,
   },
 };
