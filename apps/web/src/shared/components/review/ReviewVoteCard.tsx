@@ -24,13 +24,11 @@ export const ReviewVoteCard = ({
       <div className="flex w-full gap-4">
         <ReviewVoteButton
           type="agree"
-          isActive={selectedVote === 'agree'}
           onClick={() => onClickVote('agree')}
           disabled={selectedVote !== null}
         />
         <ReviewVoteButton
           type="disagree"
-          isActive={selectedVote === 'disagree'}
           onClick={() => onClickVote('disagree')}
           disabled={selectedVote !== null}
         />
