@@ -51,8 +51,7 @@ export const usePatchUserBasicInfo = () => {
     const userGender = patch.userGender ?? userInfo.userGender;
     const userAge = patch.userAge ?? userInfo.userAge;
 
-    // TODO: 서버는 null을 "유지"로 받는다고 설명하지만 요청 스펙이 non-null이라 보낼 수 없습니다.
-    // 백엔드에 BasicInfoRequest nullable 표시를 요청했고, 회신 전까지는 빈 값이 있으면 막습니다.
+    // /users/info는 가입 완료 전에도 조회돼 응답 타입이 nullable입니다.
     if (userNickname === null || userGender === null || userAge === null) {
       showUpdateError();
       return;
