@@ -86,6 +86,13 @@ export { EvaluatedReviewCard } from './review/EvaluatedReviewCard';
 export { OriginalVideoCard } from './review/OriginalVideoCard';
 export { OriginalVideo } from './review/OriginalVideo';
 
+/* list */
+export { InfoSection } from './list/InfoSection';
+export { InfoRow } from './list/InfoRow';
+
+/* divider */
+export { Divider } from './divider/Divider';
+
 /* indicator */
 export { CarouselIndicator } from './indicator/CarouselIndicator';
 

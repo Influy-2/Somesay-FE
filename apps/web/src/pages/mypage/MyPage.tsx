@@ -1,7 +1,5 @@
 import { PATH } from '@/routes/path';
 import {
-  InfoRow,
-  InfoSection,
   MyActivityStatistics,
   MyPageFeedback,
   MyPageSummarySkeleton,
@@ -9,7 +7,7 @@ import {
   RecommendedCreators,
   RecommendedCreatorsTooltip,
 } from '@/features/myPage';
-import { PageHeader } from '@/shared/components';
+import { Divider, InfoRow, InfoSection, PageHeader } from '@/shared/components';
 import { useAuth, useFetchUserMyPage } from '@/shared/hooks';
 import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 
@@ -57,7 +55,7 @@ export const MyPage = () => {
 
       <div className="flex flex-col px-4">{renderSummary()}</div>
 
-      <hr className="bg-grey01 my-7 h-1.75 border-0" />
+      <Divider className="my-7" />
 
       {/* 좌우 여백은 섹션이 직접 다룹니다 — 캐러셀이 화면 끝까지 흘러야 해서요. */}
       <div data-feature={['F-0057', 'F-0058']} className="relative">
@@ -65,7 +63,7 @@ export const MyPage = () => {
         <RecommendedCreators />
       </div>
 
-      <hr className="bg-grey01 h-1.75 border-0" />
+      <Divider />
 
       <div className="divide-grey03 flex flex-col divide-y px-4 pb-10">
         <InfoSection title="나의 활동">

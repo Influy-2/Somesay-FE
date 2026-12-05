@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { PATH } from '@/routes/path';
-import { InfoSection } from './InfoSection';
+import { InfoSection } from '@/shared/components';
 import { ArrowMain20Icon } from '@/shared/icons';
 import type { UserProductItemResponse } from '@somesay/shared';
 
