@@ -1,6 +1,6 @@
-import cn from '@/utils/cn';
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { ProgressBar } from '@/shared/components';
 import { Help16Icon } from '@/shared/icons';
 import { ArrowMain24Icon } from '@/shared/icons';
 import { formatTrustScore } from '@/shared/components';
@@ -104,12 +104,10 @@ export const CreatorHomeTrustScore = ({
           </div>
 
           {/* 바 그래프 */}
-          <div className="bg-grey03 h-1.5 w-full overflow-hidden">
-            <div
-              className={cn('h-full bg-black transition-all')}
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
+          <ProgressBar
+            value={progressPercent}
+            label="공감률 90% 이상 리뷰 비율"
+          />
         </div>
       </div>
 

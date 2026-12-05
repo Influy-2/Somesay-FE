@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ProgressBar } from '@/shared/components';
 import {
   ONBOARDING_PROGRESS_STEP_COUNT,
   ONBOARDING_PROGRESS_STEPS,
@@ -43,19 +44,11 @@ export const OnboardingProgressBar = ({
   }, [currentStep, setPreviousProgressStep, targetPercentage]);
 
   return (
-    <div
-      className="bg-grey02 h-1 w-full"
-      role="progressbar"
-      aria-label="회원가입 진행률"
-      aria-valuenow={currentStepNumber}
-      aria-valuemin={1}
-      aria-valuemax={ONBOARDING_PROGRESS_STEP_COUNT}
-      aria-valuetext={`${currentStepNumber}/${ONBOARDING_PROGRESS_STEP_COUNT}단계`}
-    >
-      <div
-        className="bg-grey08 h-full transition-[width] duration-500 ease-out motion-reduce:transition-none"
-        style={{ width: `${displayedPercentage}%` }}
-      />
-    </div>
+    <ProgressBar
+      value={displayedPercentage}
+      label="회원가입 진행률"
+      valueText={`${currentStepNumber}/${ONBOARDING_PROGRESS_STEP_COUNT}단계`}
+      className="h-1"
+    />
   );
 };

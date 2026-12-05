@@ -93,6 +93,9 @@ export { InfoRow } from './list/InfoRow';
 /* divider */
 export { Divider } from './divider/Divider';
 
+/* progress bar */
+export { ProgressBar } from './progressBar/ProgressBar';
+
 /* indicator */
 export { CarouselIndicator } from './indicator/CarouselIndicator';
 
