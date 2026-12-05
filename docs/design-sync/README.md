@@ -349,3 +349,45 @@
 | 컴포넌트              | 상태·동작                                                 | 결정                                                   |
 | --------------------- | --------------------------------------------------------- | ------------------------------------------------------ |
 | `PRODUCT_SORT_LABELS` | 서버 `RECOMMEND`(상품 목록)·`RELEVANCE`(검색 기본값) 정렬 | 라벨 없음. 피그마에 선택지가 없어 화면에 노출하지 않음 |
+
+## Profile 단계 (`shared/components/profile/` · `features/productDetail/`)
+
+피그마 `컴포넌트 > Profile`(13070:56277)과 맞췄습니다. 같은 피그마 컴포넌트를 두 벌로 만든 랭킹 행(`CreatorRankingCard`·`CreatorRankingUpDownRow`)은 `CreatorRankingProfile` 하나로 합쳤습니다.
+리뷰·랭킹 응답에 채널 주소가 없는 경우가 많아 `YouTubeChannelButton`의 `href`를 선택값으로 바꾸고, 주소가 없으면 화살표 없는 알약으로 그립니다.
+공용 프로필 다섯 개에는 모두 `…Skeleton`과 스토리를 두었습니다.
+
+| 피그마                                      | 코드 (이전 → 이후)                                                         | 위치                                    |
+| ------------------------------------------- | -------------------------------------------------------------------------- | --------------------------------------- |
+| `Profile/Default` (TrustScore)              | `BasicCreatorProfile` → `DefaultProfile`                                   | shared                                  |
+| `Profile/CreatorRanked`                     | `CreatorRankingProfile` → `CreatorRankedProfile`                           | shared                                  |
+| `Profile/CreatorRanking` (Up·Down·NoChange) | `CreatorRankingCard` + `CreatorRankingUpDownRow` → `CreatorRankingProfile` | shared (홈·랭킹)                        |
+| `Profile/CreatorHome`                       | `CreatorHomeProfile`                                                       | shared                                  |
+| `Profile/EvaluationCardProfile`             | `EvaluationCardProfile`                                                    | shared                                  |
+| `Profile/BrandLink`                         | `BrandProfile` → `BrandLinkProfile`                                        | `features/productDetail` (상품 상세만)  |
+| `Profile/Brand` (Dark)                      | `BrandHomeHero` 안에서 직접 그림. 브랜드명만 `headline4`로 맞춤            | `features/brandHome`                    |
+| `Profile/SearchResult`                      | (없음)                                                                     | 크리에이터 검색 화면이 코드에 없어 보류 |
+
+| 코드 이름                                                       | 위치                         | 사용처 수           | 메모                                                  |
+| --------------------------------------------------------------- | ---------------------------- | ------------------- | ----------------------------------------------------- |
+| `RecommendedCreatorProfile`                                     | `shared/components/profile/` | 1 (마이페이지)      | 피그마 Profile 섹션에 짝이 없음. 이번에 건드리지 않음 |
+| `EvaluatedCreatorItemVertical`·`EvaluatedCreatorItemHorizontal` | `shared/components/profile/` | 2 (리뷰 평가 내역)  | 짝이 없음. 선택 테두리 보류 건 포함                   |
+| `ConsumerReviewProfile`                                         | `shared/components/profile/` | 1 (`ReviewComment`) | 짝이 없음                                             |
+
+### 추정한 값
+
+| 컴포넌트                | 내용                                                                                                         |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `EvaluationCardProfile` | 피그마 인스턴스가 앞 칩 2개 배경을 `bg/brand-subtle`로 덮어쓰는데 강조 규칙이 불분명해 기본 칩으로 둠        |
+| `EvaluationCardProfile` | 평가 전 사진 덮개는 불투명 검정(`#161616`) 원이라 사진을 받지 않고 `bg-black` 원만 그림 (블러는 보이지 않음) |
+| `CreatorRankingProfile` | 순위 칸 폭 23px → `w-6`                                                                                      |
+
+### 피그마에 없는 상태·동작
+
+| 컴포넌트                | 상태·동작                                                              | 결정                                                                  |
+| ----------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `YouTubeChannelButton`  | 채널 주소가 없으면 화살표 없는 알약 (누를 수 없음)                     | 유지. 백엔드에 리뷰·랭킹 응답의 `creatorYoutubeLink` 추가를 요청할 것 |
+| `CreatorRankingProfile` | 홈에서 내 나이·피부 타입과 같은 칩을 강조 (`isMyAge`·`isMySkinTypeId`) | 유지. 피그마 랭킹 화면에는 강조가 없음                                |
+| `DefaultProfile`        | 신뢰도 점수가 없으면 점수 문구를 숨기고, 순위는 10위 이내만 보임       | 유지                                                                  |
+| `CreatorRankedProfile`  | 순위가 null이거나 30위 밖이면 숫자를 숨김                              | 유지                                                                  |
+| `EvaluationCardProfile` | 순위가 30위 밖이면 "신뢰도 N위"를 숨김                                 | 유지                                                                  |
+| `CreatorHomeProfile`    | 찜을 누르면 숫자를 바로 ±1 (낙관적 갱신)                               | 유지                                                                  |
