@@ -1,4 +1,3 @@
-import { Move12Icon } from '@/shared/icons';
 import { formatPrice, type CreatorReviewResponse } from '@somesay/shared';
 import { StarRating } from '../rating/StarRating';
 
@@ -53,7 +52,6 @@ export const CreatorHomeReviewCard = ({
           <span className="line-clamp-1">{productName}</span>
           <span>{formatPrice(productPrice)}</span>
         </div>
-        <Move12Icon aria-hidden="true" />
       </div>
       {/* 별점 + 리뷰 내용 */}
       <div
