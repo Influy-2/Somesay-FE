@@ -34,9 +34,9 @@ export const ReviewCommentSheet = ({
       onClose={onClose}
       ariaLabel="코멘트 전체보기"
       header={
-        <div className="body1-sb px-4 text-center">
+        <h2 className="body1-sb px-4 text-left">
           이 리뷰에 대한 코멘트 ({review?.reviewCommentCount ?? 0})
-        </div>
+        </h2>
       }
     >
       <ReviewCommentList comments={comments} />

@@ -5,7 +5,9 @@ import {
   Delete24Icon,
   Edit24Icon,
 } from '@/shared/icons';
-import { BottomSheet } from '@/shared/components';
+import { BottomSheet, BottomSheetActionList } from '@/shared/components';
+
+import type { BottomSheetAction } from '@/shared/components';
 
 type SheetState =
   | { type: 'vote'; reviewId: number; isAgreed: boolean }
@@ -29,6 +31,46 @@ export const ReviewEvaluationBottomSheet = ({
   onEditComment,
   onDeleteComment,
 }: ReviewEvaluationBottomSheetProps) => {
+  // 동작을 실행하면 시트는 항상 닫는다.
+  const withClose = (action: (reviewId: number) => void, reviewId: number) => {
+    return () => {
+      action(reviewId);
+      onClose();
+    };
+  };
+
+  const getActions = (): BottomSheetAction[] => {
+    if (state?.type === 'vote') {
+      return [
+        {
+          label: `'${state.isAgreed ? '반대해요' : '공감해요'}'로 바꾸기`,
+          icon: state.isAgreed ? <Disagree18Icon /> : <Agree18Icon />,
+          onClick: withClose(onChangeVote, state.reviewId),
+        },
+        {
+          label: '평가 삭제하기',
+          icon: <Delete24Icon />,
+          onClick: withClose(onDeleteVote, state.reviewId),
+        },
+      ];
+    }
+    if (state?.type === 'comment') {
+      return [
+        {
+          label: '코멘트 수정하기',
+          icon: <Edit24Icon />,
+          onClick: withClose(onEditComment, state.reviewId),
+        },
+        {
+          label: '코멘트 삭제하기',
+          icon: <Delete24Icon />,
+          onClick: withClose(onDeleteComment, state.reviewId),
+        },
+      ];
+    }
+    return [];
+  };
+
   return (
     <BottomSheet
       isOpen={state !== null}
@@ -36,66 +78,7 @@ export const ReviewEvaluationBottomSheet = ({
       ariaLabel={state?.type === 'vote' ? '평가 옵션' : '코멘트 옵션'}
       size="compact"
     >
-      {state?.type === 'vote' && (
-        <ul className="flex flex-col px-4 pt-2 pb-8">
-          <li>
-            <button
-              type="button"
-              onClick={() => {
-                onChangeVote(state.reviewId);
-                onClose();
-              }}
-              className="body1-sb flex w-full items-center gap-3 py-5"
-            >
-              {state.isAgreed ? <Disagree18Icon /> : <Agree18Icon />}
-              <span>'{state.isAgreed ? '반대해요' : '공감해요'}'로 바꾸기</span>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              onClick={() => {
-                onDeleteVote(state.reviewId);
-                onClose();
-              }}
-              className="body1-sb flex w-full items-center gap-3 py-5"
-            >
-              <Delete24Icon />
-              <span>평가 삭제하기</span>
-            </button>
-          </li>
-        </ul>
-      )}
-      {state?.type === 'comment' && (
-        <ul className="flex flex-col px-4 pt-2 pb-8">
-          <li>
-            <button
-              type="button"
-              onClick={() => {
-                onEditComment(state.reviewId);
-                onClose();
-              }}
-              className="body1-sb flex w-full items-center gap-3 py-5"
-            >
-              <Edit24Icon />
-              <span>코멘트 수정하기</span>
-            </button>
-          </li>
-          <li className="border-grey03 border-t">
-            <button
-              type="button"
-              onClick={() => {
-                onDeleteComment(state.reviewId);
-                onClose();
-              }}
-              className="body1-sb flex w-full items-center gap-3 py-5"
-            >
-              <Delete24Icon />
-              <span>코멘트 삭제하기</span>
-            </button>
-          </li>
-        </ul>
-      )}
+      <BottomSheetActionList actions={getActions()} />
     </BottomSheet>
   );
 };

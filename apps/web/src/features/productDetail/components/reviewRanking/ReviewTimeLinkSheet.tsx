@@ -19,10 +19,10 @@ export const ReviewTimeLinkSheet = ({
     <BottomSheet
       isOpen={review !== null}
       onClose={onClose}
-      ariaLabel="리뷰 원본 전체보기"
+      ariaLabel="리뷰 원본 전체 보기"
       header={
         <div className="flex flex-col gap-1 px-4">
-          <p className="body1-sb text-center">리뷰 원본 전체보기</p>
+          <h2 className="body1-sb text-center">리뷰 원본 전체 보기</h2>
           <p className="body2-m text-grey06 pb-3.5 text-center">
             텍스트 요약은 아래 원본 영상 리뷰들을 종합한 내용입니다.
           </p>
