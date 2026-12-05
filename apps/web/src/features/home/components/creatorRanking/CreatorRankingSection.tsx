@@ -110,7 +110,14 @@ export const CreatorRankingSection = () => {
       </div>
       <div className="flex w-full flex-col items-center justify-center gap-5">
         {isPending ? (
-          <CreatorRankingSectionSkeleton />
+          <div
+            role="status"
+            aria-busy="true"
+            aria-label="크리에이터 랭킹을 불러오는 중"
+            className="self-stretch"
+          >
+            <CreatorRankingSectionSkeleton />
+          </div>
         ) : (
           <ol
             className={cn(

@@ -19,7 +19,11 @@ export const SubcategoryLoadMore = ({
   return (
     <div ref={loadMoreRef} className="min-h-10 pb-10">
       {/* 무한 스크롤 추가 로딩은 하단에 1개만 (가이드 6-5) */}
-      {isFetchingNextPage && <SubcategoryProductListSkeleton count={1} />}
+      {isFetchingNextPage && (
+        <div role="status" aria-busy="true" aria-label="상품을 더 불러오는 중">
+          <SubcategoryProductListSkeleton count={1} />
+        </div>
+      )}
       {isFetchNextPageError && !isFetchingNextPage && (
         <div
           role="alert"

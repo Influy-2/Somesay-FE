@@ -8,15 +8,14 @@ interface BrandProductListSkeletonProps {
   count?: number;
 }
 
-/** 브랜드 상품 목록의 골격입니다. */
+/**
+ * 브랜드 상품 목록의 골격입니다.
+ * 목록 의미를 지키고 status 중첩을 막으려고 status는 쓰는 쪽이 답니다.
+ */
 export const BrandProductListSkeleton = ({
   count = BRAND_PRODUCT_SKELETON_COUNT,
 }: BrandProductListSkeletonProps) => (
-  <ul
-    role="status"
-    aria-label="브랜드 상품을 불러오는 중"
-    className="flex flex-col gap-6 pt-2"
-  >
+  <ul aria-hidden="true" className="flex flex-col gap-6 pt-2">
     {Array.from({ length: count }).map((_, index) => (
       <li key={`brand-product-skeleton-${index}`}>
         <SearchResultProductCardSkeleton />

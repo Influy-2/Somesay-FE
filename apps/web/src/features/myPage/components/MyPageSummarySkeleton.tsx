@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 
 import { PATH } from '@/routes/path';
-import { Skeleton, SkeletonText } from '@/shared/components';
+import { Skeleton, SkeletonText, ZERO_WIDTH_SPACE } from '@/shared/components';
 import { MainArrow20Icon, MainArrowIcon } from '@/shared/icons';
 
 const STATISTICS_ROW_LABELS = ['공감한 리뷰', '반대한 리뷰', '코멘트'];
@@ -30,7 +30,7 @@ export const MyPageSummarySkeleton = () => {
         <div className="ml-3 flex min-w-0 flex-1 flex-col gap-2">
           {/* 닉네임은 타이포 토큰이 아닌 20px/150%라 줄 높이를 직접 맞춘다 */}
           <span className="relative block text-[1.25rem] leading-[150%]">
-            {'​'}
+            {ZERO_WIDTH_SPACE}
             <Skeleton className="absolute top-1/2 left-0 h-5.5 w-28 -translate-y-1/2" />
           </span>
           <div className="flex gap-1">

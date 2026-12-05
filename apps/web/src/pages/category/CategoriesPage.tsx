@@ -19,7 +19,11 @@ export const CategoriesPage = () => {
 
   const renderCategoryList = () => {
     if (isPending) {
-      return <CategoryListSkeleton />;
+      return (
+        <div role="status" aria-busy="true" aria-label="카테고리를 불러오는 중">
+          <CategoryListSkeleton />
+        </div>
+      );
     }
 
     // TODO: 재시도 버튼이 있는 에러 안내 UI로 교체

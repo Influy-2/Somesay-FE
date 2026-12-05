@@ -29,6 +29,7 @@ export { LoadingImage } from './image/LoadingImage';
 export { Skeleton } from './loading/Skeleton';
 export { SkeletonText } from './loading/SkeletonText';
 export { Spinner } from './loading/Spinner';
+export { ZERO_WIDTH_SPACE } from './loading/skeleton.constants';
 export type { SkeletonTone, TypoToken } from './loading/skeleton.constants';
 
 /* profile */

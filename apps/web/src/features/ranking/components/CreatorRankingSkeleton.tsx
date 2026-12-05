@@ -12,16 +12,18 @@ interface CreatorRankingSkeletonProps {
   className?: string;
 }
 
-/** 랭킹 페이지 크리에이터 랭킹 카드(`CreatorRankingCard`)의 골격입니다. */
+/**
+ * 랭킹 페이지 크리에이터 랭킹 카드(`CreatorRankingCard`)의 골격입니다.
+ * 목록 의미를 지키려고 status는 쓰는 쪽이 답니다.
+ */
 export const CreatorRankingSkeleton = ({
   count = CREATOR_RANKING_LOADING_COUNT,
   startRanking = 1,
   className,
 }: CreatorRankingSkeletonProps) => (
   <ol
+    aria-hidden="true"
     className={cn('flex flex-col gap-8 px-4 py-6', className)}
-    role="status"
-    aria-label="크리에이터 랭킹을 불러오는 중"
   >
     {Array.from({ length: count }).map((_, index) => (
       <li

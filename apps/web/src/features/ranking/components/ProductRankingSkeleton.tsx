@@ -10,16 +10,15 @@ interface ProductRankingSkeletonProps {
   startRanking?: number;
 }
 
-/** 랭킹 페이지 상품 랭킹 카드(`ProductRankingCard`)의 골격입니다. */
+/**
+ * 랭킹 페이지 상품 랭킹 카드(`ProductRankingCard`)의 골격입니다.
+ * 목록 의미를 지키려고 status는 쓰는 쪽이 답니다.
+ */
 export const ProductRankingSkeleton = ({
   count = PRODUCT_RANKING_LOADING_COUNT,
   startRanking = 1,
 }: ProductRankingSkeletonProps) => (
-  <ol
-    className="grid grid-cols-2 gap-y-6"
-    role="status"
-    aria-label="상품 랭킹을 불러오는 중"
-  >
+  <ol aria-hidden="true" className="grid grid-cols-2 gap-y-6">
     {Array.from({ length: count }).map((_, index) => (
       <li
         key={`product-ranking-loading-${index}`}

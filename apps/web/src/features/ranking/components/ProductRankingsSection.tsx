@@ -61,7 +61,17 @@ export const ProductRankingsSection = () => {
   const fadeIn = useFadeInAfterPending(query.isPending);
 
   const renderProducts = () => {
-    if (query.isPending) return <ProductRankingSkeleton />;
+    if (query.isPending) {
+      return (
+        <div
+          role="status"
+          aria-busy="true"
+          aria-label="상품 랭킹을 불러오는 중"
+        >
+          <ProductRankingSkeleton />
+        </div>
+      );
+    }
 
     if (query.isError && products.length === 0) {
       return (
@@ -100,10 +110,16 @@ export const ProductRankingsSection = () => {
 
         {/* 더보기 추가 로딩은 목록 하단에 1행만 (가이드 6-5) */}
         {query.isFetchingNextPage && (
-          <ProductRankingSkeleton
-            count={2}
-            startRanking={products.length + 1}
-          />
+          <div
+            role="status"
+            aria-busy="true"
+            aria-label="상품 랭킹을 더 불러오는 중"
+          >
+            <ProductRankingSkeleton
+              count={2}
+              startRanking={products.length + 1}
+            />
+          </div>
         )}
 
         {/* 다음 페이지 오류에는 재시도, 정상 상태에는 더보기를 표시합니다. */}

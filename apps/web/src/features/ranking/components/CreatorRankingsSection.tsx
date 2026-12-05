@@ -27,7 +27,17 @@ export const CreatorRankingsSection = () => {
   const fadeIn = useFadeInAfterPending(query.isPending);
 
   const renderCreators = () => {
-    if (query.isPending) return <CreatorRankingSkeleton />;
+    if (query.isPending) {
+      return (
+        <div
+          role="status"
+          aria-busy="true"
+          aria-label="크리에이터 랭킹을 불러오는 중"
+        >
+          <CreatorRankingSkeleton />
+        </div>
+      );
+    }
 
     if (query.isError && creators.length === 0) {
       return (
@@ -54,11 +64,17 @@ export const CreatorRankingsSection = () => {
 
         {/* 더보기 추가 로딩은 목록 하단에 1행만 (가이드 6-5) */}
         {query.isFetchingNextPage && (
-          <CreatorRankingSkeleton
-            count={1}
-            startRanking={creators.length + 1}
-            className="py-0"
-          />
+          <div
+            role="status"
+            aria-busy="true"
+            aria-label="크리에이터 랭킹을 더 불러오는 중"
+          >
+            <CreatorRankingSkeleton
+              count={1}
+              startRanking={creators.length + 1}
+              className="py-0"
+            />
+          </div>
         )}
 
         {/* 다음 페이지 오류에는 재시도, 정상 상태에는 더보기를 표시합니다. */}

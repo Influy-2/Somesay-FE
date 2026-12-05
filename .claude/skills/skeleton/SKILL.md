@@ -102,6 +102,9 @@ return <ul className={cn('…', fadeIn)}>…</ul>; // 실제 콘텐츠 루트에
 ```
 
 - 스켈레톤 루트에 `role="status"` + `aria-busy="true"` + `aria-label="~를 불러오는 중"`. 섹션 안이면 섹션의 `aria-busy={isPending}`도 둔다.
+- 목록 스켈레톤(루트 `ul`/`ol`)은 예외다. 루트에 `role`을 달면 list 의미가 덮이고, 화면 전체 골격에 넣으면 status가 중첩된다. 목록은 `aria-hidden="true"` 골격으로만 두고, 단독으로 쓰는 곳(첫 로딩·추가 로딩)에서 `<div role="status" …>`로 감싼다.
+- status는 화면당 한 번. 화면 전체 골격 안에 다른 status 스켈레톤을 넣지 않는다.
+- 로딩 중에도 눌러야 하는 버튼·필터는 `aria-busy` 영역 **밖**에 둔다. 스크린리더가 busy 영역의 노출을 미룰 수 있다.
 - 섹션 스켈레톤이면 **실제 섹션의 제목(`h2`)은 그대로 두고** 내용만 바꾼다.
 - 무한 스크롤 — `isFetchingNextPage`일 때 목록 하단에 스켈레톤 **1행**만 (`count={1}`). 그리드면 1행 = 열 수만큼.
 - **`isFetching`으로 분기하지 않는다.** refetch·당겨서 새로고침에도 스켈레톤이 떠서 기존 콘텐츠가 사라진다 (가이드 7).
@@ -118,7 +121,7 @@ pnpm --filter web type-check
 - [ ] 유지한 버튼이 로딩 중에도 동작하는가
 - [ ] 컨테이너(배경·테두리·Radius·padding)와 간격이 실제 컴포넌트와 같은가
 - [ ] 개수가 첫 화면 기준이고, 무한 스크롤 추가 로딩은 1행인가
-- [ ] `role="status"` · `aria-busy` · 한국어 `aria-label`
+- [ ] `role="status"` · `aria-busy` · 한국어 `aria-label` — 목록은 쓰는 쪽에서, 중첩 없이, 버튼은 바깥에
 - [ ] 실제 콘텐츠에 `useFadeInAfterPending`을 적용했는가
 - [ ] `shared/`에 만들었다면 스토리를 만들고 barrel에 등록했는가
 - [ ] type-check 통과

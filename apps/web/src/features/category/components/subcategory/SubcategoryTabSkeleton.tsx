@@ -7,6 +7,7 @@ const SUBCATEGORY_TAB_SKELETON_COUNT = 4;
 export const SubcategoryTabSkeleton = () => (
   <div
     role="status"
+    aria-busy="true"
     aria-label="소분류 카테고리를 불러오는 중"
     className="flex items-center gap-2 overflow-hidden px-4 pt-5 pb-3.5"
   >

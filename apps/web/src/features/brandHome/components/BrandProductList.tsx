@@ -33,7 +33,15 @@ export const BrandProductList = ({
   const fadeIn = useFadeInAfterPending(isLoading);
 
   if (isLoading) {
-    return <BrandProductListSkeleton />;
+    return (
+      <div
+        role="status"
+        aria-busy="true"
+        aria-label="브랜드 상품을 불러오는 중"
+      >
+        <BrandProductListSkeleton />
+      </div>
+    );
   }
 
   if (isError && products.length === 0) {
@@ -77,7 +85,15 @@ export const BrandProductList = ({
       </ul>
       <div data-feature="F-0153" ref={loadMoreRef} className="min-h-10 pb-10">
         {/* 무한 스크롤 추가 로딩은 하단에 1개만 (가이드 6-5) */}
-        {isFetchingNextPage && <BrandProductListSkeleton count={1} />}
+        {isFetchingNextPage && (
+          <div
+            role="status"
+            aria-busy="true"
+            aria-label="브랜드 상품을 더 불러오는 중"
+          >
+            <BrandProductListSkeleton count={1} />
+          </div>
+        )}
         {isFetchNextPageError && !isFetchingNextPage && (
           <div className="flex flex-col items-center gap-3 py-4 text-center">
             <p className="body2-m text-grey06">상품을 더 불러오지 못했어요.</p>

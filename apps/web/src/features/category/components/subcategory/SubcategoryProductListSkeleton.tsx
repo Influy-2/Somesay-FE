@@ -8,15 +8,14 @@ interface SubcategoryProductListSkeletonProps {
   count?: number;
 }
 
-/** 소분류 상품 목록의 골격입니다. */
+/**
+ * 소분류 상품 목록의 골격입니다.
+ * 목록 의미를 지키고 status 중첩을 막으려고 status는 쓰는 쪽이 답니다.
+ */
 export const SubcategoryProductListSkeleton = ({
   count = SUBCATEGORY_PRODUCT_SKELETON_COUNT,
 }: SubcategoryProductListSkeletonProps) => (
-  <ul
-    role="status"
-    aria-label="상품을 불러오는 중"
-    className="flex flex-col gap-6"
-  >
+  <ul aria-hidden="true" className="flex flex-col gap-6">
     {Array.from({ length: count }).map((_, index) => (
       <li key={`subcategory-product-skeleton-${index}`}>
         <SearchResultProductCardSkeleton />

@@ -80,15 +80,16 @@ export const SubcategoriesPage = () => {
 
   const renderContent = () => {
     if (isValidCategoryId && isCategoryPending) {
+      // 필터 행은 로딩 중에도 눌러야 해 status를 탭 골격에만 두고 나머지는 골격으로만 그립니다.
       return (
-        <div role="status" aria-busy="true" aria-label="카테고리를 불러오는 중">
+        <>
           <SubcategoryTabSkeleton />
           {filterRow}
           <div className="pb-2.5">
             <SubcategorySortBarSkeleton sortLabel={sortLabel} />
           </div>
           <SubcategoryProductListSkeleton />
-        </div>
+        </>
       );
     }
 

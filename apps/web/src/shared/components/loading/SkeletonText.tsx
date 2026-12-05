@@ -1,7 +1,7 @@
 import cn from '@/utils/cn';
 
 import { Skeleton } from './Skeleton';
-import { SKELETON_TEXT_HEIGHT } from './skeleton.constants';
+import { SKELETON_TEXT_HEIGHT, ZERO_WIDTH_SPACE } from './skeleton.constants';
 import type { SkeletonTone, TypoToken } from './skeleton.constants';
 
 interface SkeletonTextProps {
@@ -35,7 +35,7 @@ export const SkeletonText = ({
       const isShortLastLine = lines > 1 && index === lines - 1;
       return (
         <span key={`skeleton-line-${index}`} className={cn('relative', typo)}>
-          {'​'}
+          {ZERO_WIDTH_SPACE}
           <Skeleton
             tone={tone}
             className={cn(

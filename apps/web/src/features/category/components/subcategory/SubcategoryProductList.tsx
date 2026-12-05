@@ -22,7 +22,11 @@ export const SubcategoryProductList = ({
   const fadeIn = useFadeInAfterPending(isLoading);
 
   if (isLoading) {
-    return <SubcategoryProductListSkeleton />;
+    return (
+      <div role="status" aria-busy="true" aria-label="상품을 불러오는 중">
+        <SubcategoryProductListSkeleton />
+      </div>
+    );
   }
 
   // 다음 페이지 실패는 SubcategoryLoadMore가 안내하므로, 목록이 비었을 때만 여기서 막습니다.

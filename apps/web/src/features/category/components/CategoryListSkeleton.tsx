@@ -6,13 +6,10 @@ const CATEGORY_LIST_SKELETON_COUNT = 6;
 /**
  * 카테고리 목록(`CategoryAccordion`) 조회 중 골격입니다.
  * 펼침 화살표는 소분류 데이터가 있어야 동작해 그리지 않습니다 (가이드 6-7).
+ * 목록 의미를 지키려고 status는 쓰는 쪽이 답니다.
  */
 export const CategoryListSkeleton = () => (
-  <ul
-    role="status"
-    aria-label="카테고리를 불러오는 중"
-    className="flex flex-col"
-  >
+  <ul aria-hidden="true" className="flex flex-col">
     {Array.from({ length: CATEGORY_LIST_SKELETON_COUNT }).map((_, index) => (
       <li key={`category-list-skeleton-${index}`} className="list-none">
         <div className="flex items-center gap-3 px-4">

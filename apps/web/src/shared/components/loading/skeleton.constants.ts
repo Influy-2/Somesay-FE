@@ -1,3 +1,9 @@
+/**
+ * 텍스트 없이 실제 텍스트와 같은 line-height를 만드는 폭 0 문자.
+ * 눈에 보이지 않아 빈 문자열로 오인해 지우기 쉽고, 지워도 에러 없이 높이만 무너져 이름으로 남긴다.
+ */
+export const ZERO_WIDTH_SPACE = '\u200B';
+
 /** 스켈레톤 색 조건 (가이드 6-6, 6-8) */
 export type SkeletonTone = 'default' | 'card' | 'onImage';
 
