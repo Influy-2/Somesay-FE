@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import type { MainCategoryResponse } from '@somesay/shared';
-import { ArrowMain24Icon } from '@/shared/icons';
+import { ArrowRight16Icon } from '@/shared/icons';
 import cn from '@/utils/cn';
 import { PATH } from '@/routes/path';
 
@@ -42,9 +42,8 @@ export const CategoryAccordion = ({ category }: CategoryAccordionProps) => {
                 aria-hidden="true"
               />
             )}
-            <span className={isOpen ? 'subhead-b' : 'subhead-sb'}>
-              {category.mainCategoryName}
-            </span>
+            {/* 피그마 Accordion/Category는 열림·닫힘 모두 Subhead_sb */}
+            <span className="subhead-sb">{category.mainCategoryName}</span>
           </div>
         </button>
         <Link
@@ -52,7 +51,7 @@ export const CategoryAccordion = ({ category }: CategoryAccordionProps) => {
           to={`${PATH.CATEGORIES.BASE}/${category.mainCategoryId}`}
           aria-label={`${category.mainCategoryName} 전체보기 페이지로 이동`}
         >
-          <ArrowMain24Icon />
+          <ArrowRight16Icon className="text-black" aria-hidden="true" />
         </Link>
       </div>
 
@@ -74,7 +73,7 @@ export const CategoryAccordion = ({ category }: CategoryAccordionProps) => {
           </li>
         ))}
       </ul>
-      <hr className="border-grey02 mx-4 my-7 border-t" aria-hidden="true" />
+      <hr className="border-grey03 mx-4 my-7 border-t" aria-hidden="true" />
     </li>
   );
 };
