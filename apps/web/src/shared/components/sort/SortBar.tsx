@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Toggle16Icon } from '@/shared/icons';
-import { BottomSheet } from '../bottomSheet/BottomSheet';
 import { SkeletonText } from '../loading/SkeletonText';
-import { BottomSheetSelectList } from '../bottomSheet/BottomSheetSelectList';
+import { SelectListBottomSheet } from '../bottomSheet/SelectListBottomSheet';
 import { formatCount } from '@somesay/shared';
 //이 수 넘기면 9999+로 표현
 const COUNT_OVERFLOW_THRESHOLD = 9999;
@@ -68,18 +67,14 @@ export const SortBar = ({
           <Toggle16Icon aria-hidden="true" />
         </button>
       </div>
-      <BottomSheet
+      <SelectListBottomSheet
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         ariaLabel="정렬 선택"
-        size="small"
-      >
-        <BottomSheetSelectList
-          options={sortOptions}
-          selectedValue={currentSortValue}
-          onSelect={handleSelect}
-        />
-      </BottomSheet>
+        options={sortOptions}
+        selectedValue={currentSortValue}
+        onSelect={handleSelect}
+      />
     </>
   );
 };

@@ -124,13 +124,13 @@ export { EvaluatedProductItemHorizontal } from './product/EvaluatedProductItemHo
 export { BottomSheet } from './bottomSheet/BottomSheet';
 export type { BottomSheetSize } from './bottomSheet/bottomSheet.types';
 export {
-  BottomSheetSelectList,
-  type BottomSheetSelectOption,
-} from './bottomSheet/BottomSheetSelectList';
+  SelectListBottomSheet,
+  type SelectListOption,
+} from './bottomSheet/SelectListBottomSheet';
 export {
-  BottomSheetActionList,
-  type BottomSheetAction,
-} from './bottomSheet/BottomSheetActionList';
+  ActionListBottomSheet,
+  type ActionListItem,
+} from './bottomSheet/ActionListBottomSheet';
 export { CommentBottomSheet } from './bottomSheet/CommentBottomSheet';
 
 /* filter chip */

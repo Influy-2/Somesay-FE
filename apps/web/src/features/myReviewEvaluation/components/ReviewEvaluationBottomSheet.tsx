@@ -5,9 +5,9 @@ import {
   Delete24Icon,
   Edit24Icon,
 } from '@/shared/icons';
-import { BottomSheet, BottomSheetActionList } from '@/shared/components';
+import { ActionListBottomSheet } from '@/shared/components';
 
-import type { BottomSheetAction } from '@/shared/components';
+import type { ActionListItem } from '@/shared/components';
 
 type SheetState =
   | { type: 'vote'; reviewId: number; isAgreed: boolean }
@@ -39,7 +39,7 @@ export const ReviewEvaluationBottomSheet = ({
     };
   };
 
-  const getActions = (): BottomSheetAction[] => {
+  const getActions = (): ActionListItem[] => {
     if (state?.type === 'vote') {
       return [
         {
@@ -72,13 +72,11 @@ export const ReviewEvaluationBottomSheet = ({
   };
 
   return (
-    <BottomSheet
+    <ActionListBottomSheet
       isOpen={state !== null}
       onClose={onClose}
       ariaLabel={state?.type === 'vote' ? '평가 옵션' : '코멘트 옵션'}
-      size="compact"
-    >
-      <BottomSheetActionList actions={getActions()} />
-    </BottomSheet>
+      actions={getActions()}
+    />
   );
 };
