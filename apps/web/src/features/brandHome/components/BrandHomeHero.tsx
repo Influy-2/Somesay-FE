@@ -1,7 +1,7 @@
 import type { BrandResponse } from '@somesay/shared';
-import { Back24Icon, Star16Icon } from '@/shared/icons';
-import { ShareButton } from '@/shared/components';
-import { formatCount, formatRating } from '@somesay/shared';
+import { formatCount } from '@somesay/shared';
+import { Back24Icon } from '@/shared/icons';
+import { ShareButton, StarScore } from '@/shared/components';
 
 interface BrandHomeHeroProps {
   brand: BrandResponse;
@@ -68,10 +68,7 @@ export const BrandHomeHero = ({ brand, onBack }: BrandHomeHeroProps) => {
             data-feature="F-0151"
             className="caption1-m text-grey01 flex flex-wrap items-center gap-2"
           >
-            <span className="caption1-b flex items-center">
-              <Star16Icon aria-hidden="true" className="size-4" />
-              {formatRating(brand.brandAvgRating)}
-            </span>
+            <StarScore rating={brand.brandAvgRating} size="sm" theme="dark" />
             <span className="bg-grey06 h-3 w-px" aria-hidden="true" />
             <span>
               리뷰

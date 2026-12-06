@@ -27,3 +27,15 @@ export const Rounded: Story = {
 export const Integer: Story = {
   args: { rating: 5 },
 };
+
+// 브랜드 홈 히어로처럼 어두운 이미지 위에 작은 글자로 그릴 때
+export const SmallOnDark: Story = {
+  args: { size: 'sm', theme: 'dark' },
+  decorators: [
+    (Story) => (
+      <div className="bg-black p-4">
+        <Story />
+      </div>
+    ),
+  ],
+};
