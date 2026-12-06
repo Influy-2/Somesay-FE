@@ -1,4 +1,5 @@
 // Profile/소비자리뷰
+// TODO: 피그마에 없음. 삭제 예정.
 import { getConcernLabels, getSkinTypeLabels } from '@somesay/shared';
 
 import { ProfileImage } from './ProfileImage';
