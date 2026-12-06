@@ -7,11 +7,11 @@ import mockProfile3 from '@/assets/mock_profile3_img.png';
 
 import type { ProductCard } from '@somesay/shared';
 
-import { SearchResultProductCard } from './SearchResultProductCard';
+import { SearchResultsProductCard } from './SearchResultsProductCard';
 
-const meta: Meta<typeof SearchResultProductCard> = {
-  title: 'Shared/Product/SearchResultProductCard',
-  component: SearchResultProductCard,
+const meta: Meta<typeof SearchResultsProductCard> = {
+  title: 'Shared/Product/SearchResultsProductCard',
+  component: SearchResultsProductCard,
   tags: ['autodocs'],
   argTypes: {
     product: { control: 'object' },
@@ -20,7 +20,7 @@ const meta: Meta<typeof SearchResultProductCard> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof SearchResultProductCard>;
+type Story = StoryObj<typeof SearchResultsProductCard>;
 
 const MOCK_CREATOR_IMAGE_URLS = [mockProfile1, mockProfile2, mockProfile3];
 

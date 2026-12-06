@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import {
   PageHeader,
   HorizontalCategoriesTab,
-  EvaluatedProductItemHorizontal,
+  MyEvaluationHorizontalProductCard,
 } from '@/shared/components';
 import { Back24Icon } from '@/shared/icons';
 import { useFetchCategories } from '@/shared/hooks';
@@ -57,7 +57,7 @@ export const MyReviewEvaluationProductListPage = () => {
       <ul className="divide-grey02 divide-y">
         {filteredProducts.map((product) => (
           <li key={product.productId}>
-            <EvaluatedProductItemHorizontal
+            <MyEvaluationHorizontalProductCard
               productId={product.productId}
               productImgUrl={product.productImgUrl}
               productName={product.productName}

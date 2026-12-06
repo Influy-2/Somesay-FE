@@ -4,7 +4,7 @@ import { useAuthGuard } from '@/shared/hooks';
 import {
   HorizontalCategoriesTab,
   MoreButton,
-  ProductRankingCard,
+  RankingListProductCard,
 } from '@/shared/components';
 import {
   useFetchCategories,
@@ -94,7 +94,7 @@ export const ProductRankingsSection = () => {
         <ol className="grid grid-cols-2 gap-x-1 gap-y-6">
           {products.map((product, index) => (
             <li key={product.productId} className="min-w-0 list-none">
-              <ProductRankingCard
+              <RankingListProductCard
                 {...product}
                 ranking={index + 1}
                 onHeartToggle={() =>

@@ -1,15 +1,15 @@
 import { Skeleton } from '../loading/Skeleton';
 import { SkeletonText } from '../loading/SkeletonText';
 
-interface HomeProductRankingCardSkeletonProps {
+interface RankingHomeProductCardSkeletonProps {
   /** 순위는 목록 순서로 정해져 로딩 중에도 보여 줍니다 (가이드 6-6) */
   ranking: number;
 }
 
 /** 홈 상품 랭킹 카드 1개의 골격입니다. */
-export const HomeProductRankingCardSkeleton = ({
+export const RankingHomeProductCardSkeleton = ({
   ranking,
-}: HomeProductRankingCardSkeletonProps) => (
+}: RankingHomeProductCardSkeletonProps) => (
   <div className="flex flex-1 shrink-0 flex-col items-start">
     <div className="relative h-50 w-full">
       <Skeleton className="size-full rounded-xl" />

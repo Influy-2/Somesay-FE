@@ -7,10 +7,10 @@ import { SkeletonText } from '../loading/SkeletonText';
 const EFFECT_CHIP_WIDTHS = ['w-14.5', 'w-14.5', 'w-18', 'w-25', 'w-18'];
 
 /**
- * 검색 결과형 상품 카드(`SearchResultProductCard`) 1개의 골격입니다.
+ * 검색 결과형 상품 카드(`SearchResultsProductCard`) 1개의 골격입니다.
  * 찜 버튼은 데이터가 있어야 동작해 그리지 않습니다 (가이드 6-7).
  */
-export const SearchResultProductCardSkeleton = () => (
+export const SearchResultsProductCardSkeleton = () => (
   <div className="border-grey03 mx-4 flex flex-col gap-5 border-b pb-6">
     <div className="flex gap-3">
       <Skeleton className="aspect-39/44 w-26 shrink-0 rounded-lg" />

@@ -1,4 +1,4 @@
-import { HomeProductRankingCardSkeleton } from '@/shared/components';
+import { RankingHomeProductCardSkeleton } from '@/shared/components';
 
 const PRODUCT_RANKING_SKELETON_COUNT = 4;
 
@@ -10,7 +10,7 @@ export const ProductRankingSectionSkeleton = () => (
     className="grid grid-cols-2 grid-rows-2 content-start items-start gap-[1.5rem_.25rem] self-stretch"
   >
     {Array.from({ length: PRODUCT_RANKING_SKELETON_COUNT }).map((_, index) => (
-      <HomeProductRankingCardSkeleton
+      <RankingHomeProductCardSkeleton
         key={`product-ranking-skeleton-${index}`}
         ranking={index + 1}
       />

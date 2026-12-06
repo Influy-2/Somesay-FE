@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { PATH } from '@/routes/path';
 import { HorizontalCategoriesTab } from '@/shared/components/category/HorizontalCategoriesTab';
 import {
-  BasicProductCard,
+  DefaultProductCard,
   HorizontalCategoriesTabSkeleton,
   MoreButton,
 } from '@/shared/components';
@@ -83,7 +83,7 @@ export const CategoryProductSection = () => {
           >
             {products.map((product) => (
               <div key={product.productId} role="listitem">
-                <BasicProductCard
+                <DefaultProductCard
                   {...product}
                   onHeartToggle={() =>
                     toggleWish({

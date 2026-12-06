@@ -11,12 +11,12 @@ import { HeartButton } from '@/shared/components/buttons/HeartButton';
 import { AvatarStack } from './AvatarStack';
 import { StarScore } from '../rating/StarScore';
 
-export type ProductRankingCardProps = ProductPreviewCard & {
+export type RankingListProductCardProps = ProductPreviewCard & {
   ranking: number;
   onHeartToggle: () => void;
 };
 
-export const ProductRankingCard = ({
+export const RankingListProductCard = ({
   productId,
   productImgUrl,
   brandName,
@@ -28,7 +28,7 @@ export const ProductRankingCard = ({
   isWished,
   ranking,
   onHeartToggle,
-}: ProductRankingCardProps) => {
+}: RankingListProductCardProps) => {
   const formattedReviewCount = formatCount(productReviewCount);
 
   return (

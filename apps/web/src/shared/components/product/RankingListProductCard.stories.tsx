@@ -4,11 +4,11 @@ import mockProduct from '@/assets/mock_product_img.png';
 import mockProfile1 from '@/assets/mock_profile_img.svg';
 import mockProfile2 from '@/assets/mock_profile2_img.png';
 import mockProfile3 from '@/assets/mock_profile3_img.png';
-import { ProductRankingCard } from './ProductRankingCard';
+import { RankingListProductCard } from './RankingListProductCard';
 
-const meta: Meta<typeof ProductRankingCard> = {
-  title: 'Shared/Product/ProductRankingCard',
-  component: ProductRankingCard,
+const meta: Meta<typeof RankingListProductCard> = {
+  title: 'Shared/Product/RankingListProductCard',
+  component: RankingListProductCard,
   tags: ['autodocs'],
   decorators: [
     (Story) => (
@@ -32,7 +32,7 @@ const meta: Meta<typeof ProductRankingCard> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof ProductRankingCard>;
+type Story = StoryObj<typeof RankingListProductCard>;
 
 export const Default: Story = {
   args: {

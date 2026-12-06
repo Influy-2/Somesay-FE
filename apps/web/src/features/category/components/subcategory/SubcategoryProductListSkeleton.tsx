@@ -1,4 +1,4 @@
-import { SearchResultProductCardSkeleton } from '@/shared/components';
+import { SearchResultsProductCardSkeleton } from '@/shared/components';
 
 // 상품 1개 높이가 약 340px이라 목록 첫 화면은 2개로 채운다 (가이드 6-5)
 const SUBCATEGORY_PRODUCT_SKELETON_COUNT = 2;
@@ -18,7 +18,7 @@ export const SubcategoryProductListSkeleton = ({
   <ul aria-hidden="true" className="flex flex-col gap-6">
     {Array.from({ length: count }).map((_, index) => (
       <li key={`subcategory-product-skeleton-${index}`}>
-        <SearchResultProductCardSkeleton />
+        <SearchResultsProductCardSkeleton />
       </li>
     ))}
   </ul>

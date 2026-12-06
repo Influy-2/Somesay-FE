@@ -214,7 +214,7 @@
 
 | 컴포넌트       | 사용처                                               |
 | -------------- | ---------------------------------------------------- |
-| `LoadingImage` | `ProductCardThumbnail` 안 (홈 공감 리뷰·베스트 리뷰) |
+| `LoadingImage` | `ThumbnailProductCard` 안 (홈 공감 리뷰·베스트 리뷰) |
 
 ### 2. 피그마에만 있음
 
@@ -295,13 +295,13 @@
 
 ## navigation
 
-같은 이름: 없음
+같은 이름: BottomNavBar (피그마 `Bar/BottomNav`)
 
 ### 3. 특이사항
 
-| 대상           | 내용                                                                                          |
-| -------------- | --------------------------------------------------------------------------------------------- |
-| `BottomTabBar` | 피그마 `Bar/BottomNav`와 짝 (이름 다름). 피그마의 홈 전용 `style=Floating` 변형은 코드에 없음 |
+| 대상           | 내용                                                                    |
+| -------------- | ----------------------------------------------------------------------- |
+| `BottomNavBar` | 피그마의 홈 전용 `style=Floating` 변형은 아직 만들지 않음 (사용자 결정) |
 
 ## pageHeader
 
@@ -315,7 +315,7 @@
 
 ## product
 
-같은 이름: RadioProductItem, RemovableProductItem, ReviewItem, SelectedItem
+같은 이름: DefaultProductCard, MyEvaluationHorizontalProductCard, MyEvaluationVerticalProductCard, RadioProductItem, RankingHomeProductCard, RankingListProductCard, RemovableProductItem, ReviewItem, SearchResultsProductCard, SelectedItem, ThumbnailProductCard
 
 ### 1. 코드에만 있음
 
@@ -335,26 +335,14 @@
 
 ### 3. 특이사항
 
-이름이 다른 짝
-
-| 피그마                            | 코드                             |
-| --------------------------------- | -------------------------------- |
-| `Product/Default`                 | `BasicProductCard`               |
-| `Product/MyEvaluation/Horizontal` | `EvaluatedProductItemHorizontal` |
-| `Product/MyEvaluation/Vertical`   | `EvaluatedProductItemVertical`   |
-| `Product/RankingHome`             | `HomeProductRankingCard`         |
-| `Product/RankingList`             | `ProductRankingCard`             |
-| `Product/SearchResults`           | `SearchResultProductCard`        |
-| `Product/Thumbnail`               | `ProductCardThumbnail`           |
-
 상태·동작
 
 | 대상                                                     | 내용                                                                                                          |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| 카드 공통 (`BasicProductCard` 등)                        | 상세 이동 링크 · 찜 토글 · "가격 정보 없음" · 별점/리뷰 수 없으면 숨김 · 이미지 지연 로딩. 유지 (사용자 결정) |
+| 카드 공통 (`DefaultProductCard` 등)                      | 상세 이동 링크 · 찜 토글 · "가격 정보 없음" · 별점/리뷰 수 없으면 숨김 · 이미지 지연 로딩. 유지 (사용자 결정) |
 | `RemovableProductItem`                                   | 삭제 전 확인 모달. 유지 (사용자 결정)                                                                         |
 | `RadioProductItem`                                       | 이미 추가됨 상태가 목록 마지막일 때 (피그마는 Middle만). 유지 (사용자 결정)                                   |
-| `SearchResultProductCard`                                | 내 피부와 맞는 칩 강조 (`MOCK_USER_SKIN_PROFILE`). 연동 때 실제 값으로                                        |
+| `SearchResultsProductCard`                               | 내 피부와 맞는 칩 강조 (`MOCK_USER_SKIN_PROFILE`). 연동 때 실제 값으로                                        |
 | `HorizontalScrollProductCard` · `RecommendedProductCard` | 별점을 `StarScore` 없이 직접 그림 (검정 별 · 이미지 위 흰 별). 보류                                           |
 | `Product/SearchResults` 요약 큰따옴표                    | 서버 값이 `<b>` 포함 HTML이라 형식 확인 후 결정                                                               |
 
@@ -424,9 +412,9 @@
 
 ### 3. 특이사항
 
-| 대상                                      | 내용                   |
-| ----------------------------------------- | ---------------------- |
-| `BrandHomeHero` · `CreatorHomeReviewCard` | 별점을 직접 그림. 보류 |
+| 대상        | 내용                                                                                                         |
+| ----------- | ------------------------------------------------------------------------------------------------------------ |
+| `StarScore` | 피그마에 없는 `size="sm"`(caption1-b)·`theme="dark"`(흰 글자). 브랜드 홈 히어로(`Profile/Brand` Dark)에서 씀 |
 
 ## review
 

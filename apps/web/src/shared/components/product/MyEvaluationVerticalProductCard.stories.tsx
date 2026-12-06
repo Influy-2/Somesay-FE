@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { EvaluatedProductItemVertical } from './EvaluatedProductItemVertical';
+import { MyEvaluationVerticalProductCard } from './MyEvaluationVerticalProductCard';
 
-const meta: Meta<typeof EvaluatedProductItemVertical> = {
-  title: 'Shared/Product/EvaluatedProductItemVertical',
-  component: EvaluatedProductItemVertical,
+const meta: Meta<typeof MyEvaluationVerticalProductCard> = {
+  title: 'Shared/Product/MyEvaluationVerticalProductCard',
+  component: MyEvaluationVerticalProductCard,
   tags: ['autodocs'],
   argTypes: {
     isSelected: {
@@ -13,7 +13,7 @@ const meta: Meta<typeof EvaluatedProductItemVertical> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof EvaluatedProductItemVertical>;
+type Story = StoryObj<typeof MyEvaluationVerticalProductCard>;
 
 export const Selected: Story = {
   args: {

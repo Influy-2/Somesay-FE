@@ -10,7 +10,7 @@ import { AvatarStack } from './AvatarStack';
 import { StarScore } from '../rating/StarScore';
 import { Link } from 'react-router';
 import { PATH } from '@/routes/path';
-interface SearchResultProductCardProps {
+interface SearchResultsProductCardProps {
   product: ProductCard;
   onHeartToggle: (productId: number) => void;
 }
@@ -21,10 +21,10 @@ const MOCK_USER_SKIN_PROFILE = {
   expectedEffects: ['보습'],
 };
 
-export const SearchResultProductCard = ({
+export const SearchResultsProductCard = ({
   product,
   onHeartToggle,
-}: SearchResultProductCardProps) => {
+}: SearchResultsProductCardProps) => {
   const formattedReviewCount = formatCount(product.productReviewCount);
 
   return (

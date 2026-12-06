@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { ProductCardThumbnail } from './ProductCardThumbnail';
+import { ThumbnailProductCard } from './ThumbnailProductCard';
 
-const meta: Meta<typeof ProductCardThumbnail> = {
-  title: 'Shared/Product/ProductCardThumbnail',
-  component: ProductCardThumbnail,
+const meta: Meta<typeof ThumbnailProductCard> = {
+  title: 'Shared/Product/ThumbnailProductCard',
+  component: ThumbnailProductCard,
   tags: ['autodocs'],
   argTypes: {
     brandName: { control: 'text' },
@@ -18,7 +18,7 @@ const meta: Meta<typeof ProductCardThumbnail> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof ProductCardThumbnail>;
+type Story = StoryObj<typeof ThumbnailProductCard>;
 
 export const Default: Story = {
   args: {

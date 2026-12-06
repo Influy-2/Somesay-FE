@@ -4,11 +4,11 @@ import mockProfile1 from '@/assets/mock_profile_img.svg';
 import mockProfile2 from '@/assets/mock_profile2_img.png';
 import mockProfile3 from '@/assets/mock_profile3_img.png';
 import mockProduct from '@/assets/mock_product_img.png';
-import { HomeProductRankingCard } from './HomeProductRankingCard';
+import { RankingHomeProductCard } from './RankingHomeProductCard';
 
-const meta: Meta<typeof HomeProductRankingCard> = {
-  title: 'Shared/Product/HomeProductRankingCard',
-  component: HomeProductRankingCard,
+const meta: Meta<typeof RankingHomeProductCard> = {
+  title: 'Shared/Product/RankingHomeProductCard',
+  component: RankingHomeProductCard,
   tags: ['autodocs'],
   argTypes: {
     productId: { control: 'number' },
@@ -25,7 +25,7 @@ const meta: Meta<typeof HomeProductRankingCard> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof HomeProductRankingCard>;
+type Story = StoryObj<typeof RankingHomeProductCard>;
 
 export const Default: Story = {
   args: {

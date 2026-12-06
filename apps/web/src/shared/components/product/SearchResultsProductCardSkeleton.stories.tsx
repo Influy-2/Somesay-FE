@@ -1,15 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { SearchResultProductCardSkeleton } from './SearchResultProductCardSkeleton';
+import { SearchResultsProductCardSkeleton } from './SearchResultsProductCardSkeleton';
 
-const meta: Meta<typeof SearchResultProductCardSkeleton> = {
-  title: 'Shared/Product/SearchResultProductCardSkeleton',
-  component: SearchResultProductCardSkeleton,
+const meta: Meta<typeof SearchResultsProductCardSkeleton> = {
+  title: 'Shared/Product/SearchResultsProductCardSkeleton',
+  component: SearchResultsProductCardSkeleton,
   tags: ['autodocs'],
 };
 
 export default meta;
-type Story = StoryObj<typeof SearchResultProductCardSkeleton>;
+type Story = StoryObj<typeof SearchResultsProductCardSkeleton>;
 
 export const Default: Story = {};
 
@@ -18,7 +18,7 @@ export const List: Story = {
     <ul className="flex flex-col gap-6">
       {Array.from({ length: 2 }).map((_, index) => (
         <li key={`search-result-card-skeleton-story-${index}`}>
-          <SearchResultProductCardSkeleton />
+          <SearchResultsProductCardSkeleton />
         </li>
       ))}
     </ul>

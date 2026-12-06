@@ -1,11 +1,11 @@
 import { Outlet } from 'react-router';
 
-import { BottomTabBar } from '../navigation/BottomTabBar';
+import { BottomNavBar } from '../navigation/BottomNavBar';
 export const BottomTabLayout = () => {
   return (
     <>
       <Outlet />
-      <BottomTabBar />
+      <BottomNavBar />
     </>
   );
 };

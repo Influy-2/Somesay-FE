@@ -1,5 +1,5 @@
 import {
-  ProductCardThumbnail,
+  ThumbnailProductCard,
   ReviewVoteCard,
   ReviewVoteType,
 } from '@/shared/components';
@@ -37,7 +37,7 @@ export const ReviewVoteSection = () => {
         공감/반대를 남겨주세요
       </h2>
       <div className="flex w-full flex-col items-start gap-2">
-        <ProductCardThumbnail {...MOCK_PRODUCT_THUMBNAILS} />
+        <ThumbnailProductCard {...MOCK_PRODUCT_THUMBNAILS} />
         <ReviewVoteCard
           content={MOCK_REVIEW_CONTENT}
           onClickVote={onClickVote}

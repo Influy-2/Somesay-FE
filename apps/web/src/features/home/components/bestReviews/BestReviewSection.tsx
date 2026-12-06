@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 
 import {
-  ProductCardThumbnail,
+  ThumbnailProductCard,
   CreatorReviewCard,
   AgreeRatioBox,
   SkinTypeBox,
@@ -84,7 +84,7 @@ export const BestReviewSection = () => {
               >
                 {/* TODO: 응답에 productAvgRating·productReviewCount 가 생겼습니다.
                     상품 썸네일에 리뷰 별점 대신 상품 평균 별점을 보여줄지 기획 확인 (지금은 기존대로 리뷰 별점) */}
-                <ProductCardThumbnail
+                <ThumbnailProductCard
                   productId={item.productId}
                   brandName={item.brandName}
                   productName={item.productName}

@@ -3,7 +3,7 @@ export { default as GlobalLayout } from './layout/GlobalLayout';
 export { BottomTabLayout } from './layout/BottomTabLayout';
 
 /* navigation */
-export { BottomTabBar } from './navigation/BottomTabBar';
+export { BottomNavBar } from './navigation/BottomNavBar';
 
 // bar
 export { PageHeader } from './pageHeader/PageHeader';
@@ -103,24 +103,24 @@ export { HorizontalCategoriesTabSkeleton } from './category/HorizontalCategories
 
 /* product */
 export { AvatarStack } from './product/AvatarStack';
-export { BasicProductCard } from './product/BasicProductCard';
-export { BasicProductCardSkeleton } from './product/BasicProductCardSkeleton';
-export { HomeProductRankingCard } from './product/HomeProductRankingCard';
-export { HomeProductRankingCardSkeleton } from './product/HomeProductRankingCardSkeleton';
-export { SearchResultProductCardSkeleton } from './product/SearchResultProductCardSkeleton';
-export { ProductRankingCard } from './product/ProductRankingCard';
-export { ProductRankingCardSkeleton } from './product/ProductRankingCardSkeleton';
-export { SearchResultProductCard } from './product/SearchResultProductCard';
+export { DefaultProductCard } from './product/DefaultProductCard';
+export { DefaultProductCardSkeleton } from './product/DefaultProductCardSkeleton';
+export { RankingHomeProductCard } from './product/RankingHomeProductCard';
+export { RankingHomeProductCardSkeleton } from './product/RankingHomeProductCardSkeleton';
+export { SearchResultsProductCardSkeleton } from './product/SearchResultsProductCardSkeleton';
+export { RankingListProductCard } from './product/RankingListProductCard';
+export { RankingListProductCardSkeleton } from './product/RankingListProductCardSkeleton';
+export { SearchResultsProductCard } from './product/SearchResultsProductCard';
 export { HorizontalScrollProductCard } from './product/HorizontalScrollProductCard';
-export { ProductCardThumbnail } from './product/ProductCardThumbnail';
-export { ProductCardThumbnailSkeleton } from './product/ProductCardThumbnailSkeleton';
+export { ThumbnailProductCard } from './product/ThumbnailProductCard';
+export { ThumbnailProductCardSkeleton } from './product/ThumbnailProductCardSkeleton';
 export { ReviewItem } from './product/ReviewItem';
 export { RemovableProductItem } from './product/RemovableProductItem';
 export { RadioProductItem } from './product/RadioProductItem';
 export { SelectedItem } from './product/SelectedItem';
 export { RecommendedProductCard } from './product/RecommendedProductCard';
-export { EvaluatedProductItemVertical } from './product/EvaluatedProductItemVertical';
-export { EvaluatedProductItemHorizontal } from './product/EvaluatedProductItemHorizontal';
+export { MyEvaluationVerticalProductCard } from './product/MyEvaluationVerticalProductCard';
+export { MyEvaluationHorizontalProductCard } from './product/MyEvaluationHorizontalProductCard';
 
 /* bottom sheet */
 export { BottomSheet } from './bottomSheet/BottomSheet';

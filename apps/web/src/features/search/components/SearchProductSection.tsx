@@ -1,4 +1,4 @@
-import { SortBar, SearchResultProductCard } from '@/shared/components';
+import { SortBar, SearchResultsProductCard } from '@/shared/components';
 import {
   pickOptions,
   PRODUCT_SORT_LABELS,
@@ -47,7 +47,7 @@ export const SearchProductSection = ({
       >
         {products.map((product) => (
           <li key={product.productId}>
-            <SearchResultProductCard
+            <SearchResultsProductCard
               product={product}
               onHeartToggle={onHeartToggle}
             />

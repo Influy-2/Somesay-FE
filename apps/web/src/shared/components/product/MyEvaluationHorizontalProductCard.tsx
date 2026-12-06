@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { PATH } from '@/routes/path';
 import { ArrowRight16Icon } from '@/shared/icons';
 
-interface EvaluatedProductItemHorizontalProps {
+interface MyEvaluationHorizontalProductCardProps {
   productId: number;
   productImgUrl: string | null;
   productName: string;
@@ -12,13 +12,13 @@ interface EvaluatedProductItemHorizontalProps {
   reviewCount: number;
 }
 
-export const EvaluatedProductItemHorizontal = ({
+export const MyEvaluationHorizontalProductCard = ({
   productId,
   productImgUrl,
   productName,
   brandName,
   reviewCount,
-}: EvaluatedProductItemHorizontalProps) => {
+}: MyEvaluationHorizontalProductCardProps) => {
   return (
     <Link
       to={`${PATH.MY_PAGE.BASE}/${PATH.MY_PAGE.REVIEW_EVALUATION.BASE}`}

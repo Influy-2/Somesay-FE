@@ -1,5 +1,5 @@
 import { getRankingTabPath } from '@/features/ranking';
-import { HomeProductRankingCard, MoreButton } from '@/shared/components';
+import { RankingHomeProductCard, MoreButton } from '@/shared/components';
 import { useFetchHomeProductRanking, useProductWish } from '@/shared/hooks';
 import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 import cn from '@/utils/cn';
@@ -39,7 +39,7 @@ export const ProductRankingSection = () => {
             )}
           >
             {productsRankingData.map((product, index) => (
-              <HomeProductRankingCard
+              <RankingHomeProductCard
                 {...product}
                 ranking={index + 1}
                 onHeartToggle={() =>

@@ -5,7 +5,7 @@ import { SkeletonText } from '../loading/SkeletonText';
  * 기본 상품 카드 1개의 골격입니다.
  * 찜 버튼은 데이터가 있어야 동작해 그리지 않습니다 (가이드 6-7).
  */
-export const BasicProductCardSkeleton = () => (
+export const DefaultProductCardSkeleton = () => (
   <div className="flex flex-1 shrink-0 flex-col items-start">
     <Skeleton className="h-50 w-full rounded-xl" />
     <div className="flex w-full flex-col gap-1 pt-2">

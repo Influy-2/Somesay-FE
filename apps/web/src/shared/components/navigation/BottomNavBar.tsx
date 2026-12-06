@@ -57,7 +57,7 @@ const TAB_ITEMS: TabItem[] = [
   },
 ];
 
-export const BottomTabBar = () => {
+export const BottomNavBar = () => {
   const { pathname } = useLocation();
 
   return (

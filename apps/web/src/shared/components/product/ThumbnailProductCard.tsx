@@ -8,7 +8,7 @@ import { PATH } from '@/routes/path';
 import { LoadingImage } from '../image/LoadingImage';
 import { StarScore } from '../rating/StarScore';
 
-interface ProductCardThumbnailProps {
+interface ThumbnailProductCardProps {
   brandName?: string;
   productName: string;
   price: number | null;
@@ -18,7 +18,7 @@ interface ProductCardThumbnailProps {
   productId?: number;
 }
 
-export const ProductCardThumbnail = ({
+export const ThumbnailProductCard = ({
   brandName,
   productName,
   price,
@@ -26,7 +26,7 @@ export const ProductCardThumbnail = ({
   reviewCount,
   productImgUrl,
   productId,
-}: ProductCardThumbnailProps) => {
+}: ThumbnailProductCardProps) => {
   const formattedReviewCount =
     reviewCount === undefined ? undefined : formatCount(reviewCount);
   const ratingLabel = rating == null ? '' : `, 별점 ${formatRating(rating)}점`;

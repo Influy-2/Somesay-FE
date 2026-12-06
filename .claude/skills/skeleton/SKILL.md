@@ -16,7 +16,7 @@ description: 서버 데이터를 기다리는 화면에 Somesay 스켈레톤 로
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | `features/brandHome/components/BrandHomeSkeleton.tsx`                                      | 페이지 전체 골격 · 이미지 위 요소(6-6) · 고정 문구 유지 · 데이터 섞인 문구 · 칩 너비 상수 · 타이포 토큰 밖의 텍스트 |
 | `features/brandHome/components/BrandProductListSkeleton.tsx`                               | 뷰포트 개수 상수 · 무한 스크롤용 `count` prop (6-5)                                                                 |
-| `shared/components/product/SearchResultProductCardSkeleton.tsx`                            | 공용 카드의 짝 스켈레톤 · 찜 버튼 숨김(6-7) · 여러 줄 · 메타 줄                                                     |
+| `shared/components/product/SearchResultsProductCardSkeleton.tsx`                           | 공용 카드의 짝 스켈레톤 · 찜 버튼 숨김(6-7) · 여러 줄 · 메타 줄                                                     |
 | `pages/brandHome/BrandHomePage.tsx` · `features/brandHome/components/BrandProductList.tsx` | `isPending` 분기 · `useFadeInAfterPending` · `isFetchingNextPage` 1행                                               |
 
 원자는 `shared/components/loading/`에 있다 — `Skeleton` · `SkeletonText` · `skeleton.constants.ts`. 새 원자를 만들지 않는다.

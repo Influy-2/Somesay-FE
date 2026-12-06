@@ -2,7 +2,7 @@
 
 import cn from '@/utils/cn';
 
-interface EvaluatedProductItemVerticalProps {
+interface MyEvaluationVerticalProductCardProps {
   productId: number;
   productImgUrl: string | null;
   productName: string;
@@ -10,13 +10,13 @@ interface EvaluatedProductItemVerticalProps {
   onClick: (productId: number) => void;
 }
 
-export const EvaluatedProductItemVertical = ({
+export const MyEvaluationVerticalProductCard = ({
   productId,
   productImgUrl,
   productName,
   isSelected,
   onClick,
-}: EvaluatedProductItemVerticalProps) => {
+}: MyEvaluationVerticalProductCardProps) => {
   return (
     <button
       type="button"

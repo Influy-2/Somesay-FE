@@ -1,5 +1,5 @@
 import type { ProductCard } from '@somesay/shared';
-import { SearchResultProductCard } from '@/shared/components';
+import { SearchResultsProductCard } from '@/shared/components';
 import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 import cn from '@/utils/cn';
 import { BrandProductListSkeleton } from './BrandProductListSkeleton';
@@ -76,7 +76,7 @@ export const BrandProductList = ({
       >
         {products.map((product) => (
           <li key={product.productId}>
-            <SearchResultProductCard
+            <SearchResultsProductCard
               product={product}
               onHeartToggle={onHeartToggle}
             />

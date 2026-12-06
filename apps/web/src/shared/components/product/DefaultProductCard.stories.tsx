@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { BasicProductCard } from './BasicProductCard';
+import { DefaultProductCard } from './DefaultProductCard';
 
 import mockProfile1 from '@/assets/mock_profile_img.svg';
 import mockProfile2 from '@/assets/mock_profile2_img.png';
 import mockProfile3 from '@/assets/mock_profile3_img.png';
 import mockItem from '@/assets/mock_product_img.png';
-const meta: Meta<typeof BasicProductCard> = {
-  title: 'Shared/Product/BasicProductCard',
-  component: BasicProductCard,
+const meta: Meta<typeof DefaultProductCard> = {
+  title: 'Shared/Product/DefaultProductCard',
+  component: DefaultProductCard,
   tags: ['autodocs'],
 
   argTypes: {
@@ -25,7 +25,7 @@ const meta: Meta<typeof BasicProductCard> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof BasicProductCard>;
+type Story = StoryObj<typeof DefaultProductCard>;
 
 export const Default: Story = {
   args: {

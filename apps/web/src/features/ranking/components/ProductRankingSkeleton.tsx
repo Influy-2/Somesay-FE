@@ -1,4 +1,4 @@
-import { ProductRankingCardSkeleton } from '@/shared/components';
+import { RankingListProductCardSkeleton } from '@/shared/components';
 
 // Figma 상품랭킹 스켈레톤 기준 2열 × 3행
 const PRODUCT_RANKING_LOADING_COUNT = 6;
@@ -11,7 +11,7 @@ interface ProductRankingSkeletonProps {
 }
 
 /**
- * 랭킹 페이지 상품 랭킹 목록의 골격입니다. 카드 골격은 `ProductRankingCardSkeleton`.
+ * 랭킹 페이지 상품 랭킹 목록의 골격입니다. 카드 골격은 `RankingListProductCardSkeleton`.
  * 목록 의미를 지키려고 status는 쓰는 쪽이 답니다.
  */
 export const ProductRankingSkeleton = ({
@@ -21,7 +21,7 @@ export const ProductRankingSkeleton = ({
   <ol aria-hidden="true" className="grid grid-cols-2 gap-x-1 gap-y-6">
     {Array.from({ length: count }).map((_, index) => (
       <li key={`product-ranking-loading-${index}`} className="min-w-0">
-        <ProductRankingCardSkeleton ranking={startRanking + index} />
+        <RankingListProductCardSkeleton ranking={startRanking + index} />
       </li>
     ))}
   </ol>

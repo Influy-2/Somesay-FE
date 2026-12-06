@@ -1,6 +1,6 @@
 import {
   DefaultProfileSkeleton,
-  ProductCardThumbnailSkeleton,
+  ThumbnailProductCardSkeleton,
   SkeletonText,
 } from '@/shared/components';
 
@@ -19,7 +19,7 @@ export const BestReviewSkeleton = () => (
     <SkeletonText typo="headline4" lines={2} />
 
     <div className="flex w-full flex-col gap-2">
-      <ProductCardThumbnailSkeleton />
+      <ThumbnailProductCardSkeleton />
 
       {/* 리뷰 카드 — CreatorReviewCard 컨테이너 유지 */}
       <div className="border-grey03 flex h-[15.25rem] w-full flex-col items-start gap-5 border bg-white p-5 px-4">

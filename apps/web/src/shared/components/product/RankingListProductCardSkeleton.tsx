@@ -1,18 +1,18 @@
 import { Skeleton } from '../loading/Skeleton';
 import { SkeletonText } from '../loading/SkeletonText';
 
-interface ProductRankingCardSkeletonProps {
+interface RankingListProductCardSkeletonProps {
   /** 순위는 목록 순서로 정해져 로딩 중에도 보여 줍니다 (가이드 6-6) */
   ranking: number;
 }
 
 /**
- * 랭킹 페이지 상품 랭킹 카드(`ProductRankingCard`) 1개의 골격입니다.
+ * 랭킹 페이지 상품 랭킹 카드(`RankingListProductCard`) 1개의 골격입니다.
  * 찜 버튼은 데이터가 있어야 동작해 그리지 않습니다 (가이드 6-7).
  */
-export const ProductRankingCardSkeleton = ({
+export const RankingListProductCardSkeleton = ({
   ranking,
-}: ProductRankingCardSkeletonProps) => (
+}: RankingListProductCardSkeletonProps) => (
   <div className="flex min-w-0 flex-col gap-2">
     <div className="relative aspect-39/44 w-full">
       <Skeleton className="size-full rounded-xl" />
