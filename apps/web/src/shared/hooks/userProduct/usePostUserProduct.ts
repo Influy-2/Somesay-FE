@@ -1,19 +1,8 @@
-import type {
-  UserProductRequest,
-  UserProductRequestType,
-  UserProductStatusType,
-} from '@somesay/shared';
+import type { UserProductRequestType } from '@somesay/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiKey, fetchClient, unwrapApiData } from '@/shared/api';
 
-// 화면은 'MISMATCHED', 서버는 'UNMATCHED' 를 써서 요청 직전에 바꿉니다.
-const USER_PRODUCT_STATUS_TO_REQUEST: Record<
-  UserProductStatusType,
-  UserProductRequest['userProductStatus']
-> = {
-  MATCHED: 'MATCHED',
-  MISMATCHED: 'UNMATCHED',
-};
+import { USER_PRODUCT_STATUS_TO_REQUEST } from './userProduct.constants';
 
 // 사용자에게 잘 맞거나 맞지 않는 상품을 저장합니다. 응답: UserProductItemResponse[]
 export const postUserProduct = ({

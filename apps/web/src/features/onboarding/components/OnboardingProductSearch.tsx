@@ -109,7 +109,7 @@ export const OnboardingProductSearch = ({
       if (
         hasReachedProductLimit(currentIds, productId, MAX_PRODUCT_SELECTION)
       ) {
-        showSnackbar('최대 15개까지 저장 가능해요.', {
+        showSnackbar(`최대 ${MAX_PRODUCT_SELECTION}개까지 저장 가능해요.`, {
           placement: 'onboardingBottom48',
         });
         return;

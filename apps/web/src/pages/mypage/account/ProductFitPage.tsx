@@ -30,14 +30,14 @@ export const ProductFitPage = () => {
 
   const title = isMatches ? '잘 맞았던 제품' : '안 맞았던 제품';
   const description = isMatches
-    ? '가장 잘 맞았던 제품을 최대 15개 저장할 수 있어요.'
-    : '안 맞았던 제품을 최대 15개 저장할 수 있어요.';
+    ? `가장 잘 맞았던 제품을 최대 ${MAX_PRODUCT_SELECTION}개 저장할 수 있어요.`
+    : `안 맞았던 제품을 최대 ${MAX_PRODUCT_SELECTION}개 저장할 수 있어요.`;
 
   const handleDelete = (productId: number) => removeUserProduct(productId);
 
   const handleAdd = () => {
     if (products.length >= MAX_PRODUCT_SELECTION) {
-      showSnackbar('최대 15개까지 저장 가능해요.');
+      showSnackbar(`최대 ${MAX_PRODUCT_SELECTION}개까지 저장 가능해요.`);
       return;
     }
     // 추가 화면이 두 라우트로 나뉘어 라우터 이동 state 대신 스토어로 넘긴다.
