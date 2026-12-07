@@ -73,8 +73,16 @@ export const MyPage = () => {
             label="리뷰 관리"
             to={`${PATH.MY_PAGE.BASE}/${PATH.MY_PAGE.REVIEW_EVALUATION.BASE}`}
           />
-          <InfoRow data-feature="F-0062" label="찜한 상품" />
-          <InfoRow data-feature="F-0061" label="찜한 크리에이터" />
+          <InfoRow
+            data-feature="F-0062"
+            label="찜한 상품"
+            to={`${PATH.MY_PAGE.BASE}/${PATH.MY_PAGE.WISH.BASE}/${PATH.MY_PAGE.WISH.PRODUCTS}`}
+          />
+          <InfoRow
+            data-feature="F-0061"
+            label="찜한 크리에이터"
+            to={`${PATH.MY_PAGE.BASE}/${PATH.MY_PAGE.WISH.BASE}/${PATH.MY_PAGE.WISH.CREATORS}`}
+          />
         </InfoSection>
 
         <InfoSection data-feature="F-0064" title="고객센터">

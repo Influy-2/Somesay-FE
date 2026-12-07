@@ -34,6 +34,16 @@ export const Default: Story = {
   },
 };
 
+export const CountLoading: Story = {
+  args: {
+    count: 0,
+    sortOptions: SORT_OPTIONS,
+    currentSortValue: 'rating',
+    onSelectSort: () => {},
+    isCountLoading: true,
+  },
+};
+
 export const WithSortBottomSheet: Story = {
   args: {
     count: 128,

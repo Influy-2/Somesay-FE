@@ -26,6 +26,10 @@ export type InfoResponse = Schemas['InfoResponse'];
 export type MyPageResponse = Schemas['MyPageResponse'];
 export type UserProductRequest = Schemas['UserProductRequest'];
 export type UserProductItemResponse = Schemas['UserProductItemResponse'];
+export type UserProductSearchItemResponse =
+  Schemas['UserProductSearchItemResponse'];
+export type BasicInfoRequest = Schemas['BasicInfoRequest'];
+export type SkinInfoRequest = Schemas['SkinInfoRequest'];
 
 // 상품·찜·브랜드
 // ProductPreviewCard = 작은 카드(랭킹·비슷한 상품), ProductCard = 큰 카드(카테고리·브랜드·검색·홈 목록)
@@ -58,9 +62,19 @@ export type CreatorReviewResponse = Schemas['CreatorReviewResponse'];
 export type ReactedCreatorResponse = Schemas['ReactedCreatorResponse'];
 export type ReactedProductResponse = Schemas['ReactedProductResponse'];
 
+// 마이페이지 찜 목록
+export type WishedCreatorResponse = Schemas['WishedCreatorResponse'];
+
 // 정렬 값은 스키마가 아니라 쿼리 파라미터 enum 이라 경로에서 꺼냅니다.
 export type ProductSortType = NonNullable<
   paths['/api/v1/products']['get']['parameters']['query']['sortType']
+>;
+export type UserProductSearchSortType =
+  paths['/api/v1/users/products/search']['get']['parameters']['query']['sortType'];
+export type WishProductSortType = NonNullable<
+  NonNullable<
+    paths['/api/v1/users/wishes/products']['get']['parameters']['query']
+  >['sortType']
 >;
 export type BrandProductSortType = NonNullable<
   NonNullable<

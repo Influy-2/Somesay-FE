@@ -3,7 +3,7 @@
 export type UserProductStatusType = 'MATCHED' | 'MISMATCHED';
 
 // 사용자에게 잘 맞거나 맞지 않는 상품을 저장할 때 화면이 만드는 데이터입니다.
-// 서버 요청(UserProductRequest)으로는 usePostUserProduct 가 바꿔 보냅니다.
+// 서버 요청 값(UserProductRequest['userProductStatus'])으로는 저장·조회 훅이 USER_PRODUCT_STATUS_TO_REQUEST 로 바꿔 보냅니다.
 export interface UserProductRequestType {
   status: UserProductStatusType;
   productIds: number[];

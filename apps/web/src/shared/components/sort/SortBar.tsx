@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ToggleDownIcon } from '@/shared/icons';
 import { BottomSheet } from '../bottomSheet/BottomSheet';
+import { SkeletonText } from '../loading/SkeletonText';
 import cn from '@/utils/cn';
 import { formatCount } from '@somesay/shared';
 //이 수 넘기면 9999+로 표현
@@ -16,6 +17,8 @@ interface SortBarProps {
   sortOptions: SortOption[];
   currentSortValue: string;
   onSelectSort: (value: string) => void;
+  /** 개수를 받기 전이면 개수만 스켈레톤으로 둔다. 정렬 버튼은 로딩 중에도 눌러야 해 그대로 둔다 */
+  isCountLoading?: boolean;
 }
 
 export const SortBar = ({
@@ -23,6 +26,7 @@ export const SortBar = ({
   sortOptions,
   currentSortValue,
   onSelectSort,
+  isCountLoading = false,
 }: SortBarProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -40,9 +44,13 @@ export const SortBar = ({
       <div className="flex items-center justify-between bg-white px-4 py-3.5">
         {/* 좌측 개수 */}
         <span className="body2-m text-grey08" aria-live="polite">
-          {count >= COUNT_OVERFLOW_THRESHOLD
-            ? `${COUNT_OVERFLOW_THRESHOLD.toLocaleString()}+개`
-            : `${formatCount(count)}개`}
+          {isCountLoading ? (
+            <SkeletonText typo="body2-m" className="w-10" />
+          ) : count >= COUNT_OVERFLOW_THRESHOLD ? (
+            `${COUNT_OVERFLOW_THRESHOLD.toLocaleString()}+개`
+          ) : (
+            `${formatCount(count)}개`
+          )}
         </span>
 
         {/* 우측 정렬 드롭다운 */}
