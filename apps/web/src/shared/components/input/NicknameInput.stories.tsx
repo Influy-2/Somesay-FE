@@ -7,9 +7,6 @@ const meta: Meta<typeof NicknameInput> = {
   title: 'Shared/Input/NicknameInput',
   component: NicknameInput,
   tags: ['autodocs'],
-  args: {
-    helperText: '한글, 영어 소문자, 숫자로 구성된 닉네임을 입력해 주세요.',
-  },
 };
 
 export default meta;
@@ -59,6 +56,22 @@ export const InvalidLength: Story = {
         errorMessage="닉네임은 최소 3자, 최대 12자까지 입력할 수 있습니다."
         isCountError
         allowLengthOverflow
+      />
+    );
+  },
+};
+
+/** 피그마 InvalidCharacter */
+export const InvalidCharacter: Story = {
+  render: function Render(args) {
+    const [value, setValue] = useState('닉네임123s_');
+
+    return (
+      <NicknameInput
+        {...args}
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        errorMessage="닉네임은 한글, 영어 소문자, 숫자만 사용할 수 있습니다."
       />
     );
   },

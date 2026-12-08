@@ -63,8 +63,6 @@ export const NicknamePage = () => {
         <NicknameInput
           value={nickname}
           onChange={handleChange}
-          placeholder="닉네임을 입력해주세요"
-          maxLength={NICKNAME_MAX_LENGTH}
           errorMessage={errorMessage}
         />
       </div>

@@ -56,7 +56,6 @@ export const NicknamePage = () => {
           onChange={(event) => setLocalNickname(event.target.value)}
           {...(errorMessage ? { errorMessage } : {})}
           isCountError={isLengthError}
-          helperText="한글, 영문, 숫자로 구성된 닉네임을 입력해 주세요."
           autoComplete="nickname"
           allowLengthOverflow
           autoFocus
