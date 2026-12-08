@@ -13,3 +13,6 @@ type Story = StoryObj<typeof Divider>;
 
 /** 피그마 Divider/Big */
 export const Default: Story = {};
+
+/** 피그마 Divider/Variant2 — 1px 선 */
+export const Thin: Story = { args: { variant: 'thin' } };

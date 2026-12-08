@@ -70,7 +70,6 @@ export const EmailPage = () => {
           }}
           suggestions={suggestions}
           {...(errorMessage ? { errorMessage } : {})}
-          placeholder="이메일을 입력해 주세요"
           autoFocus
         />
       </div>

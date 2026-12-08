@@ -8,6 +8,7 @@ import {
   OnboardingLayout,
   useOnboardingStore,
 } from '@/features/onboarding';
+import { Divider } from '@/shared/components';
 import { Chevron20Icon } from '@/shared/icons';
 
 export const TermsAgreementPage = () => {
@@ -65,7 +66,7 @@ export const TermsAgreementPage = () => {
             labelClassName="body1-b"
           />
 
-          <div className="border-grey03 border-t" />
+          <Divider variant="thin" className="bg-grey03" />
 
           {ONBOARDING_AGREEMENTS.map(({ id, label }) => (
             <div key={id} className="flex items-center gap-3">
