@@ -8,18 +8,19 @@ const meta: Meta<typeof ReviewVoteButton> = {
   tags: ['autodocs'],
   argTypes: {
     type: { control: 'select', options: ['agree', 'disagree'] },
-    isActive: { control: 'boolean' },
     disabled: { control: 'boolean' },
+  },
+  args: {
+    type: 'agree',
+    onClick: () => {},
   },
 };
 
 export default meta;
 type Story = StoryObj<typeof ReviewVoteButton>;
 
-export const Default: Story = {
-  args: {
-    type: 'agree',
-    isActive: false,
-    onClick: () => {},
-  },
+export const Agree: Story = {};
+
+export const Disagree: Story = {
+  args: { type: 'disagree' },
 };

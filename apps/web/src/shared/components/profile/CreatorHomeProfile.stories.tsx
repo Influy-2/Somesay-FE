@@ -34,3 +34,8 @@ export const Default: Story = {
     creatorSkinTypes: [{ skinTypeId: 1, skinTypeName: '건성' }],
   },
 };
+
+/** 채널 링크가 없으면 화살표 없는 알약 */
+export const WithoutYouTubeLink: Story = {
+  args: { ...Default.args, creatorYoutubeLink: null },
+};

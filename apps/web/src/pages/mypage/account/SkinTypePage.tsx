@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import cn from '@/utils/cn';
 import { PageHeader, FilterChip } from '@/shared/components';
-import { ArrowBackIcon } from '@/shared/icons';
+import { Back24Icon } from '@/shared/icons';
 import { SKIN_TYPE_OPTIONS } from '@somesay/shared';
 import { useAuth, usePatchUserSkinInfo } from '@/shared/hooks';
 
@@ -53,7 +53,7 @@ export const SkinTypePage = () => {
       <PageHeader
         left={
           <button type="button" onClick={() => navigate(-1)}>
-            <ArrowBackIcon />
+            <Back24Icon />
           </button>
         }
         title="피부타입"

@@ -1,10 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+
 import { ChipAgreement } from './ChipAgreement';
 
 const meta: Meta<typeof ChipAgreement> = {
   title: 'Shared/Chips/ChipAgreement',
   component: ChipAgreement,
   tags: ['autodocs'],
+  args: {
+    type: 'agree',
+  },
   argTypes: {
     type: {
       control: 'radio',
@@ -16,11 +20,7 @@ const meta: Meta<typeof ChipAgreement> = {
 export default meta;
 type Story = StoryObj<typeof ChipAgreement>;
 
-export const Agree: Story = {
-  args: {
-    type: 'agree',
-  },
-};
+export const Agree: Story = {};
 
 export const Disagree: Story = {
   args: {

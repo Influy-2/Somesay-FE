@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router';
 import { PageHeader, TabBar, CommentInput, Modal } from '@/shared/components';
-import { ArrowBackIcon } from '@/shared/icons';
+import { Back24Icon } from '@/shared/icons';
 import {
   ReviewEvaluationBottomSheet,
   ProductsTab,
@@ -75,7 +75,7 @@ export const MyReviewEvaluationPage = () => {
             onClick={() => navigate(-1)}
             aria-label="뒤로 가기"
           >
-            <ArrowBackIcon aria-hidden="true" />
+            <Back24Icon aria-hidden="true" />
           </button>
         }
       />
@@ -157,7 +157,6 @@ export const MyReviewEvaluationPage = () => {
             ? '평가를 삭제하시겠습니까?'
             : '코멘트를 삭제하시겠습니까?'
         }
-        description=""
         leftButton={{
           label: '취소',
           onClick: () => setModalState(null),

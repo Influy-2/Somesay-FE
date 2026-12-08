@@ -12,54 +12,38 @@ const meta: Meta<typeof EvaluationCardProfile> = {
   tags: ['autodocs'],
   argTypes: {
     evaluated: { control: 'boolean' },
-    creatorName: { control: 'text' },
-    creatorProfileImgUrl: { control: 'text' },
-    creatorSubscriberNum: { control: 'number' },
-    creatorTrustScore: { control: 'number' },
-    creatorRanking: { control: 'number' },
     creatorAge: { control: 'select', options: AGE_TYPES },
-    creatorSkinTypes: { control: 'object' },
+  },
+  args: {
+    evaluated: true,
+    creatorName: '디렉터파이',
+    creatorProfileImgUrl: mockProfile,
+    creatorSubscriberNum: 300000,
+    creatorRanking: 1,
+    creatorAge: 'TWENTIES',
+    creatorSkinTypes: [
+      { skinTypeId: 1, skinTypeName: '건성' },
+      { skinTypeId: 4, skinTypeName: '중성' },
+    ],
   },
 };
 
 export default meta;
 type Story = StoryObj<typeof EvaluationCardProfile>;
 
-export const Evaluated: Story = {
-  args: {
-    evaluated: true,
-    creatorName: '글로우픽',
-    creatorProfileImgUrl: mockProfile,
-    creatorSubscriberNum: 1240000,
-    creatorTrustScore: 4.5,
-    creatorRanking: 5,
-    creatorAge: 'TWENTIES',
-    creatorSkinTypes: [{ skinTypeId: 3, skinTypeName: '복합성' }],
-  },
+/** 피그마 evaluated=True */
+export const Evaluated: Story = {};
+
+export const EvaluatedWithYouTubeLink: Story = {
+  args: { creatorYoutubeLink: 'https://www.youtube.com' },
 };
 
+/** 30위 밖이면 순위 문구를 숨긴다 */
 export const EvaluatedNoRank: Story = {
-  args: {
-    evaluated: true,
-    creatorName: '글로우픽',
-    creatorProfileImgUrl: mockProfile,
-    creatorSubscriberNum: 1010,
-    creatorTrustScore: 4.5,
-    creatorRanking: 0,
-    creatorAge: 'THIRTIES',
-    creatorSkinTypes: [{ skinTypeId: 2, skinTypeName: '지성' }],
-  },
+  args: { creatorRanking: 31 },
 };
 
+/** 피그마 evaluated=False — 이름·사진을 가리고 칩만 보인다 */
 export const NotEvaluated: Story = {
-  args: {
-    evaluated: false,
-    creatorName: '글로우픽',
-    creatorProfileImgUrl: mockProfile,
-    creatorSubscriberNum: 1240000,
-    creatorTrustScore: 4.5,
-    creatorRanking: 5,
-    creatorAge: 'TWENTIES',
-    creatorSkinTypes: [{ skinTypeId: 3, skinTypeName: '복합성' }],
-  },
+  args: { evaluated: false },
 };

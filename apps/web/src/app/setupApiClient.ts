@@ -10,9 +10,7 @@ const handleUnauthorized = () => {
   if (hadAccessToken) {
     useSnackbarStore
       .getState()
-      .showSnackbar('로그인이 만료되었어요. 다시 로그인해 주세요.', {
-        variant: 'error',
-      });
+      .showSnackbar('로그인이 만료되었어요. 다시 로그인해 주세요.');
   }
 };
 

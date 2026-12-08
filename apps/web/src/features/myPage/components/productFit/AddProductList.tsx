@@ -5,7 +5,7 @@ import {
   ProductSearchTrigger,
   ProductSelectionBrowser,
 } from '@/shared/components';
-import { ArrowBackIcon } from '@/shared/icons';
+import { Back24Icon } from '@/shared/icons';
 import cn from '@/utils/cn';
 
 import { PRODUCT_FIT_TITLES } from '../../constants/myPage.constants';
@@ -62,7 +62,7 @@ export const AddProductList = ({ status, searchPath }: AddProductListProps) => {
             onClick={() => navigate(-1)}
             aria-label="이전 화면으로 이동"
           >
-            <ArrowBackIcon />
+            <Back24Icon />
           </button>
         }
         title={PRODUCT_FIT_TITLES[status]}

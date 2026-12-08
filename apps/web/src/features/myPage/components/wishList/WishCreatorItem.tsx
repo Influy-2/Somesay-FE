@@ -2,11 +2,7 @@ import { Link } from 'react-router';
 import { getAgeLabel } from '@somesay/shared';
 
 import { PATH } from '@/routes/path';
-import {
-  BlackHeartButton,
-  ChipBasic,
-  ReviewPreviewCard,
-} from '@/shared/components';
+import { BlackHeartButton, Chip, ReviewPreviewCard } from '@/shared/components';
 import { useCarousel } from '@/shared/hooks/useCarousel';
 
 import type { WishCreatorType } from '@somesay/shared';
@@ -48,9 +44,9 @@ export const WishCreatorItem = ({
               {creator.creatorName}
             </span>
             <div className="flex gap-1">
-              <ChipBasic label={getAgeLabel(creator.creatorAge)} />
+              <Chip label={getAgeLabel(creator.creatorAge)} />
               {creator.creatorSkinTypes.map(({ skinTypeId, skinTypeName }) => (
-                <ChipBasic key={skinTypeId} label={skinTypeName} />
+                <Chip key={skinTypeId} label={skinTypeName} />
               ))}
             </div>
           </div>

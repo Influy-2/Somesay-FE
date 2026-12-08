@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import ArrowBackIcon from '@/shared/icons/ArrowBackIcon.svg?react';
-import SearchIcon from '@/shared/icons/SearchIcon.svg?react';
+import Back24Icon from '@/shared/icons/Back24Icon.svg?react';
+import Search24Icon from '@/shared/icons/Search24Icon.svg?react';
 
 import { PageHeader } from './PageHeader';
 
@@ -24,12 +24,12 @@ export const Default: Story = {
     title: '예시',
     left: (
       <button type="button" aria-label="뒤로가기">
-        <ArrowBackIcon />
+        <Back24Icon />
       </button>
     ),
     right: [
       <button key="search" type="button" aria-label="검색">
-        <SearchIcon />
+        <Search24Icon />
       </button>,
     ],
   },
@@ -40,15 +40,15 @@ export const RightTwoButtons: Story = {
     title: '예시',
     left: (
       <button type="button" aria-label="뒤로가기">
-        <ArrowBackIcon />
+        <Back24Icon />
       </button>
     ),
     right: [
       <button key="search" type="button" aria-label="검색">
-        <SearchIcon />
+        <Search24Icon />
       </button>,
       <button key="search" type="button" aria-label="검색">
-        <SearchIcon />
+        <Search24Icon />
       </button>,
     ],
   },

@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { SearchIcon, CircleX14Icon } from '@/shared/icons';
+import { Search24Icon, CircleClose14Icon } from '@/shared/icons';
 
 interface SearchBarProps {
   placeholder: string;
@@ -52,7 +52,7 @@ export const SearchBar = ({
       ref={formRef}
       role="search"
       onSubmit={handleSubmit}
-      className="bg-grey01 flex h-10 w-full items-center px-2.5 py-2"
+      className="bg-grey01 flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5"
     >
       <input
         type="search"
@@ -63,7 +63,7 @@ export const SearchBar = ({
         placeholder={placeholder}
         aria-label={placeholder}
         autoFocus={autoFocus}
-        className="body2-m placeholder:text-grey05 mr-3.5 w-full bg-transparent outline-none [&::-webkit-search-cancel-button]:appearance-none"
+        className="body2-m placeholder:text-grey05 w-full min-w-0 bg-transparent text-ellipsis outline-none [&::-webkit-search-cancel-button]:appearance-none"
       />
       <div className="flex items-center gap-2">
         {value && (
@@ -75,12 +75,12 @@ export const SearchBar = ({
             }}
             aria-label="검색어 삭제"
           >
-            <CircleX14Icon />
+            <CircleClose14Icon />
           </button>
         )}
         {showSearchButton && (
           <button type="submit" aria-label="검색">
-            <SearchIcon />
+            <Search24Icon />
           </button>
         )}
       </div>

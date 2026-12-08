@@ -88,7 +88,7 @@ node apps/web/scripts/feature-impact.mjs origin/develop
 
 1. 바뀐 줄이 `data-feature` 범위 안이면, 가장 안쪽 범위의 기능입니다.
 2. 범위 밖이면, 그 파일을 **실제로 쓰는 곳**을 거슬러 올라가 닿는 기능을 모읍니다.
-   예를 들어 `ProductRankingCard`(shared)를 고치면, 그 카드를 쓰는 랭킹 목록들이 모두 후보가 됩니다.
+   예를 들어 `RankingListProductCard`(shared)를 고치면, 그 카드를 쓰는 랭킹 목록들이 모두 후보가 됩니다.
 3. 같은 함수 안에 표식이 있으면 그 기능들도 포함합니다. 예를 들어 페이지 최상단의 훅 호출을 바꾸면 그 페이지의 기능들이 후보가 됩니다.
 4. 후보가 정확히 하나면 `changed`, 여럿이면 `possible`입니다.
 5. 주석이나 공백만 바뀐 줄은 세지 않습니다.

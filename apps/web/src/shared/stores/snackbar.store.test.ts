@@ -7,12 +7,11 @@ describe('snackbar store', () => {
     useSnackbarStore.getState().hideSnackbar();
   });
 
-  it('기본 위치와 타입으로 스낵바를 표시한다', () => {
+  it('기본 위치로 스낵바를 표시한다', () => {
     useSnackbarStore.getState().showSnackbar('저장되었습니다.');
 
     expect(useSnackbarStore.getState().current).toMatchObject({
       message: '저장되었습니다.',
-      variant: 'default',
       placement: 'default',
     });
   });
@@ -34,14 +33,12 @@ describe('snackbar store', () => {
     showSnackbar('첫 번째 메시지');
     const firstId = useSnackbarStore.getState().current?.id;
     showSnackbar('두 번째 메시지', {
-      variant: 'error',
       placement: 'onboardingBottom48',
     });
     hideSnackbar(firstId);
 
     expect(useSnackbarStore.getState().current).toMatchObject({
       message: '두 번째 메시지',
-      variant: 'error',
       placement: 'onboardingBottom48',
     });
   });

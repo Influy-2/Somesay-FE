@@ -6,16 +6,16 @@ import {
   SubcategoryProductList,
   SubcategoryProductListSkeleton,
   SubcategorySortBarSkeleton,
-  SubcategoryTabSkeleton,
   useSubcategoryProducts,
 } from '@/features/category';
 import {
   HorizontalCategoriesTab,
+  HorizontalCategoriesTabSkeleton,
   PageHeader,
-  SearchFilter,
+  DropdownFilter,
   SortBar,
 } from '@/shared/components';
-import { ArrowBackIcon, SearchIcon } from '@/shared/icons';
+import { Back24Icon, Search24Icon } from '@/shared/icons';
 import { PATH } from '@/routes/path';
 
 import type {
@@ -60,12 +60,12 @@ export const SubcategoriesPage = () => {
   // 필터는 데이터 없이 동작해 카테고리 로딩 중에도 그대로 둡니다 (가이드 6-7).
   const filterRow = (
     <div className="border-grey02 flex gap-3 border-y px-4 py-3.5">
-      <SearchFilter
+      <DropdownFilter
         placeholder="피부타입"
         selectedLabel={selectedFilters.skinType}
         onClick={() => openFilter('skinType')}
       />
-      <SearchFilter
+      <DropdownFilter
         placeholder="기대효과"
         selectedLabel={selectedFilters.effect}
         onClick={() => openFilter('effect')}
@@ -83,7 +83,10 @@ export const SubcategoriesPage = () => {
       // 필터 행은 로딩 중에도 눌러야 해 status를 탭 골격에만 두고 나머지는 골격으로만 그립니다.
       return (
         <>
-          <SubcategoryTabSkeleton />
+          <HorizontalCategoriesTabSkeleton
+            ariaLabel="소분류 카테고리를 불러오는 중"
+            className="px-4 pt-5 pb-3.5"
+          />
           {filterRow}
           <div className="pb-2.5">
             <SubcategorySortBarSkeleton sortLabel={sortLabel} />
@@ -138,7 +141,7 @@ export const SubcategoriesPage = () => {
             aria-label="뒤로 가기"
             onClick={() => navigate(-1)}
           >
-            <ArrowBackIcon aria-hidden="true" />
+            <Back24Icon aria-hidden="true" />
           </button>
         }
         {...(category ? { title: category.mainCategoryName } : {})}
@@ -149,7 +152,7 @@ export const SubcategoriesPage = () => {
             to={PATH.SEARCH.BASE}
             aria-label="검색 페이지로 이동"
           >
-            <SearchIcon aria-hidden="true" />
+            <Search24Icon aria-hidden="true" />
           </Link>,
         ]}
       />

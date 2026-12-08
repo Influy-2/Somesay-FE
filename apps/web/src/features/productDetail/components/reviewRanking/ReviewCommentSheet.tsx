@@ -1,4 +1,4 @@
-import { BottomSheet } from '@/shared/components';
+import { CommentBottomSheet } from '@/shared/components';
 import { useFetchReviewComments } from '@/shared/hooks';
 import { useInfiniteScroll } from '@/shared/hooks/useInfiniteScroll';
 import { ReviewCommentList } from './ReviewCommentList';
@@ -29,19 +29,14 @@ export const ReviewCommentSheet = ({
   const comments = flattenPages(data);
 
   return (
-    <BottomSheet
+    <CommentBottomSheet
       isOpen={review !== null}
       onClose={onClose}
-      ariaLabel="코멘트 전체보기"
-      header={
-        <div className="body1-sb px-4 text-center">
-          이 리뷰에 대한 코멘트 ({review?.reviewCommentCount ?? 0})
-        </div>
-      }
+      commentCount={review?.reviewCommentCount ?? 0}
     >
       <ReviewCommentList comments={comments} />
       {/* 감지용 요소는 목록 밖에 둔다 — ol은 li만 자식으로 받는다. */}
       <div ref={loadMoreRef} />
-    </BottomSheet>
+    </CommentBottomSheet>
   );
 };

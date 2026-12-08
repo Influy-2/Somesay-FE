@@ -1,6 +1,6 @@
-//Chip/공감반대
+// Chips/ChipAgreement — 리뷰 댓글 작성자의 공감/반대를 표시하는 둥근 칩
 
-import { AgreeIcon, DisagreeIcon } from '@/shared/icons';
+import { Agree12Icon, Disagree12Icon } from '@/shared/icons';
 
 interface ChipAgreementProps {
   type: 'agree' | 'disagree';
@@ -8,17 +8,12 @@ interface ChipAgreementProps {
 
 export const ChipAgreement = ({ type }: ChipAgreementProps) => {
   const isAgree = type === 'agree';
+  const Icon = isAgree ? Agree12Icon : Disagree12Icon;
 
   return (
-    <div className="border-grey03 bg-grey01 text-grey07 inline-flex items-center justify-center gap-1 rounded-none border px-2 py-1">
-      {isAgree ? (
-        <AgreeIcon className="size-3 [&_path]:fill-current" />
-      ) : (
-        <DisagreeIcon className="size-3 [&_path]:fill-current" />
-      )}
-      <span className="caption1-m text-grey08">
-        {isAgree ? '공감해요' : '반대해요'}
-      </span>
-    </div>
+    <span className="border-grey02 bg-grey01 text-grey07 caption1-m inline-flex items-center justify-center gap-1 rounded-full border px-2.5 py-1.25 whitespace-nowrap">
+      <Icon aria-hidden="true" />
+      {isAgree ? '공감해요' : '반대해요'}
+    </span>
   );
 };

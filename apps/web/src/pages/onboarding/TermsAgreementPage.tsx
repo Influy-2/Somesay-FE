@@ -8,7 +8,8 @@ import {
   OnboardingLayout,
   useOnboardingStore,
 } from '@/features/onboarding';
-import { ChevronRight20Icon } from '@/shared/icons';
+import { Divider } from '@/shared/components';
+import { Chevron20Icon } from '@/shared/icons';
 
 export const TermsAgreementPage = () => {
   const navigate = useNavigate();
@@ -65,7 +66,7 @@ export const TermsAgreementPage = () => {
             labelClassName="body1-b"
           />
 
-          <div className="border-grey03 border-t" />
+          <Divider variant="thin" className="bg-grey03" />
 
           {ONBOARDING_AGREEMENTS.map(({ id, label }) => (
             <div key={id} className="flex items-center gap-3">
@@ -87,7 +88,7 @@ export const TermsAgreementPage = () => {
                 aria-label={`${label} 보기`}
                 className="flex size-6 shrink-0 items-center justify-center"
               >
-                <ChevronRight20Icon />
+                <Chevron20Icon />
               </button>
             </div>
           ))}

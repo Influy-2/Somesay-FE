@@ -40,7 +40,7 @@ export const AccountProfileImage = ({
     // 이미지가 아니거나 너무 큰 파일은 업로드 전에 안내하고 멈춥니다.
     const errorMessage = validateProfileImageFile(file);
     if (errorMessage) {
-      showSnackbar(errorMessage, { variant: 'error' });
+      showSnackbar(errorMessage);
       return;
     }
 
@@ -55,8 +55,7 @@ export const AccountProfileImage = ({
       // 축소나 업로드 호출이 던진 예외로 미리보기가 남지 않도록 걷고 실패를 알립니다.
       setPreviewUrl(null);
       showSnackbar(
-        '프로필 이미지를 변경하지 못했어요. 잠시 후 다시 시도해 주세요.',
-        { variant: 'error' }
+        '프로필 이미지를 변경하지 못했어요. 잠시 후 다시 시도해 주세요.'
       );
     } finally {
       setIsPreparing(false);

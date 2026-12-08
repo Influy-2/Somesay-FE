@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 
 import { PATH } from '@/routes/path';
 import { Skeleton, SkeletonText, ZERO_WIDTH_SPACE } from '@/shared/components';
-import { MainArrow20Icon, MainArrowIcon } from '@/shared/icons';
+import { ArrowMain20Icon, ArrowMain24Icon } from '@/shared/icons';
 
 const STATISTICS_ROW_LABELS = ['공감한 리뷰', '반대한 리뷰', '코멘트'];
 const STATISTICS_CARDS = [
@@ -43,7 +43,7 @@ export const MyPageSummarySkeleton = () => {
           aria-label="계정 설정으로 이동"
           className="shrink-0"
         >
-          <MainArrow20Icon />
+          <ArrowMain20Icon className="text-grey06" />
         </Link>
       </div>
 
@@ -73,7 +73,7 @@ export const MyPageSummarySkeleton = () => {
                 state={{ activeTab }}
                 aria-label={`${label} 목록으로 이동`}
               >
-                <MainArrowIcon className="text-grey08" />
+                <ArrowMain24Icon className="text-grey08" />
               </Link>
             </div>
           </div>

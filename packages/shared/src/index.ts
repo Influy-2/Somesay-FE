@@ -25,6 +25,8 @@ export type {
   UserProductSearchSortType,
   WishProductSortType,
   WishedCreatorResponse,
+  ProductSearchSortType,
+  ReviewSearchSortType,
   ProductReviewResponse,
   ProductReviewOverviewResponse,
   CommentItemResponse,
@@ -69,12 +71,14 @@ export { AGE_TYPES } from './domain/user/user.types';
 // 상수 (선택지·라벨 표)
 export * from './constants/forbiddenWords.constants';
 export * from './constants/user.constants';
+export * from './constants/sort.constants';
 
 // 유틸
 export { formatSubscriberCount } from './utils/formatSubscriberCount';
 export { formatPrice } from './utils/formatPrice';
 export { formatRating, formatCount } from './utils/formatNumber';
 export { flattenPages, getTotalCount } from './utils/pagination';
+export { pickOptions } from './utils/pickOptions';
 
 // React Query 캐시 헬퍼 (찜 상태 동기화)
 export * from './query/productWishCache';

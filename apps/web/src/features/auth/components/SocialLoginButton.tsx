@@ -1,14 +1,14 @@
 import type { SocialProvider } from '../schemas/auth.schema';
-import { GoogleIcon, KakaoIcon, NaverIcon } from '@/shared/icons';
+import { Google24Icon, Kakao24Icon, Naver24Icon } from '@/shared/icons';
 import cn from '@/utils/cn';
 import type { ComponentType, SVGProps } from 'react';
 
 type SocialProviderIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
 const SOCIAL_PROVIDER_ICONS: Record<SocialProvider, SocialProviderIcon> = {
-  KAKAO: KakaoIcon,
-  NAVER: NaverIcon,
-  GOOGLE: GoogleIcon,
+  KAKAO: Kakao24Icon,
+  NAVER: Naver24Icon,
+  GOOGLE: Google24Icon,
 };
 
 interface SocialLoginButtonProps {

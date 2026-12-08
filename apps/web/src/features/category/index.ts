@@ -6,7 +6,6 @@ export { SubcategoryProductList } from './components/subcategory/SubcategoryProd
 export { SubcategoryLoadMore } from './components/subcategory/SubcategoryLoadMore';
 export { SubcategoryProductListSkeleton } from './components/subcategory/SubcategoryProductListSkeleton';
 export { SubcategorySortBarSkeleton } from './components/subcategory/SubcategorySortBarSkeleton';
-export { SubcategoryTabSkeleton } from './components/subcategory/SubcategoryTabSkeleton';
 export { useSubcategoryProducts } from './hooks/useSubcategoryProducts';
 export {
   CATEGORY_BANNER,

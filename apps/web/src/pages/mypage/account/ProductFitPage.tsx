@@ -4,7 +4,7 @@ import {
   RemovableProductItem,
   FloatingButtonPlus,
 } from '@/shared/components';
-import { ArrowBackIcon } from '@/shared/icons';
+import { Back24Icon } from '@/shared/icons';
 import { PATH } from '@/routes/path';
 import { useProductFitDraftStore } from '@/features/myPage';
 import { MAX_PRODUCT_SELECTION } from '@/features/productSelection';
@@ -73,7 +73,7 @@ export const ProductFitPage = () => {
       );
     }
     return (
-      <ul className="divide-grey02 divide-y">
+      <ul>
         {products.map((product) => (
           <RemovableProductItem
             key={product.productId}
@@ -91,7 +91,7 @@ export const ProductFitPage = () => {
       <PageHeader
         left={
           <button type="button" onClick={() => navigate(-1)}>
-            <ArrowBackIcon />
+            <Back24Icon />
           </button>
         }
         title={title}

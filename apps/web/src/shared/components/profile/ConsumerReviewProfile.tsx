@@ -1,7 +1,8 @@
 // Profile/소비자리뷰
+// TODO: 피그마에 없음. 삭제 예정.
 import { getConcernLabels, getSkinTypeLabels } from '@somesay/shared';
 
-import { ProfileNoImage } from './ProfileNoImage';
+import { ProfileImage } from './ProfileImage';
 interface ConsumerReviewProfileProps {
   nickname: string;
   userProfileImgUrl?: string | null;
@@ -24,17 +25,12 @@ export const ConsumerReviewProfile = ({
   return (
     <div className="flex items-center gap-2.5">
       {/* 프로필 이미지 */}
-      <div className="size-8 shrink-0 self-center overflow-hidden rounded-full">
-        {userProfileImgUrl ? (
-          <img
-            src={userProfileImgUrl}
-            alt=""
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <ProfileNoImage userId={userId} className="h-full w-full" />
-        )}
-      </div>
+      <ProfileImage
+        src={userProfileImgUrl}
+        size={32}
+        seed={userId}
+        className="self-center"
+      />
 
       {/* 텍스트 */}
       <div className="flex flex-col gap-1">

@@ -1,6 +1,6 @@
-import { Move12Icon } from '@/shared/icons';
 import { formatPrice, type CreatorReviewResponse } from '@somesay/shared';
-import { StarRating } from '../rating/StarRating';
+
+import { StarScore } from '../rating/StarScore';
 
 // 크리에이터 리뷰 응답은 리뷰·상품 필드가 평탄하게 실려 응답 항목을 그대로 넘깁니다.
 type CreatorHomeReviewCardProps = Pick<
@@ -53,7 +53,6 @@ export const CreatorHomeReviewCard = ({
           <span className="line-clamp-1">{productName}</span>
           <span>{formatPrice(productPrice)}</span>
         </div>
-        <Move12Icon aria-hidden="true" />
       </div>
       {/* 별점 + 리뷰 내용 */}
       <div
@@ -62,9 +61,8 @@ export const CreatorHomeReviewCard = ({
       >
         {/* 별점 — 없는 리뷰는 0점으로 오해하지 않도록 줄째 숨깁니다. */}
         {reviewRating != null && (
-          <div className="flex items-center gap-1" aria-hidden="true">
-            <StarRating rating={reviewRating} />
-            <span className="body2-sb">{reviewRating}</span>
+          <div aria-hidden="true">
+            <StarScore rating={reviewRating} />
           </div>
         )}
         {/* 리뷰 내용 */}

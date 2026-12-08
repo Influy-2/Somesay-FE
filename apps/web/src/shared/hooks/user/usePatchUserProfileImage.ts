@@ -45,8 +45,7 @@ export const usePatchUserProfileImage = () => {
     },
     onError: () => {
       showSnackbar(
-        '프로필 이미지를 변경하지 못했어요. 잠시 후 다시 시도해 주세요.',
-        { variant: 'error' }
+        '프로필 이미지를 변경하지 못했어요. 잠시 후 다시 시도해 주세요.'
       );
     },
   });

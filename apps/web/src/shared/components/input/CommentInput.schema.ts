@@ -4,7 +4,7 @@ import { FORBIDDEN_WORDS } from '@somesay/shared';
 export const createCommentSchema = (minLength: number) =>
   z
     .string()
-    .min(minLength, `${minLength}자 이상 입력해주세요.`)
+    .min(minLength, `${minLength}자 이상 작성해 주세요.`)
     .refine(
       (v) => !/((https?:\/\/|www\.)[^\s]+)/i.test(v),
       '링크 삽입은 불가합니다.'

@@ -1,25 +1,31 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import {
+  pickOptions,
+  PRODUCT_SORT_LABELS,
+  type ProductSortOption,
+} from '@somesay/shared';
+import {
   HorizontalCategoriesTab,
   PageHeader,
   SortBar,
 } from '@/shared/components';
-import { ArrowBackIcon, SearchIcon } from '@/shared/icons';
+import { Back24Icon, Search24Icon } from '@/shared/icons';
 import { useFetchCategories } from '@/shared/hooks';
 
-const SORT_OPTIONS = [
-  { value: 'rating', label: '평점순' },
-  { value: 'review', label: '리뷰 많은 순' },
-  { value: 'price_low', label: '가격 낮은 순' },
-];
+const SORT_OPTIONS = pickOptions(PRODUCT_SORT_LABELS, [
+  'RATING',
+  'REVIEW',
+  'PRICE',
+]);
 
 export const DaisoProductsPage = () => {
   const navigate = useNavigate();
   const { data: categoryGroups = [] } = useFetchCategories();
 
   const [selectedCategoryId, setSelectedCategoryId] = useState(0);
-  const [currentSortValue, setCurrentSortValue] = useState('rating');
+  const [currentSortValue, setCurrentSortValue] =
+    useState<ProductSortOption>('RATING');
 
   const tabCategories = [
     { id: 0, label: '전체' },
@@ -39,13 +45,13 @@ export const DaisoProductsPage = () => {
             aria-label="뒤로 가기"
             onClick={() => navigate(-1)}
           >
-            <ArrowBackIcon aria-hidden="true" />
+            <Back24Icon aria-hidden="true" />
           </button>
         }
         title="다이소 제품"
         right={[
           <button key="search" type="button" aria-label="검색">
-            <SearchIcon aria-hidden="true" />
+            <Search24Icon aria-hidden="true" />
           </button>,
         ]}
       />

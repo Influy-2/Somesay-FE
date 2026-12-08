@@ -88,13 +88,11 @@ export const OnboardingLayout = ({
           {footerContent}
           <div className="flex gap-2 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
             {cta.showPrevious && (
-              <button
-                type="button"
+              <CTAButton
+                label="이전"
+                variant="secondary"
                 onClick={() => navigate(-1)}
-                className="body1-sb border-grey04 h-12 w-1/3 shrink-0 cursor-pointer border"
-              >
-                이전
-              </button>
+              />
             )}
             <CTAButton
               label={cta.label}

@@ -1,4 +1,5 @@
 // OriginalVideo.tsx
+import { ProfileImage } from '../profile/ProfileImage';
 
 interface OriginalVideoProps {
   youtubeUrl: string;
@@ -80,18 +81,11 @@ export const OriginalVideo = ({
             </p>
           </div>
           <div className="flex items-center gap-1.5">
-            <div
-              className="bg-grey02 h-5 w-5 overflow-hidden rounded-full"
-              aria-hidden="true"
-            >
-              {creatorProfileImgUrl && (
-                <img
-                  src={creatorProfileImgUrl}
-                  className="h-full w-full object-cover"
-                  alt=""
-                />
-              )}
-            </div>
+            <ProfileImage
+              src={creatorProfileImgUrl}
+              size={20}
+              seed={creatorName}
+            />
             <span className="caption1-m text-grey07">{creatorName}</span>
           </div>
         </div>

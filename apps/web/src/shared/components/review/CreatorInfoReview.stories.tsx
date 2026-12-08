@@ -18,7 +18,9 @@ type Story = StoryObj<typeof CreatorInfoReview>;
 export const Default: Story = {
   args: {
     review: {
+      creatorId: 1,
       creatorName: '글로우픽',
+      creatorAge: 'TWENTIES',
       creatorRanking: 1,
       creatorSubscriberNum: 124000,
       creatorProfileImgUrl: mockProfile,
@@ -40,7 +42,9 @@ export const Default: Story = {
 export const NoEvaluation: Story = {
   args: {
     review: {
+      creatorId: 2,
       creatorName: '뷰티인사이더',
+      creatorAge: 'THIRTIES',
       creatorRanking: 2,
       creatorSubscriberNum: 32000,
       creatorProfileImgUrl: mockProfile,

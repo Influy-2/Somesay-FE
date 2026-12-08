@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { CharacterCountInput, PageHeader } from '@/shared/components';
-import { ArrowBackIcon } from '@/shared/icons';
+import { NicknameInput, PageHeader } from '@/shared/components';
+import { Back24Icon } from '@/shared/icons';
 import { useAuth, usePatchUserBasicInfo } from '@/shared/hooks';
 import { NICKNAME_MAX_LENGTH, nicknameSchema } from '@/shared/schemas';
 
@@ -43,7 +43,7 @@ export const NicknamePage = () => {
       <PageHeader
         left={
           <button type="button" onClick={() => navigate(-1)}>
-            <ArrowBackIcon />
+            <Back24Icon />
           </button>
         }
         title="닉네임"
@@ -60,11 +60,9 @@ export const NicknamePage = () => {
         ]}
       />
       <div className="px-4 pt-10">
-        <CharacterCountInput
+        <NicknameInput
           value={nickname}
           onChange={handleChange}
-          placeholder="닉네임을 입력해주세요"
-          maxLength={NICKNAME_MAX_LENGTH}
           errorMessage={errorMessage}
         />
       </div>

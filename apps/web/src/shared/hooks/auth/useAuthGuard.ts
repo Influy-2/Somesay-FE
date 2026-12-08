@@ -27,7 +27,6 @@ export const useAuthGuard = () => {
 
         if (status === 'error') {
           showSnackbar('로그인 정보를 확인하지 못했어요.', {
-            variant: 'error',
             action: {
               label: '다시 시도',
               onClick: refreshUser,

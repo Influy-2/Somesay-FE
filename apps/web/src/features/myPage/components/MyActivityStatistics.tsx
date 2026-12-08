@@ -2,7 +2,7 @@
 import { Link } from 'react-router';
 
 import { PATH } from '@/routes/path';
-import { MainArrowIcon } from '@/shared/icons';
+import { ArrowMain24Icon } from '@/shared/icons';
 
 import type { MyPageResponse } from '@somesay/shared';
 
@@ -57,7 +57,7 @@ export const MyActivityStatistics = ({
             state={{ activeTab: 'products' }}
             aria-label="평가한 상품 목록으로 이동"
           >
-            <MainArrowIcon className="text-grey08" />
+            <ArrowMain24Icon className="text-grey08" />
           </Link>
         </div>
       </dl>
@@ -72,7 +72,7 @@ export const MyActivityStatistics = ({
             state={{ activeTab: 'creators' }}
             aria-label="평가한 크리에이터 목록으로 이동"
           >
-            <MainArrowIcon className="text-grey08" />
+            <ArrowMain24Icon className="text-grey08" />
           </Link>
         </div>
       </dl>

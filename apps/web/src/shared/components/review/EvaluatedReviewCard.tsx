@@ -1,12 +1,13 @@
 //Review/내리뷰평가
 
 import { useState, useEffect, useRef } from 'react';
-import { MoreIcon, ToggleDown10Icon, ToggleUp10Icon } from '@/shared/icons';
+import { More24Icon, Toggle10Icon } from '@/shared/icons';
 import cn from '@/utils/cn';
-import { ChipAgreement } from '../chips/ChipAgreement';
-import { ReviewVoteStatusButton } from '../buttons/ReviewVoteStatusButton';
+import { AgreementTag } from '../chips/AgreementTag';
+import { VoteResultButton } from '../buttons/VoteResultButton';
+import { ProfileImage } from '../profile/ProfileImage';
 import { Tooltip } from '../tooltip/Tooltip';
-import { ReviewProductLink } from '../product/ReviewProductLink';
+import { ReviewItem } from '../product/ReviewItem';
 import { StarRating } from '../rating/StarRating';
 interface EvaluatedReviewCardProps {
   review: {
@@ -58,7 +59,7 @@ export const EvaluatedReviewCard = ({
   return (
     <div className="border-grey03 flex flex-col border p-5">
       {/* 상품 정보 */}
-      <ReviewProductLink product={review.product} />
+      <ReviewItem product={review.product} />
 
       <div className="mt-4" />
       {/* 리뷰 */}
@@ -83,11 +84,11 @@ export const EvaluatedReviewCard = ({
           >
             {isExpanded ? (
               <>
-                접기 <ToggleUp10Icon aria-hidden="true" />
+                접기 <Toggle10Icon className="rotate-180" aria-hidden="true" />
               </>
             ) : (
               <>
-                더보기 <ToggleDown10Icon aria-hidden="true" />
+                더보기 <Toggle10Icon aria-hidden="true" />
               </>
             )}
           </button>
@@ -101,12 +102,11 @@ export const EvaluatedReviewCard = ({
               isVisible={showGuideTooltip}
               variant="withClose"
               {...(onCloseGuideTooltip ? { onClose: onCloseGuideTooltip } : {})}
+              arrow="bottomLeft"
               className="bottom-full left-14 mb-2"
-              arrowPosition="top"
-              arrowClassName="left-4"
             />
           )}
-          <ReviewVoteStatusButton
+          <VoteResultButton
             type={review.isAgreed ? 'agree' : 'disagree'}
             {...(review.creatorName ? { creatorName: review.creatorName } : {})}
           />
@@ -115,7 +115,7 @@ export const EvaluatedReviewCard = ({
             aria-label="더보기 메뉴"
             onClick={onOpenCommentMenu}
           >
-            <MoreIcon />
+            <More24Icon />
           </button>
         </div>
       </div>
@@ -128,11 +128,11 @@ export const EvaluatedReviewCard = ({
           <div className="flex flex-col gap-2">
             {/* 프로필 + 아이디 + chip + 더보기 */}
             <div className="flex items-center gap-1.5">
-              <div className="bg-grey03 size-5 shrink-0 overflow-hidden rounded-full" />
+              <ProfileImage size={20} seed={review.myComment.nickname} />
               <span className="caption1-m text-grey06 mr-0.5">
                 {review.myComment.nickname}
               </span>
-              <ChipAgreement
+              <AgreementTag
                 type={review.myComment.isAgree ? 'agree' : 'disagree'}
               />
               <button
@@ -141,7 +141,7 @@ export const EvaluatedReviewCard = ({
                 className="ml-auto"
                 onClick={onOpenVoteMenu}
               >
-                <MoreIcon />
+                <More24Icon />
               </button>
             </div>
             {/* 코멘트 텍스트 */}

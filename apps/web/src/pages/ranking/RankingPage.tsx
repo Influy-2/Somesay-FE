@@ -11,7 +11,7 @@ import {
 } from '@/features/ranking';
 import { PATH } from '@/routes/path';
 import { PageHeader, TabBar } from '@/shared/components';
-import { SearchIcon } from '@/shared/icons';
+import { Search24Icon } from '@/shared/icons';
 
 // 탭과 패널을 aria-controls / aria-labelledby로 상호 참조시키기 위한 식별자입니다.
 const PRODUCT_TAB_ID = 'ranking-products-tab';
@@ -58,7 +58,7 @@ export const RankingPage = () => {
             to={PATH.SEARCH.BASE}
             aria-label="검색 페이지로 이동"
           >
-            <SearchIcon aria-hidden="true" />
+            <Search24Icon aria-hidden="true" />
           </Link>,
         ]}
       />

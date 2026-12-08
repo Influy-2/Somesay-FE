@@ -1,4 +1,5 @@
-import { ChipLarge } from '@/shared/components';
+import { Chip } from '@/shared/components';
+
 interface ProductAttributeSectionProps {
   title: string;
   items: ProductAttributeItem[];
@@ -20,10 +21,11 @@ export const ProductAttributeSection = ({
       {/* 상품 속성 칩 목록 */}
       <div className="flex flex-wrap gap-x-1.5 gap-y-2">
         {items.map((item) => (
-          <ChipLarge
+          <Chip
             key={item.label}
             label={item.label}
-            color={item.isHighlighted ? 'blue100' : 'gray02'}
+            size="large"
+            highlighted={item.isHighlighted}
           />
         ))}
       </div>

@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
 import {
-  EvaluatedProductItemVertical,
+  MyEvaluationVerticalProductCard,
   EvaluatedReviewCard,
   SortBar,
   OnOffButton,
@@ -62,7 +62,7 @@ export const ProductsTab = ({
       <div className="relative flex items-center">
         <div className="scrollbar-hide mb-3 flex gap-4 overflow-x-auto px-4 pt-5">
           {MOCK_EVALUATED_PRODUCTS.map((product) => (
-            <EvaluatedProductItemVertical
+            <MyEvaluationVerticalProductCard
               key={product.productId}
               productId={product.productId}
               productImgUrl={product.productImgUrl}

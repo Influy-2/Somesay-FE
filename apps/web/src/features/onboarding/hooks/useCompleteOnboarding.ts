@@ -45,9 +45,7 @@ export const useCompleteOnboarding = () => {
       finalizeOnboarding(navigate);
     },
     onError: () => {
-      showSnackbar('회원가입 정보 저장에 실패했습니다. 다시 시도해 주세요.', {
-        variant: 'error',
-      });
+      showSnackbar('회원가입 정보 저장에 실패했습니다. 다시 시도해 주세요.');
     },
   });
 
@@ -58,9 +56,7 @@ export const useCompleteOnboarding = () => {
     const { gender, age } = store;
 
     if (gender === null || age === null) {
-      showSnackbar('회원가입 기본 정보를 확인해 주세요.', {
-        variant: 'error',
-      });
+      showSnackbar('회원가입 기본 정보를 확인해 주세요.');
       return;
     }
 

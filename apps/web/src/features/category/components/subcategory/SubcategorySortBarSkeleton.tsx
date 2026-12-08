@@ -1,5 +1,5 @@
 import { SkeletonText } from '@/shared/components';
-import { ToggleDownIcon } from '@/shared/icons';
+import { Toggle16Icon } from '@/shared/icons';
 
 interface SubcategorySortBarSkeletonProps {
   /** 현재 정렬 이름은 앱 값이라 그대로 보여 줍니다 (가이드 6-1) */
@@ -14,7 +14,7 @@ export const SubcategorySortBarSkeleton = ({
     <SkeletonText typo="body2-m" className="w-10" />
     <span className="flex items-center gap-1">
       <span className="body2-m">{sortLabel}</span>
-      <ToggleDownIcon aria-hidden="true" />
+      <Toggle16Icon aria-hidden="true" />
     </span>
   </div>
 );

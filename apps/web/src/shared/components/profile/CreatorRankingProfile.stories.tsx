@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import mockProfile from '@/assets/mock_profile_img.svg';
+import { AGE_TYPES } from '@somesay/shared';
 
 import { CreatorRankingProfile } from './CreatorRankingProfile';
 
@@ -9,24 +9,47 @@ const meta: Meta<typeof CreatorRankingProfile> = {
   component: CreatorRankingProfile,
   tags: ['autodocs'],
   argTypes: {
-    ranking: { control: 'number' },
-    nickname: { control: 'text' },
-    subscriberNum: { control: 'number' },
-    trustScore: { control: 'number' },
-    skinTypeIds: { control: 'object' },
+    rankChangeDiff: { control: 'select', options: ['up', 'down', 'same'] },
+    creatorAge: { control: 'select', options: AGE_TYPES },
+  },
+  args: {
+    creatorRanking: 2,
+    rankChange: 1,
+    rankChangeDiff: 'up',
+    creatorId: 1,
+    creatorName: '김점례',
+    creatorProfileImgUrl: 'https://placehold.co/100',
+    creatorYoutubeLink: 'https://www.youtube.com',
+    creatorSubscriberNum: 300000,
+    creatorTrustScore: 90,
+    creatorAge: 'TWENTIES',
+    creatorSkinTypes: [
+      { skinTypeId: 1, skinTypeName: '건성' },
+      { skinTypeId: 6, skinTypeName: '민감성' },
+    ],
   },
 };
 
 export default meta;
 type Story = StoryObj<typeof CreatorRankingProfile>;
 
-export const Default: Story = {
+/** 피그마 Profile/CreatorRanking (Up) */
+export const Up: Story = {};
+
+/** 피그마 Profile/CreatorRanking (Down) */
+export const Down: Story = {
+  args: { rankChangeDiff: 'down', rankChange: 3 },
+};
+
+/** 피그마 Profile/CreatorRanking (NoChange) */
+export const NoChange: Story = {
+  args: { rankChangeDiff: 'same', rankChange: 0 },
+};
+
+/** 피그마에 없는 상태: 홈에서 내 조건(20대·건성)과 같은 칩만 강조 */
+export const MyConditionHighlighted: Story = {
   args: {
-    ranking: 1,
-    nickname: '글로우픽',
-    creatorProfileImgUrl: mockProfile,
-    subscriberNum: 124000,
-    trustScore: 92,
-    skinTypeIds: [1, 6],
+    isMyAge: (age) => age === 'TWENTIES',
+    isMySkinTypeId: (id) => id === 1,
   },
 };

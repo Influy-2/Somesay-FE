@@ -1,16 +1,17 @@
-import { Skeleton, SkeletonText, ZERO_WIDTH_SPACE } from '@/shared/components';
 import {
-  ArrowBackIcon,
-  SearchIcon,
-  ShareIcon,
-  ToggleDownIcon,
+  HorizontalCategoriesTabSkeleton,
+  Skeleton,
+  SkeletonText,
+  ZERO_WIDTH_SPACE,
+} from '@/shared/components';
+import {
+  Back24Icon,
+  Search24Icon,
+  Share24Icon,
+  Toggle16Icon,
 } from '@/shared/icons';
-import cn from '@/utils/cn';
 
 import { BrandProductListSkeleton } from './BrandProductListSkeleton';
-
-// 서브카테고리 칩 너비 — Figma 브랜드 홈 스켈레톤 기준
-const CATEGORY_CHIP_WIDTHS = ['w-19.5', 'w-22.5', 'w-30', 'w-12', 'w-22.5'];
 
 interface BrandHomeSkeletonProps {
   onBack: () => void;
@@ -31,10 +32,10 @@ export const BrandHomeSkeleton = ({ onBack }: BrandHomeSkeletonProps) => (
         aria-label="뒤로 가기"
         className="flex cursor-pointer items-center justify-center"
       >
-        <ArrowBackIcon aria-hidden="true" />
+        <Back24Icon aria-hidden="true" />
       </button>
       {/* 공유 문구에 브랜드명이 필요해 로딩 중에는 표시만 한다 */}
-      <ShareIcon aria-hidden="true" />
+      <Share24Icon aria-hidden="true" />
     </div>
 
     <div
@@ -74,25 +75,16 @@ export const BrandHomeSkeleton = ({ onBack }: BrandHomeSkeletonProps) => (
           {/* 검색창 안내 문구에 브랜드명이 섞여 통째로 스켈레톤 (가이드 6-1) */}
           <div className="bg-grey01 flex h-10 w-full items-center justify-between px-2.5 py-2">
             <SkeletonText typo="body2-m" className="w-30" />
-            <SearchIcon aria-hidden="true" />
+            <Search24Icon aria-hidden="true" />
           </div>
         </div>
-        <div className="flex items-center gap-2 overflow-hidden px-4">
-          <span className="body2-m flex shrink-0 items-center justify-center border border-solid border-black px-3 py-1.5 text-black">
-            전체
-          </span>
-          {CATEGORY_CHIP_WIDTHS.map((width, index) => (
-            <Skeleton
-              key={`brand-category-skeleton-${index}`}
-              className={cn('h-9 shrink-0 rounded-none', width)}
-            />
-          ))}
-        </div>
+        {/* 화면 전체 골격이 status를 맡아 탭 골격은 ariaLabel 없이 둔다 */}
+        <HorizontalCategoriesTabSkeleton className="px-4" />
         <div className="flex items-center justify-between bg-white px-4 py-3.5">
           <SkeletonText typo="body2-m" className="w-10" />
           <span className="flex items-center gap-1">
             <span className="body2-m">평점순</span>
-            <ToggleDownIcon aria-hidden="true" />
+            <Toggle16Icon aria-hidden="true" />
           </span>
         </div>
       </div>

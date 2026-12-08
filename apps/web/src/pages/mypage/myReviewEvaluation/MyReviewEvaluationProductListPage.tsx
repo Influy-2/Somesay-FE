@@ -3,9 +3,9 @@ import { useNavigate } from 'react-router';
 import {
   PageHeader,
   HorizontalCategoriesTab,
-  EvaluatedProductItemHorizontal,
+  MyEvaluationHorizontalProductCard,
 } from '@/shared/components';
-import { ArrowBackIcon } from '@/shared/icons';
+import { Back24Icon } from '@/shared/icons';
 import { useFetchCategories } from '@/shared/hooks';
 import { MOCK_EVALUATED_PRODUCTS_LIST } from '@/features/myPage';
 
@@ -39,7 +39,7 @@ export const MyReviewEvaluationProductListPage = () => {
             onClick={() => navigate(-1)}
             aria-label="뒤로 가기"
           >
-            <ArrowBackIcon aria-hidden="true" />
+            <Back24Icon aria-hidden="true" />
           </button>
         }
       />
@@ -57,7 +57,7 @@ export const MyReviewEvaluationProductListPage = () => {
       <ul className="divide-grey02 divide-y">
         {filteredProducts.map((product) => (
           <li key={product.productId}>
-            <EvaluatedProductItemHorizontal
+            <MyEvaluationHorizontalProductCard
               productId={product.productId}
               productImgUrl={product.productImgUrl}
               productName={product.productName}

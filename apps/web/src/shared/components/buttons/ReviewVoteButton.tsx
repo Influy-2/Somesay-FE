@@ -1,42 +1,31 @@
-// Button/공감해요 컴포넌트
-import { AgreeIcon, DisagreeIcon } from '@/shared/icons';
-import cn from '@/utils/cn';
+// 컴포넌트 Buttons/ReviewVoteButton — 평가 전 원형 공감·반대 버튼
+import { Agree18Icon, Disagree18Icon } from '@/shared/icons';
 
 export type ReviewVoteType = 'agree' | 'disagree';
 
 interface ReviewVoteButtonProps {
   type: ReviewVoteType;
-  isActive: boolean; // 현재 유저가 선택한 상태
   onClick: (type: ReviewVoteType) => void;
-  disabled?: boolean; // 버튼 비활성화 여부 (선택적으로 추가)
+  /** 이미 투표했으면 다시 누르지 못하게 막는다 (모양은 바뀌지 않음) */
+  disabled?: boolean;
 }
 
 export const ReviewVoteButton = ({
   type,
-  isActive,
   onClick,
   disabled = false,
 }: ReviewVoteButtonProps) => {
-  const IconComponent = type === 'agree' ? AgreeIcon : DisagreeIcon;
+  const IconComponent = type === 'agree' ? Agree18Icon : Disagree18Icon;
 
   return (
     <button
       disabled={disabled}
-      aria-pressed={isActive}
+      aria-label={type === 'agree' ? '공감해요' : '반대해요'}
       type="button"
       onClick={() => onClick(type)}
-      className={cn(
-        'body2-m flex w-full cursor-pointer items-center justify-center gap-1 px-2.5 py-3',
-        {
-          'bg-grey02 text-black': !isActive,
-          'bg-black text-white': isActive,
-          // 투표 후 선택하지 않은 쪽 버튼은 글자를 흐리게 둔다
-          'text-grey04': disabled && !isActive,
-        }
-      )}
+      className="border-grey03 flex h-12 cursor-pointer items-center justify-center rounded-full border-[1.5px] bg-white px-4 text-black"
     >
-      {type === 'agree' ? '공감해요' : '반대해요'}
-      <IconComponent />
+      <IconComponent className="size-5" aria-hidden="true" />
     </button>
   );
 };

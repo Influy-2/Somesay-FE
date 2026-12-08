@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ToggleDownIcon, ToggleUpIcon } from '@/shared/icons';
+import { Toggle16Icon } from '@/shared/icons';
 import {
   MoreButton,
   CreatorInfoReview,
@@ -42,11 +42,11 @@ export const ReviewRankingItem = ({
       >
         {isExpanded ? (
           <>
-            접기 <ToggleUpIcon aria-hidden="true" />
+            접기 <Toggle16Icon className="rotate-180" aria-hidden="true" />
           </>
         ) : (
           <>
-            더보기 <ToggleDownIcon aria-hidden="true" />
+            더보기 <Toggle16Icon aria-hidden="true" />
           </>
         )}
       </button>

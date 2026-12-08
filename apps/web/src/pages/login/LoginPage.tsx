@@ -7,7 +7,7 @@ import {
   SocialLoginButton,
   type SocialProvider,
 } from '@/features/auth';
-import { ArrowBackIcon } from '@/shared/icons';
+import { Back24Icon } from '@/shared/icons';
 import { useSocialAuthFlow } from '@/app/hooks/useSocialAuthFlow';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -51,7 +51,7 @@ export const LoginPage = () => {
           aria-label="뒤로 가기"
           className="flex size-9 items-center justify-center"
         >
-          <ArrowBackIcon />
+          <Back24Icon />
         </button>
       </header>
       <div className="flex flex-col gap-3 px-4">

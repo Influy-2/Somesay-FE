@@ -1,4 +1,4 @@
-import { SomesayIcon, SearchIcon } from '@/shared/icons';
+import { SomesayIcon, Search24Icon } from '@/shared/icons';
 import { Link } from 'react-router';
 import { PATH } from '@/routes/path';
 import {
@@ -21,7 +21,7 @@ export const HomePage = () => {
         }
         right={[
           <Link data-feature="F-0003" to={PATH.SEARCH.BASE}>
-            <SearchIcon />
+            <Search24Icon />
           </Link>,
         ]}
       />

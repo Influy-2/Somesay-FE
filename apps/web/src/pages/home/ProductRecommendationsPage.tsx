@@ -11,7 +11,7 @@ import {
 } from '@/features/home';
 import { CTAButton, PageHeader } from '@/shared/components';
 
-import { ArrowBackIcon } from '@/shared/icons';
+import { Back24Icon } from '@/shared/icons';
 
 // TODO: 추천 API 재정의 후 다시 연결 (/home/recommend 스펙에서 삭제됨)
 // 추천 조회·추천 일괄 찜 API 가 없어 결과를 비워 둡니다. 홈에서도 진입 섹션을 숨겨 둔 상태입니다.
@@ -38,7 +38,7 @@ export const ProductRecommendationsPage = () => {
             aria-label="이전 화면으로 돌아가기"
             className="flex cursor-pointer items-center justify-center"
           >
-            <ArrowBackIcon />
+            <Back24Icon />
           </button>
         }
       />

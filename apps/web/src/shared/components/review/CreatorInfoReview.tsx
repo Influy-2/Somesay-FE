@@ -1,6 +1,6 @@
 // Review/상세페이지용
 
-import { CreatorRankingProfile } from '../profile/CreatorRankingProfile';
+import { CreatorRankedProfile } from '../profile/CreatorRankedProfile';
 import { RateBar } from '../ratebar/RateBar';
 import { StarRating } from '../rating/StarRating';
 import type { ProductReviewResponse } from '@somesay/shared';
@@ -9,8 +9,10 @@ import { formatCount } from '@somesay/shared';
 export interface CreatorInfoReviewProps {
   review: Pick<
     ProductReviewResponse,
+    | 'creatorId'
     | 'creatorRanking'
     | 'creatorName'
+    | 'creatorAge'
     | 'creatorProfileImgUrl'
     | 'creatorSubscriberNum'
     | 'creatorTrustScore'
@@ -29,16 +31,18 @@ export const CreatorInfoReview = ({ review }: CreatorInfoReviewProps) => {
 
   return (
     <div className="flex flex-col px-4 pt-5">
-      <CreatorRankingProfile
-        ranking={review.creatorRanking}
-        nickname={review.creatorName}
-        creatorProfileImgUrl={review.creatorProfileImgUrl}
-        subscriberNum={review.creatorSubscriberNum}
-        trustScore={review.creatorTrustScore}
-        skinTypeIds={review.creatorSkinTypes.map(
-          ({ skinTypeId }) => skinTypeId
-        )}
-      />
+      <div className="mb-4">
+        <CreatorRankedProfile
+          creatorId={review.creatorId}
+          creatorName={review.creatorName}
+          creatorProfileImgUrl={review.creatorProfileImgUrl}
+          creatorSubscriberNum={review.creatorSubscriberNum}
+          creatorAge={review.creatorAge}
+          creatorSkinTypes={review.creatorSkinTypes}
+          creatorTrustScore={review.creatorTrustScore}
+          creatorRanking={review.creatorRanking}
+        />
+      </div>
 
       <div className="mb-5">
         {review.reviewRating != null && (

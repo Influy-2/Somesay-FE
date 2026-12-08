@@ -1,18 +1,19 @@
-import type { ReviewSearchItemResponse } from '@somesay/shared';
+import {
+  pickOptions,
+  REVIEW_SORT_LABELS,
+  type ReviewSearchItemResponse,
+} from '@somesay/shared';
 
 import { SortBar, SearchResultReviewCard } from '@/shared/components';
 
 import type { ReviewSearchSortOptionType } from '../types/search.types';
 import { NoResultMessage } from './NoResultMessage';
 
-const REVIEW_SORT_OPTIONS: {
-  value: ReviewSearchSortOptionType;
-  label: string;
-}[] = [
-  { value: 'latest', label: '최신순' },
-  { value: 'rating_desc', label: '리뷰 평점 높은 순' },
-  { value: 'rating_asc', label: '리뷰 평점 낮은 순' },
-];
+const REVIEW_SORT_OPTIONS = pickOptions(REVIEW_SORT_LABELS, [
+  'RECENT',
+  'RATING',
+  'RATING_LOW',
+]);
 
 interface SearchReviewSectionProps {
   reviews: ReviewSearchItemResponse[];

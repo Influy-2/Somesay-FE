@@ -13,7 +13,7 @@ import {
 } from '@/features/onboarding';
 import { PATH } from '@/routes/path';
 import { CTAButton, PageHeader } from '@/shared/components';
-import { SomesayIcon, X24Icon } from '@/shared/icons';
+import { SomesayIcon, Close24Icon } from '@/shared/icons';
 
 export const CompletePage = () => {
   const location = useLocation();
@@ -64,7 +64,7 @@ export const CompletePage = () => {
               aria-label="로그인 화면으로 이동"
               className="flex size-9 cursor-pointer items-center justify-center"
             >
-              <X24Icon />
+              <Close24Icon />
             </button>
           }
         />

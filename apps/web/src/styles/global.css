@@ -99,6 +99,10 @@
   --color-secondary-100: #fff7da;
   --color-secondary-200: #fcebaa;
 
+  /* 키워드 장단점 — Tailwind 기본 green·red 팔레트를 덮어쓴다 */
+  --color-green-100: #d6f7da;
+  --color-red-100: #ffeaea;
+
   /* Fonts */
   --font-pretendard: 'Pretendard', sans-serif;
 
@@ -199,6 +203,11 @@
 
   .caption1-m {
     @apply text-[0.75rem] leading-[140%] font-medium tracking-[0em];
+  }
+
+  /* 피그마 Caption1.5_m — caption1(12px)과 caption2(10px) 사이 */
+  .caption1\.5-m {
+    @apply text-[0.6875rem] leading-[140%] font-medium tracking-[0em];
   }
 
   .caption2-m {

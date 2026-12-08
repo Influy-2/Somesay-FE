@@ -1,6 +1,6 @@
 // OriginalVideoCard.tsx
 
-import { Move12Icon } from '@/shared/icons';
+import { Link12Icon } from '@/shared/icons';
 import { OriginalVideo } from './OriginalVideo';
 interface OriginalVideoCardProps {
   youtubeUrl: string;
@@ -37,7 +37,7 @@ export const OriginalVideoCard = ({
             className="caption1-m text-grey06 flex items-center gap-1"
           >
             {timeLinkCount}개 영상 전체보기
-            <Move12Icon aria-hidden="true" />
+            <Link12Icon aria-hidden="true" />
           </button>
         )}
       </div>

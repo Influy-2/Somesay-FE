@@ -81,3 +81,13 @@ export type BrandProductSortType = NonNullable<
     paths['/api/v1/brands/{brandId}/products']['get']['parameters']['query']
   >['sortType']
 >;
+export type ProductSearchSortType = NonNullable<
+  NonNullable<
+    paths['/api/v1/search/products']['get']['parameters']['query']
+  >['sortType']
+>;
+export type ReviewSearchSortType = NonNullable<
+  NonNullable<
+    paths['/api/v1/search/reviews']['get']['parameters']['query']
+  >['sortType']
+>;

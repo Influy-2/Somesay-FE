@@ -34,14 +34,15 @@ export const RadioProductItem = memo(
     };
 
     return (
-      <li className="flex items-center py-5">
+      // 구분선은 피그마처럼 아이템이 그린다. 목록 마지막(position=Last)은 선 없음
+      <li className="group px-4">
         <button
           type="button"
           onClick={handleClick}
-          className="flex w-full items-center justify-between gap-3"
+          className="border-grey03 flex w-full items-center justify-between gap-5 py-3.5 group-not-last:border-b"
         >
-          <div className="flex flex-1 items-start gap-3">
-            <div className="bg-grey02 h-20 w-18 overflow-hidden">
+          <div className="flex min-w-0 flex-1 items-start gap-3">
+            <div className="bg-grey02 border-grey02 aspect-39/44 w-18 shrink-0 overflow-hidden rounded-lg border">
               {productImgUrl && (
                 <img
                   src={productImgUrl}
@@ -53,9 +54,9 @@ export const RadioProductItem = memo(
                 />
               )}
             </div>
-            <div className="body2-m text-grey-black flex flex-col gap-1 text-left">
-              <p>{brandName}</p>
-              <p>{productName}</p>
+            <div className="body2-m flex min-w-0 flex-col gap-1 text-left text-black">
+              <p className="truncate">{brandName}</p>
+              <p className="line-clamp-2">{productName}</p>
             </div>
           </div>
 

@@ -1,5 +1,6 @@
 import { formatPrice } from '@somesay/shared';
-import { BlackHeartButton, BrandProfile } from '@/shared/components';
+import { BlackHeartButton } from '@/shared/components';
+import { BrandLinkProfile } from './BrandLinkProfile';
 import type { ProductDetailResponse } from '@somesay/shared';
 
 interface ProductHeroProps {
@@ -36,7 +37,7 @@ export const ProductHero = ({ product, onHeartToggle }: ProductHeroProps) => {
           />
         )}
       </div>
-      <BrandProfile
+      <BrandLinkProfile
         brandName={brandName}
         brandId={brandId}
         brandLogoImgUrl={brandLogoImgUrl}

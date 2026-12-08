@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { PageHeader, FilterChip } from '@/shared/components';
-import { ArrowBackIcon } from '@/shared/icons';
+import { Back24Icon } from '@/shared/icons';
 import type { BasicInfoRequest } from '@somesay/shared';
 import { GENDER_LABELS } from '@/features/myPage';
 import { useAuth, usePatchUserBasicInfo } from '@/shared/hooks';
@@ -36,7 +36,7 @@ export const GenderPage = () => {
       <PageHeader
         left={
           <button type="button" onClick={() => navigate(-1)}>
-            <ArrowBackIcon />
+            <Back24Icon />
           </button>
         }
         title="성별"

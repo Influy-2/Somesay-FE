@@ -1,7 +1,8 @@
+// 컴포넌트 Profile/CreatorHome — 크리에이터 홈 상단 프로필
 import { useState } from 'react';
-import { YoutubeIcon } from '@/shared/icons';
-import { Move12Icon } from '@/shared/icons';
-import { ChipBasic } from '../chips/ChipBasic';
+import { YouTubeChannelButton } from '../buttons/YouTubeChannelButton';
+import { Chip } from '../chips/Chip';
+import { ProfileImage } from './ProfileImage';
 import {
   formatSubscriberCount,
   getAgeLabel,
@@ -40,6 +41,7 @@ export const CreatorHomeProfile = ({
   );
   const skinTypeLabel = skinTypeLabels.join(', ');
   const ageLabel = getAgeLabel(creatorAge);
+  const subscriberLabel = formatSubscriberCount(creatorSubscriberNum);
   const [liked, setLiked] = useState(initialLiked);
   const [currentLikeCount, setCurrentLikeCount] = useState(initialLikeCount);
 
@@ -52,58 +54,34 @@ export const CreatorHomeProfile = ({
   return (
     <div
       className="flex w-full items-center gap-2"
-      aria-label={`크리에이터: ${creatorName}, 유튜브 구독자 ${formatSubscriberCount(creatorSubscriberNum)}, ${ageLabel}, ${skinTypeLabel}`}
+      aria-label={`크리에이터: ${creatorName}, 유튜브 구독자 ${subscriberLabel}, ${ageLabel}, ${skinTypeLabel}`}
     >
       {/* 프로필 사진 */}
-      <div
-        className="bg-grey02 flex aspect-square h-15.25 w-15.25 shrink-0 items-center justify-center overflow-hidden rounded-full"
-        aria-hidden="true"
-      >
-        {creatorProfileImgUrl && (
-          <img
-            className="h-full w-full object-cover"
-            src={creatorProfileImgUrl}
-            alt={`${creatorName} 프로필 사진`}
-          />
-        )}
-      </div>
+      <ProfileImage
+        src={creatorProfileImgUrl}
+        size={60}
+        seed={creatorName}
+        alt={`${creatorName} 프로필 사진`}
+      />
 
       {/* 텍스트 정보 */}
-      <div
-        className="flex min-w-0 flex-1 flex-col justify-center gap-2"
-        aria-hidden="true"
-      >
-        {/* 이름 + 유튜브 구독자 */}
+      <div className="flex min-w-0 flex-1 flex-col justify-center gap-2">
+        {/* 이름 + 유튜브 채널 */}
         <div className="flex items-center gap-2">
-          <span className="font-pretendard shrink-0 text-[1.25rem] leading-[150%] font-semibold">
+          <span className="subhead-sb min-w-0 truncate" aria-hidden="true">
             {creatorName}
           </span>
-          {/* 채널 링크가 없어도 구독자 수는 보여 주고, 이동 화살표만 뺍니다. */}
-          {creatorYoutubeLink ? (
-            <a
-              href={creatorYoutubeLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="caption-m text-grey08 flex shrink-0 items-center gap-0.5"
-              aria-label={`${creatorName} 유튜브 채널로 이동`}
-            >
-              <YoutubeIcon />
-              {formatSubscriberCount(creatorSubscriberNum)}
-              <Move12Icon />
-            </a>
-          ) : (
-            <span className="caption-m text-grey08 flex shrink-0 items-center gap-0.5">
-              <YoutubeIcon />
-              {formatSubscriberCount(creatorSubscriberNum)}
-            </span>
-          )}
+          <YouTubeChannelButton
+            href={creatorYoutubeLink ?? undefined}
+            subscriberCount={subscriberLabel}
+          />
         </div>
 
         {/* 피부/나이 칩 */}
-        <div className="flex items-center gap-1 p-0">
-          <ChipBasic label={ageLabel} />
+        <div className="flex items-center gap-1" aria-hidden="true">
+          <Chip label={ageLabel} />
           {skinTypeLabels.map((label) => (
-            <ChipBasic key={label} label={label} />
+            <Chip key={label} label={label} />
           ))}
         </div>
       </div>

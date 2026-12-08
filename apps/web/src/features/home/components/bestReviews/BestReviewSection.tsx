@@ -1,7 +1,11 @@
 import { Link } from 'react-router';
 
-import { ProductCardThumbnail, CreatorReviewCard } from '@/shared/components';
-import { SummaryBox } from './SummaryBox';
+import {
+  ThumbnailProductCard,
+  CreatorReviewCard,
+  AgreeRatioBox,
+  SkinTypeBox,
+} from '@/shared/components';
 import { useCarousel } from '@/shared/hooks/useCarousel';
 import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 import cn from '@/utils/cn';
@@ -80,7 +84,7 @@ export const BestReviewSection = () => {
               >
                 {/* TODO: 응답에 productAvgRating·productReviewCount 가 생겼습니다.
                     상품 썸네일에 리뷰 별점 대신 상품 평균 별점을 보여줄지 기획 확인 (지금은 기존대로 리뷰 별점) */}
-                <ProductCardThumbnail
+                <ThumbnailProductCard
                   productId={item.productId}
                   brandName={item.brandName}
                   productName={item.productName}
@@ -102,16 +106,10 @@ export const BestReviewSection = () => {
                     highlightedLabels={skinTypeName ? [skinTypeName] : []}
                   />
                 </Link>
-                <div className="flex items-start gap-2 self-stretch">
-                  <SummaryBox
-                    boldText={String(item.reviewAgreeRatio.toFixed(1)) + '%'}
-                    plainText=" 의 사용자가 공감했어요"
-                  />
-                  <SummaryBox
-                    boldText={item.reviewMostAgreedSkinTypes
-                      .map(({ skinTypeName }) => skinTypeName)
-                      .join(', ')}
-                    plainText=" 사용자가 가장 많이 공감했어요"
+                <div className="flex items-stretch gap-2 self-stretch">
+                  <AgreeRatioBox reviewAgreeRatio={item.reviewAgreeRatio} />
+                  <SkinTypeBox
+                    reviewMostAgreedSkinTypes={item.reviewMostAgreedSkinTypes}
                   />
                 </div>
               </div>

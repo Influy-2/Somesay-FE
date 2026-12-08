@@ -23,9 +23,8 @@ export const ProductReviewCtaBar = ({
         isVisible={isTooltipVisible}
         variant="withClose"
         onClose={() => setIsTooltipVisible(false)}
+        arrow="bottomLeft"
         className="bottom-full left-4 mb-2"
-        arrowPosition="top"
-        arrowClassName="left-4"
       />
       <CTAButton
         label="이 상품 리뷰 평가하기"

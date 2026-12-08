@@ -30,9 +30,7 @@ export const useKakaoCallback = () => {
     const failKakaoLogin = () => {
       clearKakaoAuthorizationState();
       clearAuthTokens();
-      showSnackbar('카카오 로그인에 실패했습니다. 다시 시도해 주세요.', {
-        variant: 'error',
-      });
+      showSnackbar('카카오 로그인에 실패했습니다. 다시 시도해 주세요.');
       navigate(PATH.LOGIN.BASE, { replace: true });
     };
 

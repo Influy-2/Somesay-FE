@@ -3,7 +3,7 @@ import {
   PageHeader,
   EvaluatedCreatorItemHorizontal,
 } from '@/shared/components';
-import { ArrowBackIcon } from '@/shared/icons';
+import { Back24Icon } from '@/shared/icons';
 import { MOCK_EVALUATED_CREATORS_LIST } from '@/features/myPage';
 
 export const MyReviewEvaluationCreatorListPage = () => {
@@ -19,7 +19,7 @@ export const MyReviewEvaluationCreatorListPage = () => {
             onClick={() => navigate(-1)}
             aria-label="뒤로 가기"
           >
-            <ArrowBackIcon aria-hidden="true" />
+            <Back24Icon aria-hidden="true" />
           </button>
         }
       />

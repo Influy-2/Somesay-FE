@@ -16,7 +16,7 @@ description: 서버 데이터를 기다리는 화면에 Somesay 스켈레톤 로
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | `features/brandHome/components/BrandHomeSkeleton.tsx`                                      | 페이지 전체 골격 · 이미지 위 요소(6-6) · 고정 문구 유지 · 데이터 섞인 문구 · 칩 너비 상수 · 타이포 토큰 밖의 텍스트 |
 | `features/brandHome/components/BrandProductListSkeleton.tsx`                               | 뷰포트 개수 상수 · 무한 스크롤용 `count` prop (6-5)                                                                 |
-| `shared/components/productCard/SearchResultProductCardSkeleton.tsx`                        | 공용 카드의 짝 스켈레톤 · 찜 버튼 숨김(6-7) · 여러 줄 · 메타 줄                                                     |
+| `shared/components/product/SearchResultsProductCardSkeleton.tsx`                           | 공용 카드의 짝 스켈레톤 · 찜 버튼 숨김(6-7) · 여러 줄 · 메타 줄                                                     |
 | `pages/brandHome/BrandHomePage.tsx` · `features/brandHome/components/BrandProductList.tsx` | `isPending` 분기 · `useFadeInAfterPending` · `isFetchingNextPage` 1행                                               |
 
 원자는 `shared/components/loading/`에 있다 — `Skeleton` · `SkeletonText` · `skeleton.constants.ts`. 새 원자를 만들지 않는다.
@@ -70,6 +70,7 @@ description: 서버 데이터를 기다리는 화면에 Somesay 스켈레톤 로
 | 섹션·목록·페이지 조합         | `features/{f}/components/{대상}Skeleton.tsx` — 스토리 없음                   |
 
 - 목록 스켈레톤은 공용 카드 스켈레톤을 반복해서 조립한다. 카드 골격을 섹션 안에서 다시 그리지 않는다.
+- **`shared/` 컴포넌트(탭·정렬바·카드 등)의 골격을 feature 안에서 다시 그리지 않는다.** 없으면 그 컴포넌트 옆에 만들어 가져다 쓴다. 복제본은 원본 모양이 바뀔 때 따라 바뀌지 않는다 (예: `HorizontalCategoriesTabSkeleton`).
 - 밖에서 쓰면 `features/{f}/index.ts` 또는 `shared/components/index.ts`에 등록한다.
 - 개수는 컴포넌트 위 상수로 두고 근거를 주석으로 쓴다 — `BRAND_PRODUCT_SKELETON_COUNT = 2 // 1개 약 340px`.
 

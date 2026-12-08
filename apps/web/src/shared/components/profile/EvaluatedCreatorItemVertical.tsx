@@ -1,6 +1,7 @@
 //Profile/내리뷰평가화면/세로형
 
 import cn from '@/utils/cn';
+import { ProfileImage } from './ProfileImage';
 
 interface EvaluatedCreatorItemVerticalProps {
   creatorId: number;
@@ -23,20 +24,15 @@ export const EvaluatedCreatorItemVertical = ({
       onClick={() => onClick(creatorId)}
       className="flex flex-col items-center gap-2"
     >
-      <div
+      <ProfileImage
+        src={creatorProfileImgUrl}
+        size={60}
+        seed={creatorId}
+        alt={name}
         className={cn(
-          'size-15 overflow-hidden rounded-full',
           isSelected ? 'border-[1.8px] border-black' : 'opacity-50'
         )}
-      >
-        {creatorProfileImgUrl && (
-          <img
-            src={creatorProfileImgUrl}
-            alt={name}
-            className="h-full w-full object-cover"
-          />
-        )}
-      </div>
+      />
       <span className="caption1-m line-clamp-1 w-15 text-center">{name}</span>
     </button>
   );

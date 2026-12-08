@@ -1,4 +1,4 @@
-import { RecentSearchIcon, X16Icon } from '@/shared/icons';
+import { RecentSearch16Icon, Close16Icon } from '@/shared/icons';
 
 import type { RecentProductSearchItem } from './productSelection.types';
 
@@ -50,7 +50,7 @@ export const RecentProductSearchList = ({
               className="flex min-w-0 items-center gap-2 text-left"
               onClick={() => onSelect(item.query)}
             >
-              <RecentSearchIcon aria-hidden="true" className="shrink-0" />
+              <RecentSearch16Icon aria-hidden="true" className="shrink-0" />
               <span className="body2-m min-w-0 break-all text-black">
                 {item.query}
               </span>
@@ -62,7 +62,7 @@ export const RecentProductSearchList = ({
               onClick={() => onRemove(item.id)}
               className="shrink-0"
             >
-              <X16Icon aria-hidden="true" />
+              <Close16Icon aria-hidden="true" />
             </button>
           </li>
         ))}

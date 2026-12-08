@@ -4,7 +4,7 @@ import { useFetchProductReviews } from '@/shared/hooks';
 import { OnOffButton } from '@/shared/components';
 import { ReviewRankingItem } from './ReviewRankingItem';
 import { ReviewCommentSheet } from './ReviewCommentSheet';
-import { ReviewTimeLinkSheet } from './ReviewTimeLinkSheet';
+import { OriginalVideoBottomSheet } from './OriginalVideoBottomSheet';
 import type { ProductReviewResponse } from '@somesay/shared';
 import { flattenPages, getTotalCount } from '@somesay/shared';
 
@@ -97,7 +97,7 @@ export const ReviewRankingList = ({ productId }: ReviewRankingListProps) => {
         )}
       </div>
 
-      <ReviewTimeLinkSheet
+      <OriginalVideoBottomSheet
         review={timeLinkReview}
         onClose={() => setTimeLinkReview(null)}
       />

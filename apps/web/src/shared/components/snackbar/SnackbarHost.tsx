@@ -11,10 +11,8 @@ export const SnackbarHost = () => {
     <Snackbar
       key={current.id}
       message={current.message}
-      variant={current.variant}
       placement={current.placement}
       onClose={() => hideSnackbar(current.id)}
-      className="w-fit"
       {...(current.action ? { action: current.action } : {})}
     />
   );

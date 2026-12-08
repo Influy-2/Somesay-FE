@@ -9,7 +9,7 @@ const meta: Meta<typeof Modal> = {
   argTypes: {
     isOpen: { control: 'boolean' },
     title: { control: 'text' },
-    description: { control: 'object' },
+    description: { control: 'text' },
     leftButton: { control: 'object' },
     rightButton: { control: 'object' },
   },
@@ -22,10 +22,22 @@ export const Default: Story = {
   args: {
     isOpen: true,
     onClose: () => {},
-    title: '샘플 텍스트',
-    description: '내용을 입력하세요',
+    title: '리뷰 평가를 종료하시겠습니까?',
+    description:
+      '3개 이상의 리뷰를 평가해 주셔야 반영돼요.\n지금까지 평가한 내용들은 저장되지 않습니다.',
+    leftButton: { label: '이어서 평가', onClick: () => {} },
+    rightButton: { label: '종료', onClick: () => {} },
+  },
+};
+
+/** 피그마 showDescription 끔 — 제목만 */
+export const TitleOnly: Story = {
+  args: {
+    ...Default.args,
+    title: '해당 제품을\n삭제하시겠습니까?',
+    description: undefined,
     leftButton: { label: '취소', onClick: () => {} },
-    rightButton: { label: '확인', onClick: () => {} },
+    rightButton: { label: '삭제', onClick: () => {} },
   },
 };
 
@@ -33,7 +45,7 @@ export const Default: Story = {
 export const Loading: Story = {
   args: {
     ...Default.args,
-    leftButton: { label: '취소', onClick: () => {}, disabled: true },
-    rightButton: { label: '확인', onClick: () => {}, isLoading: true },
+    leftButton: { label: '이어서 평가', onClick: () => {}, disabled: true },
+    rightButton: { label: '종료', onClick: () => {}, isLoading: true },
   },
 };

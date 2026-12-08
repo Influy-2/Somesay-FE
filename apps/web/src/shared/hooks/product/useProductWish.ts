@@ -44,9 +44,7 @@ export const useProductWish = () => {
     onError: (_error, { productId, isWished }) => {
       // 바뀐 값이 boolean 하나뿐이라 스냅샷 없이 이전 값을 다시 써서 되돌립니다.
       setProductWishInCaches(queryClient, productId, isWished);
-      showSnackbar('상품 찜 상태를 변경하지 못했어요.', {
-        variant: 'error',
-      });
+      showSnackbar('상품 찜 상태를 변경하지 못했어요.');
     },
     onSuccess: ({ productId, wishStatus }) => {
       setProductWishInCaches(queryClient, productId, wishStatus === 'LIKE');

@@ -21,9 +21,9 @@ export const SearchPage = () => {
     category: [],
   });
   const [productSortBy, setProductSortBy] =
-    useState<ProductSearchSortOptionType>('rating');
+    useState<ProductSearchSortOptionType>('RATING');
   const [reviewSortBy, setReviewSortBy] =
-    useState<ReviewSearchSortOptionType>('latest');
+    useState<ReviewSearchSortOptionType>('RECENT');
 
   const { items, addItem, removeItem, clearAll } = useRecentSearch();
   const {

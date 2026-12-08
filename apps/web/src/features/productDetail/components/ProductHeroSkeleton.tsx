@@ -13,7 +13,7 @@ export const ProductHeroSkeleton = () => (
   >
     <Skeleton className="aspect-square w-full rounded-none" />
 
-    {/* 브랜드 — BrandProfile */}
+    {/* 브랜드 — BrandLinkProfile */}
     <div className="border-grey02 flex items-center gap-1.5 border-b px-4 py-5">
       <Skeleton className="size-6 shrink-0 rounded-full" />
       <SkeletonText typo="body1-m" className="w-16" />

@@ -4,8 +4,8 @@ import { Link } from 'react-router';
 import { getAgeLabel } from '@somesay/shared';
 
 import { PATH } from '@/routes/path';
-import { ChipBasic } from '@/shared/components';
-import { MainArrow20Icon } from '@/shared/icons';
+import { Chip, ProfileImage } from '@/shared/components';
+import { ArrowMain20Icon } from '@/shared/icons';
 
 import type { AgeType, MyPageResponse } from '@somesay/shared';
 
@@ -29,27 +29,16 @@ export const MyProfile = ({
       aria-label="내 프로필"
       className="mb-1 flex items-start py-5"
     >
-      <div
-        aria-hidden="true"
-        className="bg-grey02 size-15 shrink-0 overflow-hidden rounded-full"
-      >
-        {userProfileImgUrl && (
-          <img
-            src={userProfileImgUrl}
-            alt=""
-            className="size-full object-cover"
-          />
-        )}
-      </div>
+      <ProfileImage src={userProfileImgUrl} size={60} seed={userNickname} />
 
       <div className="ml-3 flex min-w-0 flex-1 flex-col gap-2">
         <span className="line-clamp-1 text-[1.25rem] leading-[150%] font-semibold">
           {userNickname}
         </span>
         <div className="flex flex-wrap gap-1">
-          <ChipBasic label={getAgeLabel(userAge)} />
+          <Chip label={getAgeLabel(userAge)} />
           {userSkinTypes.map(({ skinTypeId, skinTypeName }) => (
-            <ChipBasic key={skinTypeId} label={skinTypeName} />
+            <Chip key={skinTypeId} label={skinTypeName} />
           ))}
         </div>
       </div>
@@ -59,7 +48,7 @@ export const MyProfile = ({
         aria-label="계정 설정으로 이동"
         className="shrink-0"
       >
-        <MainArrow20Icon />
+        <ArrowMain20Icon className="text-grey06" />
       </Link>
     </section>
   );

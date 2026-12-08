@@ -16,7 +16,7 @@ export const CategoryListSkeleton = () => (
           <Skeleton className="size-9 shrink-0 rounded-full" />
           <SkeletonText typo="subhead-sb" className="w-20" />
         </div>
-        <hr className="border-grey02 mx-4 my-7 border-t" aria-hidden="true" />
+        <hr className="border-grey03 mx-4 my-7 border-t" aria-hidden="true" />
       </li>
     ))}
   </ul>

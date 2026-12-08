@@ -1,5 +1,5 @@
 import { useAuthGuard } from '@/shared/hooks';
-import { CreatorRankingCard, MoreButton } from '@/shared/components';
+import { CreatorRankingProfile, MoreButton } from '@/shared/components';
 import { useFetchCreatorRanking } from '@/shared/hooks';
 import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 import cn from '@/utils/cn';
@@ -57,7 +57,7 @@ export const CreatorRankingsSection = () => {
         <ol className="flex flex-col gap-8 px-4">
           {creators.map((creator) => (
             <li key={creator.creatorId} className="w-full list-none">
-              <CreatorRankingCard {...creator} />
+              <CreatorRankingProfile {...creator} />
             </li>
           ))}
         </ol>

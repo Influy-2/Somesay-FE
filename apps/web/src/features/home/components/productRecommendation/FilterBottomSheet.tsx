@@ -8,7 +8,7 @@ import {
 import {
   BottomSheet,
   FilterChip,
-  ResetButton,
+  FilterResetButton,
   FilterGroupTab,
   CTAButton,
 } from '@/shared/components';
@@ -92,7 +92,7 @@ export const FilterBottomSheet = ({
       footer={
         <div className="border-grey02 flex w-full shrink-0 flex-col items-center justify-center border-t bg-white px-4 pt-2 pb-[1.875rem]">
           <div className="flex w-full items-start gap-2">
-            <ResetButton onClick={onReset} />
+            <FilterResetButton onClick={onReset} />
             <CTAButton
               label="제품 추천받기"
               onClick={onSubmit}

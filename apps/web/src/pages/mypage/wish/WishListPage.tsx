@@ -1,7 +1,7 @@
 import { Outlet, useLocation, useNavigate } from 'react-router';
 
 import { PageHeader, TabBar } from '@/shared/components';
-import { ArrowBackIcon } from '@/shared/icons';
+import { Back24Icon } from '@/shared/icons';
 import { PATH } from '@/routes/path';
 
 const WISH_PATH = `${PATH.MY_PAGE.BASE}/${PATH.MY_PAGE.WISH.BASE}`;
@@ -25,7 +25,7 @@ export const WishListPage = () => {
             aria-label="뒤로 가기"
             onClick={() => navigate(-1)}
           >
-            <ArrowBackIcon aria-hidden="true" />
+            <Back24Icon aria-hidden="true" />
           </button>
         }
         title="찜 목록"

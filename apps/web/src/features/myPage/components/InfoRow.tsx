@@ -1,6 +1,7 @@
 // InfoRow.tsx
+// 피그마 컴포넌트 List/MenuItem — 값(WithValue)이 있으면 화살표 앞에 붙인다
 import { Link } from 'react-router';
-import { MainArrow20Icon } from '@/shared/icons';
+import { ArrowRight16Icon } from '@/shared/icons';
 
 type InfoRowProps = {
   label: string;
@@ -15,10 +16,12 @@ const ROW_CLASS = '-my-2.5 flex w-full items-center justify-between py-2.5';
 export const InfoRow = ({ label, value, to, onClick }: InfoRowProps) => {
   const content = (
     <>
-      <span className="body1-sb text-grey-black">{label}</span>
+      <span className="body1-sb text-black">{label}</span>
       <span className="flex items-center gap-2">
         {value && <span className="text-grey05 body2-m">{value}</span>}
-        {(to || onClick) && <MainArrow20Icon />}
+        {(to || onClick) && (
+          <ArrowRight16Icon className="text-black" aria-hidden="true" />
+        )}
       </span>
     </>
   );

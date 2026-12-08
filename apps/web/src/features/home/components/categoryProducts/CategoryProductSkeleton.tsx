@@ -1,4 +1,4 @@
-import { BasicProductCardSkeleton } from '@/shared/components';
+import { DefaultProductCardSkeleton } from '@/shared/components';
 
 // 2열 × 2행 — 섹션이 보이는 화면을 채우는 만큼만 (가이드 6-5)
 const CATEGORY_PRODUCT_SKELETON_COUNT = 4;
@@ -11,7 +11,7 @@ export const CategoryProductSkeleton = () => (
     className="grid grid-cols-2 gap-x-1 gap-y-6 pb-1"
   >
     {Array.from({ length: CATEGORY_PRODUCT_SKELETON_COUNT }).map((_, index) => (
-      <BasicProductCardSkeleton key={`category-product-skeleton-${index}`} />
+      <DefaultProductCardSkeleton key={`category-product-skeleton-${index}`} />
     ))}
   </div>
 );

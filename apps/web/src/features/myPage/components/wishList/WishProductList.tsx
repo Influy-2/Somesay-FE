@@ -1,4 +1,4 @@
-import { SearchResultProductCard } from '@/shared/components';
+import { SearchResultsProductCard } from '@/shared/components';
 import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 import cn from '@/utils/cn';
 
@@ -64,7 +64,7 @@ export const WishProductList = ({
     <ul aria-label="상품 목록" className={cn('flex flex-col gap-6', fadeIn)}>
       {products.map((product) => (
         <li key={product.productId}>
-          <SearchResultProductCard
+          <SearchResultsProductCard
             product={product}
             onHeartToggle={onHeartToggle}
           />

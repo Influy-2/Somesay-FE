@@ -1,17 +1,18 @@
-import { SortBar, SearchResultProductCard } from '@/shared/components';
-import type { ProductCard } from '@somesay/shared';
+import { SortBar, SearchResultsProductCard } from '@/shared/components';
+import {
+  pickOptions,
+  PRODUCT_SORT_LABELS,
+  type ProductCard,
+} from '@somesay/shared';
 
 import type { ProductSearchSortOptionType } from '../types/search.types';
 import { NoResultMessage } from './NoResultMessage';
 
-const PRODUCT_SORT_OPTIONS: {
-  value: ProductSearchSortOptionType;
-  label: string;
-}[] = [
-  { value: 'rating', label: '평점순' },
-  { value: 'price_asc', label: '가격 낮은 순' },
-  { value: 'price_desc', label: '가격 높은 순' },
-];
+const PRODUCT_SORT_OPTIONS = pickOptions(PRODUCT_SORT_LABELS, [
+  'RATING',
+  'PRICE',
+  'PRICE_HIGH',
+]);
 
 interface SearchProductSectionProps {
   products: ProductCard[];
@@ -46,7 +47,7 @@ export const SearchProductSection = ({
       >
         {products.map((product) => (
           <li key={product.productId}>
-            <SearchResultProductCard
+            <SearchResultsProductCard
               product={product}
               onHeartToggle={onHeartToggle}
             />

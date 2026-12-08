@@ -29,36 +29,38 @@ export const RemovableProductItem = ({
 
   return (
     <>
-      <li className="flex items-center px-4 py-5">
-        <div className="flex flex-1 items-start gap-3">
-          <div className="bg-grey02 h-20 w-18 overflow-hidden">
-            {productImgUrl && (
-              <img
-                src={productImgUrl}
-                alt={productName}
-                className="size-full object-cover"
-              />
-            )}
+      {/* 구분선은 피그마처럼 아이템이 그린다. 목록 마지막(position=Last)은 선 없음 */}
+      <li className="group px-4">
+        <div className="border-grey03 flex items-center gap-5 py-5 group-not-last:border-b">
+          <div className="flex min-w-0 flex-1 items-start gap-3">
+            <div className="bg-grey02 border-grey02 aspect-39/44 w-18 shrink-0 overflow-hidden rounded-lg border">
+              {productImgUrl && (
+                <img
+                  src={productImgUrl}
+                  alt={productName}
+                  className="size-full object-cover"
+                />
+              )}
+            </div>
+            <div className="body2-m flex min-w-0 flex-col gap-1 text-black">
+              <p className="truncate">{brandName}</p>
+              <p className="line-clamp-2">{productName}</p>
+            </div>
           </div>
-          <div className="body2-m text-grey-black flex flex-col gap-1">
-            <p>{brandName}</p>
-            <p>{productName}</p>
-          </div>
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            aria-label="제품 삭제"
+          >
+            <CircleMinus24Icon />
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setIsModalOpen(true)}
-          aria-label="제품 삭제"
-        >
-          <CircleMinus24Icon className="text-grey04" />
-        </button>
       </li>
       {/*TODO : modal 컴포넌트 줄바꿈 가능하게 수정 */}
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         title={`해당 제품을\n${description}`}
-        description=""
         leftButton={{
           label: '취소',
           onClick: () => setIsModalOpen(false),

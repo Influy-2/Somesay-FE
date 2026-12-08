@@ -1,5 +1,8 @@
-import { ReviewVoteCard, ReviewVoteType } from '@/shared/components';
-import { ProductCardThumbnail } from '@/shared/components/thumbnail/ProductCardThumbnail';
+import {
+  ThumbnailProductCard,
+  ReviewVoteCard,
+  ReviewVoteType,
+} from '@/shared/components';
 import { useState } from 'react';
 
 const MOCK_PRODUCT_THUMBNAILS = {
@@ -34,7 +37,7 @@ export const ReviewVoteSection = () => {
         공감/반대를 남겨주세요
       </h2>
       <div className="flex w-full flex-col items-start gap-2">
-        <ProductCardThumbnail {...MOCK_PRODUCT_THUMBNAILS} />
+        <ThumbnailProductCard {...MOCK_PRODUCT_THUMBNAILS} />
         <ReviewVoteCard
           content={MOCK_REVIEW_CONTENT}
           onClickVote={onClickVote}

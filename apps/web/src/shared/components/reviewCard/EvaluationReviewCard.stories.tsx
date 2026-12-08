@@ -29,7 +29,6 @@ const mockCreator = {
   creatorName: '김점례',
   creatorProfileImgUrl: mockProfile as string,
   creatorSubscriberNum: 300000,
-  creatorTrustScore: 100,
   creatorRanking: 1,
   creatorAge: 'TWENTIES' as const,
   creatorSkinTypes: [{ skinTypeId: 1, skinTypeName: '건성' }],

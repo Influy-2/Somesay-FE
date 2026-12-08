@@ -1,7 +1,7 @@
 import type { BrandResponse } from '@somesay/shared';
-import { ArrowBackIcon, Star16Icon } from '@/shared/icons';
-import { ShareButton } from '@/shared/components';
-import { formatCount, formatRating } from '@somesay/shared';
+import { formatCount } from '@somesay/shared';
+import { Back24Icon } from '@/shared/icons';
+import { ShareButton, StarScore } from '@/shared/components';
 
 interface BrandHomeHeroProps {
   brand: BrandResponse;
@@ -34,7 +34,7 @@ export const BrandHomeHero = ({ brand, onBack }: BrandHomeHeroProps) => {
           aria-label="뒤로 가기"
           className="flex cursor-pointer items-center justify-center"
         >
-          <ArrowBackIcon aria-hidden="true" />
+          <Back24Icon aria-hidden="true" />
         </button>
         <ShareButton
           title={brand.brandName}
@@ -61,20 +61,14 @@ export const BrandHomeHero = ({ brand, onBack }: BrandHomeHeroProps) => {
           />
         )}
         <div className="flex min-w-0 flex-col gap-1.5 text-white">
-          <h1
-            id="brand-home-title"
-            className="text-xl leading-[150%] font-semibold"
-          >
+          <h1 id="brand-home-title" className="headline4">
             {brand.brandName}
           </h1>
           <div
             data-feature="F-0151"
             className="caption1-m text-grey01 flex flex-wrap items-center gap-2"
           >
-            <span className="caption1-b flex items-center">
-              <Star16Icon aria-hidden="true" className="size-4" />
-              {formatRating(brand.brandAvgRating)}
-            </span>
+            <StarScore rating={brand.brandAvgRating} size="sm" theme="dark" />
             <span className="bg-grey06 h-3 w-px" aria-hidden="true" />
             <span>
               리뷰
