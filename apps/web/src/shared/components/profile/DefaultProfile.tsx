@@ -69,8 +69,12 @@ export const DefaultProfile = ({
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* 이름 + 유튜브 채널 */}
-        <div className="flex items-center gap-2" aria-hidden="true">
-          <span className="body1-sb min-w-0 truncate text-black">
+        {/* 채널 링크는 Tab으로 가므로 낭독기에서도 읽히게 이름에만 aria-hidden을 건다 */}
+        <div className="flex items-center gap-2">
+          <span
+            className="body1-sb min-w-0 truncate text-black"
+            aria-hidden="true"
+          >
             {creatorName}
           </span>
           <YouTubeChannelButton
