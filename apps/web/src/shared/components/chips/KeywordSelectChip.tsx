@@ -26,7 +26,7 @@ export const KeywordSelectChip = ({
     aria-pressed={isSelected}
     onClick={onToggle}
     className={cn(
-      'body2-m rounded-full border px-3 py-1.5 whitespace-nowrap',
+      'body2-m cursor-pointer rounded-full border px-3 py-1.5 whitespace-nowrap',
       isSelected
         ? [SELECTED_CLASS[type], 'text-black']
         : 'border-grey04 text-white'
