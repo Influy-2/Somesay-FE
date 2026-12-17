@@ -103,6 +103,10 @@
   --color-green-100: #d6f7da;
   --color-red-100: #ffeaea;
 
+  /* 리뷰 평가 키워드 선택 — 어두운 배경 위 좋았던 점·아쉬운 점 (피그마 text/keyword-good·bad) */
+  --color-keyword-good: #ccf0d8;
+  --color-keyword-bad: #ffcfd1;
+
   /* Fonts */
   --font-pretendard: 'Pretendard', sans-serif;
 

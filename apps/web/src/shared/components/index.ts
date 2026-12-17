@@ -16,6 +16,10 @@ export { Chip, type ChipSize } from './chips/Chip';
 export { DropdownFilter } from './filter/DropdownFilter';
 export { ChipAgreement } from './chips/ChipAgreement';
 export { AgreementTag } from './chips/AgreementTag';
+export {
+  KeywordSelectChip,
+  type KeywordSelectChipType,
+} from './chips/KeywordSelectChip';
 
 /* box */
 export { AgreeRatioBox } from './box/AgreeRatioBox';

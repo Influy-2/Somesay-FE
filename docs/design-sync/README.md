@@ -127,6 +127,8 @@
 
 같은 이름: AgreementTag, Chip, ChipAgreement
 
+다른 이름: `Chips/KeywordSelect` → `KeywordSelectChip` (사용자 결정)
+
 ### 1. 코드에만 있음
 
 없음. 홈 `PastelChip`과 상품 상세 `CreatorReviewSummaryChip`은 feature 임시 칩이라 이 문서에서 다루지 않습니다 (둘 다 삭제 예정).
@@ -138,16 +140,16 @@
 | `Chips/FollowUpQuestion` | 2. AI 추천 검색                                                                                  | 없음. AI 추천 검색 화면이 코드에 없음                                          |
 | `Chips/InquiryStatus`    | 6. 마이페이지 (1:1 문의), `Comment/내코멘트` 안                                                  | 없음. 1:1 문의 화면이 코드에 없음                                              |
 | `Chips/KeywordChip`      | 2. AI 추천 검색, `Review/SearchResults`·`ReviewCard/EvaluationReviewCard`·`Product/MatchCard` 안 | 없음. 여러 카드에서 쓰여 만들면 공용. 코드 리뷰 카드에는 아직 키워드 칩이 없음 |
-| `Chips/KeywordSelect`    | 쓰는 곳 없음 (인스턴스 0)                                                                        | 없음                                                                           |
 | `Chips/MatchBadge`       | 2. AI 추천 검색 (`Product/MatchCard` 안)                                                         | 없음                                                                           |
 | `Chips/TopPercentChip`   | 옛 프로필 컴포넌트(`Profile/기본형` 등) 안에만. 리디자인 화면에는 없음                           | 없음. 안 쓰는 컴포넌트로 보임                                                  |
 
 ### 3. 특이사항
 
-| 대상            | 내용                                                                                        |
-| --------------- | ------------------------------------------------------------------------------------------- |
-| `Chip`          | 색은 회색·`primary-100` 두 가지. 예전 `ChipLarge` 7색·`ChipBasic` 검정은 삭제 (사용자 결정) |
-| `ChipAgreement` | 반대(`type="disagree"`, "반대해요")는 피그마에 없음. 유지 (사용자 결정)                     |
+| 대상                | 내용                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------- |
+| `Chip`              | 색은 회색·`primary-100` 두 가지. 예전 `ChipLarge` 7색·`ChipBasic` 검정은 삭제 (사용자 결정) |
+| `ChipAgreement`     | 반대(`type="disagree"`, "반대해요")는 피그마에 없음. 유지 (사용자 결정)                     |
+| `KeywordSelectChip` | 선택 색 `#CCF0D8`·`#FFCFD1`을 토큰 `keyword-good`·`keyword-bad`로 추가함 (사용자 결정)      |
 
 ## comment
 
@@ -315,6 +317,7 @@
 | `PageHeader`                                           | 피그마 `PageHeader/PageHeader`는 리뷰 평가 헤더(높이 44, 완료 버튼)뿐이고, 다른 화면 상단은 `Bar/TopBar`(Home·Search·HomeProfile·Title × 검정·흰색)임. 코드는 `PageHeader` 하나에 `left`·`title`·`right`를 넘겨 모든 상단을 그림. `Bar/TopBar` 대응 정리 필요 |
 | `PageHeader` `tone="dark"`                             | 피그마 리뷰 평가 헤더를 `tone="dark"`로 그림 (투명 배경, 높이 44, 제목 grey04). 기본 `light`는 그대로 높이 54. 닫기·'완료' 색은 쓰는 쪽(`ReviewEvaluationHeader`)이 정함 (사용자 결정)                                                                        |
 | 리뷰 평가 배경 (`ReviewEvaluationBackground`, feature) | 흐림 20.75px와 그라데이션 `#2A2A2A`·`#BFBFBF` 70%는 토큰에 없지만 피그마 값 그대로 둠 (사용자 결정)                                                                                                                                                           |
+| 리뷰 평가 키워드 선택 (`KeywordSelectStep`, feature)   | 피그마에 없는 상태: 칩·상품명 로딩은 스켈레톤, 칩 조회 실패는 스낵바 후 이전 화면, 한쪽 칩이 0개면 그 묶음을 숨김 (사용자 결정). `Review/KeywordSelectGroup`은 조립용이라 feature에 `KeywordSelectGroup`으로 둠 (사용자 결정)                                 |
 
 ## product
 
@@ -455,10 +458,9 @@
 
 ### 2. 피그마에만 있음
 
-| 피그마                      | 피그마 사용 화면                             | 코드                             |
-| --------------------------- | -------------------------------------------- | -------------------------------- |
-| `Review/KeywordSelectGroup` | 10. 상세페이지 내 리뷰 평가                  | 없음. 리뷰 평가 페이지를 만들 때 |
-| `Review/KeywordStat`        | 상품 상세 B안 컴포넌트 정리, 2. AI 추천 검색 | 없음. 두 화면이라 만들면 공용    |
+| 피그마               | 피그마 사용 화면                             | 코드                          |
+| -------------------- | -------------------------------------------- | ----------------------------- |
+| `Review/KeywordStat` | 상품 상세 B안 컴포넌트 정리, 2. AI 추천 검색 | 없음. 두 화면이라 만들면 공용 |
 
 ### 3. 특이사항
 
