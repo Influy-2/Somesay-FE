@@ -37,6 +37,11 @@ export type {
   ReviewCardResponse,
   CreatorDetailResponse,
   CreatorReviewResponse,
+  ChipItem,
+  ReviewChips,
+  ReactionReviewResponse,
+  ReviewReactionRequest,
+  ReviewReactionResponse,
   ReactedCreatorResponse,
   ReactedProductResponse,
 } from './api/schema';

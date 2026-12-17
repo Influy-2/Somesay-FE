@@ -58,6 +58,13 @@ export type ReviewCardResponse = Schemas['ReviewCardResponse'];
 export type CreatorDetailResponse = Schemas['CreatorDetailResponse'];
 export type CreatorReviewResponse = Schemas['CreatorReviewResponse'];
 
+// 리뷰 평가 (상세 → 키워드 선택 → 리뷰 평가)
+export type ChipItem = Schemas['ChipItem'];
+export type ReviewChips = Schemas['ReviewChips'];
+export type ReactionReviewResponse = Schemas['ReactionReviewResponse'];
+export type ReviewReactionRequest = Schemas['ReviewReactionRequest'];
+export type ReviewReactionResponse = Schemas['ReviewReactionResponse'];
+
 // 마이페이지 리뷰 평가 목록 (화면은 아직 목업)
 export type ReactedCreatorResponse = Schemas['ReactedCreatorResponse'];
 export type ReactedProductResponse = Schemas['ReactedProductResponse'];
