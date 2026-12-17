@@ -125,8 +125,15 @@ export const appRouter = createBrowserRouter([
         element: <SearchPage />,
       },
       {
+        // 칩 선택 화면부터 로그인이 필요해 평가 화면 전체를 막습니다.
         path: PATH.REVIEW_EVALUATION.BASE,
-        element: <ReviewEvaluationPage />,
+        element: <ProtectedRoute />,
+        children: [
+          {
+            path: PATH.REVIEW_EVALUATION.DETAIL,
+            element: <ReviewEvaluationPage />,
+          },
+        ],
       },
       {
         path: PATH.LOGIN.BASE,

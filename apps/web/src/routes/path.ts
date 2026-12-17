@@ -85,5 +85,6 @@ export const PATH = {
   },
   REVIEW_EVALUATION: {
     BASE: '/review-evaluation',
+    DETAIL: ':productId',
   },
 };

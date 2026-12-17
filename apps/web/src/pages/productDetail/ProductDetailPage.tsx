@@ -10,6 +10,10 @@ import {
   SimilarProductsList,
   useProductDetail,
 } from '@/features/productDetail';
+import {
+  getReviewEvaluationPath,
+  type ReviewEvaluationLocationState,
+} from '@/features/reviewEvaluation';
 import { PATH } from '@/routes/path';
 import cn from '@/utils/cn';
 import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
@@ -34,8 +38,11 @@ export const ProductDetailPage = () => {
   } = useProductDetail(productId);
   const fadeIn = useFadeInAfterPending(isLoading);
 
-  // TODO: 리뷰 평가 페이지로 이동 (화면 준비 전까지 홈으로 보낸다)
-  const handleGoToReviewEvaluation = () => navigate(PATH.HOME.BASE);
+  const handleGoToReviewEvaluation = () => {
+    if (productId === undefined) return;
+    const state: ReviewEvaluationLocationState = { fromProductDetail: true };
+    navigate(getReviewEvaluationPath(productId), { state });
+  };
 
   const shareTitle = product
     ? `${product.brandName} ${product.productName}`
