@@ -12,7 +12,8 @@ export const ReviewProductLink = ({
   productName,
   productImgUrl,
 }: ReviewProductLinkProps) => (
-  <div className="flex items-center gap-3 p-4">
+  // 위아래 여백은 리뷰 평가 화면이 화면 높이별 단계로 내려 준다 (없으면 1rem)
+  <div className="flex items-center gap-3 px-4 py-[var(--eval-product-py,1rem)]">
     {productImgUrl ? (
       <img
         src={productImgUrl}
