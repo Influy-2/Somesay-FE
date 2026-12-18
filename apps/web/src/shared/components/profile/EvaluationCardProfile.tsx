@@ -50,8 +50,9 @@ export const EvaluationCardProfile = (props: EvaluationCardProfileProps) => {
     .join(', ');
 
   return (
+    // 평가 전 분기와 다른 요소라 새로 마운트되므로, 진입 시점(@starting-style)부터 페이드인한다
     <div
-      className="flex w-full items-center gap-3"
+      className="flex w-full items-center gap-3 transition-opacity duration-500 ease-[ease] starting:opacity-0"
       aria-label={[`크리에이터: ${creatorName}`, ageLabel, skinTypeLabel]
         .filter(Boolean)
         .join(', ')}
