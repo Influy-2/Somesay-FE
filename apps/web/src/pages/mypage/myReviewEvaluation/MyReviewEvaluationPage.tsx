@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router';
 import { PageHeader, TabBar, CommentInput, Modal } from '@/shared/components';
 import { Back24Icon } from '@/shared/icons';
+import { validateComment } from '@/shared/schemas';
 import {
   ReviewEvaluationBottomSheet,
   ProductsTab,
@@ -39,6 +40,8 @@ export const MyReviewEvaluationPage = () => {
   const [selectedCreatorId, setSelectedCreatorId] = useState(initialCreatorId);
   const [selectedProductId, setSelectedProductId] = useState(initialProductId);
   const [editingComment, setEditingComment] = useState<string | null>(null);
+  const [editingError, setEditingError] = useState<string | null>(null);
+  const commentInputRef = useRef<HTMLTextAreaElement | null>(null);
   const [showGuideTooltip, setShowGuideTooltip] = useState(true);
   const [sheetState, setSheetState] = useState<SheetState>(null);
   const [modalState, setModalState] = useState<ModalState>(null);
@@ -57,6 +60,24 @@ export const MyReviewEvaluationPage = () => {
   const handleEditComment = (reviewId: number) => {
     const review = MOCK_EVALUATED_REVIEWS.find((r) => r.reviewId === reviewId);
     setEditingComment(review?.myComment?.content ?? '');
+    setEditingError(null);
+  };
+
+  // 검사는 CommentInput 이 아니라 쓰는 쪽에서 한다. 에러가 나면 문제가 된 곳 끝으로 커서를 옮긴다
+  const handleSubmitComment = () => {
+    const result = validateComment(editingComment ?? '');
+    if (result) {
+      setEditingError(result.message);
+      commentInputRef.current?.focus();
+      commentInputRef.current?.setSelectionRange(
+        result.caretIndex,
+        result.caretIndex
+      );
+      return;
+    }
+    // TODO: 코멘트 수정 API 연결
+    setEditingComment(null);
+    showSnackbar('코멘트가 수정되었습니다.');
   };
 
   const handleDeleteComment = (reviewId: number) => {
@@ -132,11 +153,14 @@ export const MyReviewEvaluationPage = () => {
       {editingComment !== null && (
         <div className="border-grey02 fixed bottom-0 left-1/2 w-full max-w-110 -translate-x-1/2 border-t bg-white px-4 pt-2 pb-7.5">
           <CommentInput
-            // defaultValue={editingComment}
-            onSubmit={() => {
-              setEditingComment(null);
-              showSnackbar('코멘트가 수정되었습니다.');
+            ref={commentInputRef}
+            value={editingComment}
+            onChange={(value) => {
+              setEditingComment(value);
+              setEditingError(null);
             }}
+            error={editingError}
+            onSubmit={handleSubmitComment}
           />
         </div>
       )}
