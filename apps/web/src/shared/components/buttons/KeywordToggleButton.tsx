@@ -23,7 +23,13 @@ export const KeywordToggleButton = ({
       className="body2-m text-grey06 flex items-center gap-1"
     >
       {isOpen ? '키워드 닫기' : '키워드 보기'}
-      <Toggle16Icon className={cn(isOpen && 'rotate-180')} aria-hidden="true" />
+      <Toggle16Icon
+        className={cn(
+          'transition-transform duration-300 ease-out',
+          isOpen && 'rotate-180'
+        )}
+        aria-hidden="true"
+      />
     </button>
   );
 };
