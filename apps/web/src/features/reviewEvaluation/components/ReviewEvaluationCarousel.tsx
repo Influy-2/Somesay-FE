@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import type { ReactionReviewResponse } from '@somesay/shared';
 
@@ -8,6 +8,7 @@ import cn from '@/utils/cn';
 import { useReviewCommentDrafts } from '../hooks/useReviewCommentDrafts';
 import { useReviewEvaluationVotes } from '../hooks/useReviewEvaluationVotes';
 import { ReviewCommentBar } from './ReviewCommentBar';
+import { ReviewEvaluationCommentSheet } from './ReviewEvaluationCommentSheet';
 
 interface ReviewEvaluationCarouselProps {
   /** 서버가 준 순서 그대로 보여 준다 */
@@ -25,6 +26,18 @@ export const ReviewEvaluationCarousel = ({
   const { submitVote, getVoteState, addComment } = useReviewEvaluationVotes();
   const { getDraft, changeDraft, submitDraft, isPosting } =
     useReviewCommentDrafts();
+
+  // 닫히는 동안에도 제목의 코멘트 수가 0 으로 바뀌지 않게, 연 리뷰는 닫아도 남겨 둔다
+  const [sheetReviewId, setSheetReviewId] = useState<number | null>(null);
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const openCommentSheet = (reviewId: number) => {
+    setSheetReviewId(reviewId);
+    setIsSheetOpen(true);
+  };
+  const sheetCommentCount =
+    sheetReviewId === null
+      ? 0
+      : (getVoteState(sheetReviewId).commentCount ?? 0);
 
   // 평가 전 카드는 크리에이터를 가려 프로필 사진을 그리지 않아서, 공개되는 순간에야 사진을 받기 시작해 늦게 뜬다.
   // 받은 리뷰의 사진을 미리 받아 두어 공개 전환과 함께 바로 보이게 한다
@@ -107,8 +120,7 @@ export const ReviewEvaluationCarousel = ({
                   reviewChips={review.reviewChips}
                   {...getVoteState(review.reviewId)}
                   onVote={(vote) => submitVote(review.reviewId, vote)}
-                  // TODO: 코멘트 바텀시트를 만들면 연다
-                  onCommentClick={() => {}}
+                  onCommentClick={() => openCommentSheet(review.reviewId)}
                   showRating={true}
                 />
               </li>
@@ -137,6 +149,12 @@ export const ReviewEvaluationCarousel = ({
           onNext={() => goNextFrom(selectedIndex)}
         />
       )}
+
+      <ReviewEvaluationCommentSheet
+        isOpen={isSheetOpen}
+        onClose={() => setIsSheetOpen(false)}
+        commentCount={sheetCommentCount}
+      />
     </section>
   );
 };
