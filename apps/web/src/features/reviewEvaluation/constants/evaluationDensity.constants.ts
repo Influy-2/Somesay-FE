@@ -91,6 +91,7 @@ export const EVALUATION_FIXED_HEIGHT = {
   voteButton: 48,
   // 카드 테두리 위아래 1px씩. 스펙 공식엔 없지만, 빼면 고른 단계에서 13번째 줄이 2px 가려진다
   cardBorder: 2,
+  bottomInput: 63,
 } as const;
 
 // 단계를 고를 때 본문이 차지한다고 보는 줄 수 (300자 리뷰 기준).

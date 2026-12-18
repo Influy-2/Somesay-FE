@@ -33,7 +33,8 @@ export const getRequiredHeight = (stage: EvaluationDensityStage) =>
   FIXED.product +
   stage.productToCard +
   getCardHeight(stage) +
-  stage.cardBottom;
+  stage.cardBottom +
+  FIXED.bottomInput;
 
 // 0단계부터 차례로 보고 화면에 처음 들어가는 단계를 쓴다
 export const pickDensity = (viewportHeight: number) => {
@@ -51,7 +52,7 @@ export const toDensityStyle = (stage: EvaluationDensityStage) =>
   ({
     '--eval-product-py': `${stage.productPaddingY}px`,
     '--eval-product-to-card': `${stage.productToCard}px`,
-    '--eval-card-bottom': `${stage.cardBottom}px`,
+    '--eval-card-bottom': `${stage.cardBottom + FIXED.bottomInput}px`,
     '--eval-card-p': `${stage.cardPadding}px`,
     '--eval-profile-to-rating': `${stage.profileToRating}px`,
     '--eval-body-to-keyword': `${stage.bodyToKeyword}px`,
