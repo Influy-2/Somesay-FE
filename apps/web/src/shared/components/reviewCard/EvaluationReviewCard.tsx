@@ -75,13 +75,7 @@ export const EvaluationReviewCard = ({
         {/* 상단 크리에이터 프로필 */}
         {isVoted ? (
           // 투표 후
-          // TODO: 링크와 구독자수 임시
-          <EvaluationCardProfile
-            evaluated={true}
-            {...creatorProps}
-            creatorYoutubeLink={''}
-            creatorSubscriberNum={30000}
-          />
+          <EvaluationCardProfile evaluated={true} {...creatorProps} />
         ) : (
           // 투표 전 마스킹 상태
           <EvaluationCardProfile evaluated={false} />

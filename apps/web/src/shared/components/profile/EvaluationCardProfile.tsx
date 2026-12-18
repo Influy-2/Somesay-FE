@@ -1,20 +1,14 @@
 // 컴포넌트 Profile/EvaluationCardProfile (evaluated=True · False) — 리뷰 평가 카드의 크리에이터
-import { formatSubscriberCount, getAgeLabel } from '@somesay/shared';
+import { getAgeLabel } from '@somesay/shared';
 import type { CreatorRankingResponse } from '@somesay/shared';
-import { YouTubeChannelButton } from '../buttons/YouTubeChannelButton';
 import { Chip } from '../chips/Chip';
 import { ProfileImage } from './ProfileImage';
 
 // 리뷰 평가 카드(EvaluationReviewCard)도 같은 크리에이터 정보를 받습니다.
 export type EvaluationCardCreator = Pick<
   CreatorRankingResponse,
-  | 'creatorName'
-  | 'creatorProfileImgUrl'
-  | 'creatorSubscriberNum'
-  | 'creatorAge'
-  | 'creatorSkinTypes'
-> &
-  Partial<Pick<CreatorRankingResponse, 'creatorYoutubeLink'>>;
+  'creatorName' | 'creatorProfileImgUrl' | 'creatorAge' | 'creatorSkinTypes'
+>;
 
 // 평가 전에는 누구인지 새지 않도록 크리에이터 정보를 아예 받지 않는다
 type EvaluationCardProfileProps =
@@ -35,15 +29,8 @@ export const EvaluationCardProfile = (props: EvaluationCardProfileProps) => {
     );
   }
 
-  // TODO: 10.1.2 평가 후 리디자인 (신뢰도 순위 삭제, 구독자 수만) 때 함께 정리한다
-  const {
-    creatorName,
-    creatorProfileImgUrl,
-    creatorSubscriberNum,
-    creatorAge,
-    creatorSkinTypes,
-    creatorYoutubeLink,
-  } = props;
+  const { creatorName, creatorProfileImgUrl, creatorAge, creatorSkinTypes } =
+    props;
   const ageLabel = getAgeLabel(creatorAge);
   const skinTypeLabel = creatorSkinTypes
     .map(({ skinTypeName }) => skinTypeName)
@@ -65,19 +52,9 @@ export const EvaluationCardProfile = (props: EvaluationCardProfileProps) => {
       />
 
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        {/* 이름 + 유튜브 채널 */}
-        <div className="flex items-center gap-1.5">
-          <span
-            className="body1-sb min-w-0 truncate text-black"
-            aria-hidden="true"
-          >
-            {creatorName}
-          </span>
-          <YouTubeChannelButton
-            href={creatorYoutubeLink ?? undefined}
-            subscriberCount={formatSubscriberCount(creatorSubscriberNum)}
-          />
-        </div>
+        <span className="body1-sb truncate text-black" aria-hidden="true">
+          {creatorName}
+        </span>
 
         {/* 칩 */}
         <div className="flex items-center gap-1" aria-hidden="true">
