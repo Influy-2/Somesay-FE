@@ -61,29 +61,24 @@ export const CommentInput = ({
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <div
-        className={cn(
-          'flex w-full gap-2',
-          isWriting ? 'items-start' : 'items-center'
-        )}
-      >
-        <ProfileImage src={profileImageSrc} size={36} />
+      {/* 프로필은 한 줄일 때 입력 상자(40) 가운데, 여러 줄이면 위에 붙는다 */}
+      <div className="flex w-full items-start gap-2">
+        <ProfileImage src={profileImageSrc} size={36} className="mt-0.5" />
 
         <form
           className="flex min-w-0 flex-1 items-end gap-2"
           onSubmit={handleSubmit}
         >
-          <div
-            className={cn(
-              'bg-grey01 flex min-w-0 flex-1 px-4',
-              isWriting
-                ? 'flex-col items-end gap-2 rounded-2xl py-3.5'
-                : 'h-10 items-center gap-1 rounded-full'
-            )}
-          >
+          {/* 포커스만으로는 커지지 않고, 글 줄 수(1~5)만큼만 늘어난다. 글자 수는 마지막 줄 옆에 둔다
+              둥글기 24 는 한 줄(40)에서는 알약, 여러 줄에서는 둥근 상자가 된다 */}
+          <div className="bg-grey01 flex min-h-10 min-w-0 flex-1 items-end gap-1 rounded-3xl px-4 py-2.25">
             <textarea
               ref={textareaRef}
-              className="body2-m scrollbar-hide placeholder:text-grey05 h-fit max-h-25 w-full min-w-0 resize-none overflow-y-auto break-all text-black outline-none"
+              // 5줄을 넘으면 스크롤. 줄 높이(lh) 기준이라 글자 크기 토큰이 바뀌어도 5줄이 유지된다
+              // 비어 있을 때 placeholder 가 잘리면 한 줄 말줄임 — 줄바꿈되면 빈 입력창이 두 줄 높이가 된다
+              // (크롬은 ::placeholder 와 textarea 양쪽에 걸어야 "…"이 그려진다)
+              // 높이는 useAutoResizeTextArea 가 지금 높이 → 새 높이로 바꿔 transition 이 걸린다
+              className="body2-m scrollbar-hide placeholder:text-grey05 max-h-[5lh] w-full min-w-0 resize-none overflow-y-auto break-all text-black transition-[height] duration-200 ease-out outline-none placeholder:truncate placeholder-shown:truncate motion-reduce:transition-none"
               placeholder={placeholder}
               rows={1}
               value={value}
@@ -118,7 +113,8 @@ export const CommentInput = ({
               aria-label="댓글 전송"
               // 누르는 순간 입력이 blur 되면 키보드가 내려가며 입력창이 움직여 탭이 빗나간다
               onPointerDown={(e) => e.preventDefault()}
-              className="shrink-0 cursor-pointer pb-1"
+              // 한 줄(40) 입력 상자의 가운데에 맞춘다
+              className="shrink-0 cursor-pointer pb-2"
             >
               <Send24Icon aria-hidden />
             </button>
