@@ -18,7 +18,8 @@ interface CommentInputProps {
   onSubmit: () => void;
   /** 쓰는 쪽이 검사해 넘긴 문구. 있으면 입력 아래에 보여 준다 */
   error?: string | null;
-  profileImageSrc?: string;
+  /** 사진이 없으면(null) 기본 이미지 */
+  profileImageSrc?: string | null;
   maxLength?: number;
   placeholder?: string;
 }

@@ -55,5 +55,21 @@ export const useReviewEvaluationVotes = () => {
     };
   };
 
-  return { submitVote, getVoteState };
+  /** 코멘트를 남긴 뒤 카드의 코멘트 버튼 숫자를 1 올린다. 집계를 받은 카드만 코멘트를 쓸 수 있다 */
+  const addComment = (reviewId: number) => {
+    setVotes((prev) => {
+      const entry = prev[reviewId];
+      if (!entry?.result) return prev;
+      const reviewCommentCount = entry.result.reviewCommentCount + 1;
+      return {
+        ...prev,
+        [reviewId]: {
+          ...entry,
+          result: { ...entry.result, reviewCommentCount },
+        },
+      };
+    });
+  };
+
+  return { submitVote, getVoteState, addComment };
 };

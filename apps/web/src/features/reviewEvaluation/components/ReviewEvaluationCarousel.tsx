@@ -5,7 +5,9 @@ import type { ReactionReviewResponse } from '@somesay/shared';
 import { EvaluationReviewCard } from '@/shared/components';
 import { useCarousel } from '@/shared/hooks/useCarousel';
 import cn from '@/utils/cn';
+import { useReviewCommentDrafts } from '../hooks/useReviewCommentDrafts';
 import { useReviewEvaluationVotes } from '../hooks/useReviewEvaluationVotes';
+import { ReviewCommentBar } from './ReviewCommentBar';
 
 interface ReviewEvaluationCarouselProps {
   /** 서버가 준 순서 그대로 보여 준다 */
@@ -20,7 +22,9 @@ export const ReviewEvaluationCarousel = ({
     options: { align: 'center' },
   });
 
-  const { submitVote, getVoteState } = useReviewEvaluationVotes();
+  const { submitVote, getVoteState, addComment } = useReviewEvaluationVotes();
+  const { getDraft, changeDraft, submitDraft, isPosting } =
+    useReviewCommentDrafts();
 
   // 평가 전 카드는 크리에이터를 가려 프로필 사진을 그리지 않아서, 공개되는 순간에야 사진을 받기 시작해 늦게 뜬다.
   // 받은 리뷰의 사진을 미리 받아 두어 공개 전환과 함께 바로 보이게 한다
@@ -34,6 +38,17 @@ export const ReviewEvaluationCarousel = ({
 
   const isFirst = selectedIndex === 0;
   const isLast = selectedIndex === reviews.length - 1;
+
+  const selectedReview = reviews[selectedIndex];
+  // 공감·반대 응답을 받아 크리에이터가 공개된 카드에만 코멘트를 쓸 수 있다
+  const canComment =
+    selectedReview !== undefined &&
+    getVoteState(selectedReview.reviewId).commentCount !== null;
+
+  // 게시 응답을 기다리는 사이 카드를 넘겼을 수 있어, 누른 카드 기준으로 다음 카드를 정한다. 마지막 카드면 머문다
+  const goNextFrom = (index: number) => {
+    if (index < reviews.length - 1) emblaApi?.scrollTo(index + 1);
+  };
 
   return (
     <section
@@ -101,6 +116,27 @@ export const ReviewEvaluationCarousel = ({
           })}
         </ul>
       </div>
+
+      {canComment && (
+        <ReviewCommentBar
+          {...getDraft(selectedReview.reviewId)}
+          isPosting={isPosting(selectedReview.reviewId)}
+          onChange={(value) => changeDraft(selectedReview.reviewId, value)}
+          onSubmit={() =>
+            submitDraft(selectedReview.reviewId, () =>
+              addComment(selectedReview.reviewId)
+            )
+          }
+          onSubmitAndNext={() => {
+            const index = selectedIndex;
+            return submitDraft(selectedReview.reviewId, () => {
+              addComment(selectedReview.reviewId);
+              goNextFrom(index);
+            });
+          }}
+          onNext={() => goNextFrom(selectedIndex)}
+        />
+      )}
     </section>
   );
 };
