@@ -46,6 +46,7 @@ export { useCreatorWish } from './creator/useCreatorWish';
 // Review
 export { useFetchTimeLinks } from './review/useFetchTimeLinks';
 export { useFetchReviewComments } from './review/useFetchReviewComments';
+export { usePostReviewComment } from './review/usePostReviewComment';
 
 // Reaction
 export { useFetchReactionChips } from './reaction/useFetchReactionChips';
