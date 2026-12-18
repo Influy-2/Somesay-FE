@@ -79,7 +79,6 @@ export const ReviewEvaluationCarousel = ({
                   onVote={() => {}}
                   isVoted={false}
                   showRating={true}
-                  enableScroll={false}
                 />
               </li>
             );

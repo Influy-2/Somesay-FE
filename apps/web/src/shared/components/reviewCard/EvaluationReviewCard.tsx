@@ -1,6 +1,5 @@
 // 컴포넌트 ReviewCard/EvaluationReviewCard — 리뷰 평가 화면의 카드
 import { useId, useState, useEffect, useRef } from 'react';
-import cn from '@/utils/cn';
 import type { ReactionReviewResponse } from '@somesay/shared';
 
 import { KeywordToggleButton } from '../buttons/KeywordToggleButton';
@@ -10,7 +9,6 @@ import { KeywordChip } from '../chips/KeywordChip';
 import { EvaluationCardProfile } from '../profile/EvaluationCardProfile';
 import { StarScore } from '../rating/StarScore';
 
-const LINE_HEIGHT_PX = 15 * 1.7; // text-[.9375rem] (15px) * leading-[1.7] = 25.5px
 // TODO: 10.1.2 평가 후 모양(크리에이터 공개, 공감 비율, 코멘트 수)은 다음 작업에서 더한다
 type EvaluationReviewCardProps = Pick<
   ReactionReviewResponse,
@@ -26,7 +24,6 @@ type EvaluationReviewCardProps = Pick<
   onVote: (type: ReviewVoteType) => void;
   isVoted: boolean;
   showRating: boolean;
-  enableScroll: boolean;
 };
 
 export const EvaluationReviewCard = ({
@@ -36,35 +33,31 @@ export const EvaluationReviewCard = ({
   onVote,
   isVoted,
   showRating,
-  enableScroll,
   ...creatorProps
 }: EvaluationReviewCardProps) => {
   const keywordsId = useId();
   const [isKeywordOpen, setIsKeywordOpen] = useState(false);
   const hasKeywords =
     reviewChips.positive.length > 0 || reviewChips.negative.length > 0;
-  const [maxLines, setMaxLines] = useState<number>(9);
+  // 본문 아래에 더 읽을 내용이 남았을 때만 페이드를 덮는다
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [hasMoreBelow, setHasMoreBelow] = useState(false);
+  const updateFade = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setHasMoreBelow(el.scrollHeight - el.clientHeight - el.scrollTop > 1);
+  };
 
-  const contentContainerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (enableScroll || !contentContainerRef.current) return;
-    const el = contentContainerRef.current;
-    const updateLines = () => {
-      // 텍스트 래퍼가 차지할 수 있는 실제 높이 / 한 줄 높이
-      const availableHeight = el.clientHeight;
-      const calculated = Math.max(
-        1,
-        Math.floor(availableHeight / LINE_HEIGHT_PX)
-      );
-      setMaxLines(calculated);
-    };
-
-    const observer = new ResizeObserver(updateLines);
+    const el = scrollRef.current;
+    if (!el) return;
+    // 영역(키워드 펼침)이나 글(글꼴 로드) 높이가 바뀌면 다시 확인한다
+    const observer = new ResizeObserver(updateFade);
     observer.observe(el);
-    updateLines();
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
 
     return () => observer.disconnect();
-  }, [enableScroll, isKeywordOpen]);
+  }, [reviewContent]);
 
   return (
     <article
@@ -88,29 +81,24 @@ export const EvaluationReviewCard = ({
 
           {/* 카드 하단 글 + 키워드*/}
           <div className="flex h-full min-h-0 flex-1 flex-col gap-4">
-            {/* 리뷰 글 (남는 높이를 측정하는 래퍼) */}
+            {/* 리뷰 글 (남는 높이 안에서 스크롤) */}
             {reviewContent && (
-              <div
-                ref={contentContainerRef}
-                className={cn(
-                  !enableScroll && 'min-h-0 flex-1 overflow-hidden'
-                )}
-              >
-                <p
-                  style={
-                    !enableScroll
-                      ? {
-                          display: '-webkit-box',
-                          WebkitLineClamp: maxLines,
-                          WebkitBoxOrient: 'vertical',
-                          overflow: 'hidden',
-                        }
-                      : undefined
-                  }
-                  className="text-[.9375rem] leading-[1.7] font-medium whitespace-pre-line text-black"
+              <div className="relative min-h-0 flex-1">
+                <div
+                  ref={scrollRef}
+                  onScroll={updateFade}
+                  className="scrollbar-hide h-full overflow-y-auto"
                 >
-                  {reviewContent}
-                </p>
+                  <p className="text-[.9375rem] leading-[1.7] font-medium whitespace-pre-line text-black">
+                    {reviewContent}
+                  </p>
+                </div>
+                {hasMoreBelow && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-9 bg-linear-to-b from-white/0 to-white"
+                  />
+                )}
               </div>
             )}
 
