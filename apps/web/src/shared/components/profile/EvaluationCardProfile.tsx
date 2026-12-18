@@ -52,7 +52,7 @@ export const EvaluationCardProfile = (props: EvaluationCardProfileProps) => {
           size={48}
           seed={creatorName}
           alt={`${creatorName} 프로필`}
-          className="transition-[filter,scale] delay-120 duration-500 ease-[ease] motion-reduce:transition-none starting:scale-130 starting:blur-[6px]"
+          className="transition-[filter,scale] delay-120 duration-500 ease-[ease] motion-reduce:transition-none starting:blur-[2px]"
         />
       </span>
 
