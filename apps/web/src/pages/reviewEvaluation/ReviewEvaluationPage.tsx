@@ -3,6 +3,7 @@ import { useParams } from 'react-router';
 import {
   KeywordSelectStep,
   ReviewEvaluationBackground,
+  ReviewEvaluationDoneStep,
   ReviewEvaluationHeader,
   useReviewEvaluation,
   ReviewEvaluationStep,
@@ -21,7 +22,23 @@ export const ReviewEvaluationPage = () => {
     isReviewsPending,
     isReviewsError,
     exitReviewEvaluation,
+    votes,
+    doneState,
+    isDone,
+    completeEvaluation,
+    evaluatedReviews,
   } = useReviewEvaluation(productId);
+
+  // 완료 화면은 흰 배경에 헤더가 없어 평가 화면 틀을 쓰지 않는다
+  if (isDone) {
+    return (
+      <ReviewEvaluationDoneStep
+        product={product}
+        evaluatedReviews={evaluatedReviews}
+        onBackToProduct={exitReviewEvaluation}
+      />
+    );
+  }
 
   return (
     <div className="relative flex min-h-full flex-col pt-11">
@@ -29,8 +46,9 @@ export const ReviewEvaluationPage = () => {
         productImgUrl={product?.productImgUrl ?? null}
       />
       <ReviewEvaluationHeader
-        doneState="hidden"
+        doneState={doneState}
         onClose={exitReviewEvaluation}
+        onDone={completeEvaluation}
       />
       {isKeywordStep && (
         <KeywordSelectStep
@@ -46,6 +64,7 @@ export const ReviewEvaluationPage = () => {
           reviews={reviews}
           isReviewsPending={isReviewsPending}
           isReviewsError={isReviewsError}
+          votes={votes}
         />
       )}
     </div>

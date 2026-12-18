@@ -3,11 +3,16 @@ import { useEffect, useState } from 'react';
 import { useFetchProductDetail, useFetchReactionReviews } from '@/shared/hooks';
 import { useSnackbarStore } from '@/shared/stores';
 import { useExitReviewEvaluation } from './useExitReviewEvaluation';
+import { useReviewEvaluationVotes } from './useReviewEvaluationVotes';
+
+import type { ReviewEvaluationDoneState } from '../components/ReviewEvaluationHeader';
 
 /**
  * 리뷰 평가 화면의 데이터와 단계를 모읍니다.
  *
  * - 단계: 고른 칩(chipIds)이 null 이면 키워드 선택, 배열이면 평가 단계입니다. 0개도 평가 단계입니다.
+ *   헤더 '완료'를 누르면 완료 단계(10.2.3)입니다.
+ * - 평가 결과는 완료 화면에서도 쓰여 캐러셀이 아니라 여기서 듭니다.
  * - 평가할 리뷰는 '평가 시작하기'로 칩이 정해진 뒤에 한 번만 받습니다 (useFetchReactionReviews 참고).
  * - 상품 정보를 받지 못하면 제목·배경을 그릴 수 없어 이전 화면으로 돌아갑니다.
  */
@@ -20,6 +25,9 @@ export const useReviewEvaluation = (productId: number) => {
 
   const [chipIds, setChipIds] = useState<number[] | null>(null);
   const isKeywordStep = chipIds === null;
+  const [isDone, setIsDone] = useState(false);
+
+  const votes = useReviewEvaluationVotes();
 
   // TODO: 서버가 지금은 칩 0개 요청에 400(CHIP_REQUIRED)을 준다. 서버가 0개를 허용하면 그대로 동작한다.
   const reviewDeck = useFetchReactionReviews(productId, chipIds ?? [], {
@@ -32,6 +40,16 @@ export const useReviewEvaluation = (productId: number) => {
     exitReviewEvaluation();
   }, [isProductError, showSnackbar, exitReviewEvaluation]);
 
+  const doneState: ReviewEvaluationDoneState = isKeywordStep
+    ? 'hidden'
+    : votes.votedCount > 0
+      ? 'enabled'
+      : 'disabled';
+
+  // 덱 순서 그대로. 완료 화면의 개수·크리에이터 사진에 쓴다
+  const evaluatedReviews =
+    reviewDeck.data?.filter((review) => votes.hasVoted(review.reviewId)) ?? [];
+
   return {
     product,
     isKeywordStep,
@@ -41,5 +59,10 @@ export const useReviewEvaluation = (productId: number) => {
     isReviewsPending: reviewDeck.isPending,
     isReviewsError: reviewDeck.isError,
     exitReviewEvaluation,
+    votes,
+    doneState,
+    isDone,
+    completeEvaluation: () => setIsDone(true),
+    evaluatedReviews,
   };
 };

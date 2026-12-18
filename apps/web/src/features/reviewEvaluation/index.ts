@@ -2,6 +2,7 @@ export { ReviewEvaluationBackground } from './components/ReviewEvaluationBackgro
 export { ReviewEvaluationHeader } from './components/ReviewEvaluationHeader';
 export { ReviewEvaluationStep } from './components/ReviewEvaluationStep';
 export { KeywordSelectStep } from './components/KeywordSelectStep';
+export { ReviewEvaluationDoneStep } from './components/ReviewEvaluationDoneStep';
 export { useReviewEvaluation } from './hooks/useReviewEvaluation';
 export {
   getReviewEvaluationPath,

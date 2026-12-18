@@ -8,6 +8,8 @@ import { useEvaluationDensity } from '../hooks/useEvaluationDensity';
 import { toDensityStyle } from '../utils/evaluationDensity';
 import { ReviewEvaluationCarousel } from './ReviewEvaluationCarousel';
 
+import type { ReviewEvaluationVotes } from '../hooks/useReviewEvaluationVotes';
+
 interface ReviewEvaluationStepProps {
   /** 상단 고정 상품 정보(ReviewProductLink). 상품을 받기 전에는 undefined */
   product:
@@ -17,6 +19,7 @@ interface ReviewEvaluationStepProps {
   reviews: ReactionReviewResponse[] | undefined;
   isReviewsPending: boolean;
   isReviewsError: boolean;
+  votes: ReviewEvaluationVotes;
 }
 
 // 10.1.1·10.1.2·10.1.4 리뷰를 한 장씩 넘기며 평가하는 단계
@@ -27,6 +30,7 @@ export const ReviewEvaluationStep = ({
   reviews,
   isReviewsPending,
   isReviewsError,
+  votes,
 }: ReviewEvaluationStepProps) => {
   const { level, stage } = useEvaluationDensity();
 
@@ -54,7 +58,7 @@ export const ReviewEvaluationStep = ({
       <div className="flex min-h-0 flex-1 flex-col pt-(--eval-product-to-card) pb-(--eval-card-bottom)">
         {/* TODO: 리뷰 로딩·에러(지금은 칩 0개면 400)·빈 상태 화면 */}
         {!isReviewsPending && !isReviewsError && reviews && (
-          <ReviewEvaluationCarousel reviews={reviews} />
+          <ReviewEvaluationCarousel reviews={reviews} votes={votes} />
         )}
       </div>
     </div>

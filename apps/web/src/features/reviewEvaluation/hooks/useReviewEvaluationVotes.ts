@@ -71,5 +71,11 @@ export const useReviewEvaluationVotes = () => {
     });
   };
 
-  return { submitVote, getVoteState, addComment };
+  /** 응답 대기 중인 평가도 포함한다. 실패하면 표에서 빠지므로 그때 함께 줄어든다 */
+  const hasVoted = (reviewId: number) => reviewId in votes;
+  const votedCount = Object.keys(votes).length;
+
+  return { submitVote, getVoteState, addComment, hasVoted, votedCount };
 };
+
+export type ReviewEvaluationVotes = ReturnType<typeof useReviewEvaluationVotes>;

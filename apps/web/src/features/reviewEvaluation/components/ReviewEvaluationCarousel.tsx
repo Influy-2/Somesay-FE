@@ -6,24 +6,28 @@ import { EvaluationReviewCard } from '@/shared/components';
 import { useCarousel } from '@/shared/hooks/useCarousel';
 import cn from '@/utils/cn';
 import { useReviewCommentDrafts } from '../hooks/useReviewCommentDrafts';
-import { useReviewEvaluationVotes } from '../hooks/useReviewEvaluationVotes';
 import { ReviewCommentBar } from './ReviewCommentBar';
 import { ReviewEvaluationCommentSheet } from './ReviewEvaluationCommentSheet';
+
+import type { ReviewEvaluationVotes } from '../hooks/useReviewEvaluationVotes';
 
 interface ReviewEvaluationCarouselProps {
   /** 서버가 준 순서 그대로 보여 준다 */
   reviews: ReactionReviewResponse[];
+  /** 완료 화면(10.2.3)에서도 평가 결과를 써야 해 페이지가 들고 내려 준다 */
+  votes: ReviewEvaluationVotes;
 }
 
 // 10.1.4 리뷰를 좌우로 넘기며 평가하는 캐러셀. 첫 카드에서 왼쪽, 마지막 카드에서 오른쪽으로는 넘어가지 않는다 (loop 없음)
 export const ReviewEvaluationCarousel = ({
   reviews,
+  votes,
 }: ReviewEvaluationCarouselProps) => {
   const { emblaRef, emblaApi, selectedIndex } = useCarousel({
     options: { align: 'center' },
   });
 
-  const { submitVote, getVoteState, addComment } = useReviewEvaluationVotes();
+  const { submitVote, getVoteState, addComment } = votes;
   const { getDraft, changeDraft, submitDraft, isPosting } =
     useReviewCommentDrafts();
 
