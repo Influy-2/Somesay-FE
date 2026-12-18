@@ -50,15 +50,7 @@ export const KeywordSelectStep = ({
     });
 
   const handleStart = () => {
-    const visibleChips = [
-      ...(chips?.positive ?? []),
-      ...(chips?.negative ?? []),
-    ];
-    onStart(
-      visibleChips
-        .filter(({ chipId }) => selectedChipIds.has(chipId))
-        .map(({ chipId }) => chipId)
-    );
+    onStart([...selectedChipIds].sort((a, b) => a - b));
   };
 
   return (

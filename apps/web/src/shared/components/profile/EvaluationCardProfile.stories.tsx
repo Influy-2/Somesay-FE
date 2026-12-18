@@ -43,7 +43,7 @@ export const EvaluatedNoRank: Story = {
   args: { creatorRanking: 31 },
 };
 
-/** 피그마 evaluated=False — 이름·사진을 가리고 칩만 보인다 */
+/** 피그마 evaluated=False — 크리에이터 정보 없이 '익명의 크리에이터'만 보인다 */
 export const NotEvaluated: Story = {
-  args: { evaluated: false },
+  render: () => <EvaluationCardProfile evaluated={false} />,
 };

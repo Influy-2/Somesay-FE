@@ -36,7 +36,7 @@ export const useReviewEvaluation = (productId: number) => {
     product,
     isKeywordStep,
     startEvaluation: setChipIds,
-    /** 평가 단계에서 넘길 리뷰. 4단계에서 평가 덱이 쓴다 */
+    /** 평가 단계에서 넘길 리뷰. 4단계에서 평가 캐러셀이 쓴다 */
     reviews: reviewDeck.data,
     isReviewsPending: reviewDeck.isPending,
     isReviewsError: reviewDeck.isError,

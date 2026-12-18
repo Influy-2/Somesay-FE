@@ -125,7 +125,7 @@
 
 ## chips
 
-같은 이름: AgreementTag, Chip, ChipAgreement
+같은 이름: AgreementTag, Chip, ChipAgreement, KeywordChip
 
 다른 이름: `Chips/KeywordSelect` → `KeywordSelectChip` (사용자 결정)
 
@@ -135,13 +135,12 @@
 
 ### 2. 피그마에만 있음
 
-| 피그마                   | 피그마 사용 화면                                                                                 | 코드                                                                           |
-| ------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `Chips/FollowUpQuestion` | 2. AI 추천 검색                                                                                  | 없음. AI 추천 검색 화면이 코드에 없음                                          |
-| `Chips/InquiryStatus`    | 6. 마이페이지 (1:1 문의), `Comment/내코멘트` 안                                                  | 없음. 1:1 문의 화면이 코드에 없음                                              |
-| `Chips/KeywordChip`      | 2. AI 추천 검색, `Review/SearchResults`·`ReviewCard/EvaluationReviewCard`·`Product/MatchCard` 안 | 없음. 여러 카드에서 쓰여 만들면 공용. 코드 리뷰 카드에는 아직 키워드 칩이 없음 |
-| `Chips/MatchBadge`       | 2. AI 추천 검색 (`Product/MatchCard` 안)                                                         | 없음                                                                           |
-| `Chips/TopPercentChip`   | 옛 프로필 컴포넌트(`Profile/기본형` 등) 안에만. 리디자인 화면에는 없음                           | 없음. 안 쓰는 컴포넌트로 보임                                                  |
+| 피그마                   | 피그마 사용 화면                                                       | 코드                                  |
+| ------------------------ | ---------------------------------------------------------------------- | ------------------------------------- |
+| `Chips/FollowUpQuestion` | 2. AI 추천 검색                                                        | 없음. AI 추천 검색 화면이 코드에 없음 |
+| `Chips/InquiryStatus`    | 6. 마이페이지 (1:1 문의), `Comment/내코멘트` 안                        | 없음. 1:1 문의 화면이 코드에 없음     |
+| `Chips/MatchBadge`       | 2. AI 추천 검색 (`Product/MatchCard` 안)                               | 없음                                  |
+| `Chips/TopPercentChip`   | 옛 프로필 컴포넌트(`Profile/기본형` 등) 안에만. 리디자인 화면에는 없음 | 없음. 안 쓰는 컴포넌트로 보임         |
 
 ### 3. 특이사항
 
@@ -321,7 +320,7 @@
 
 ## product
 
-같은 이름: DefaultProductCard, MyEvaluationHorizontalProductCard, MyEvaluationVerticalProductCard, RadioProductItem, RankingHomeProductCard, RankingListProductCard, RemovableProductItem, ReviewItem, SearchResultsProductCard, SelectedItem, ThumbnailProductCard
+같은 이름: DefaultProductCard, MyEvaluationHorizontalProductCard, MyEvaluationVerticalProductCard, RadioProductItem, RankingHomeProductCard, RankingListProductCard, RemovableProductItem, ReviewItem, ReviewProductLink, SearchResultsProductCard, SelectedItem, ThumbnailProductCard
 
 ### 1. 코드에만 있음
 
@@ -337,7 +336,6 @@
 | ---------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------ |
 | `Product/MatchCard`                | 2. AI 추천 검색             | 없음. AI 추천 검색 화면이 코드에 없음                                                      |
 | `Product/MyEvaluation/VerticalAll` | 6. 마이페이지 ("전체" 항목) | 없음. 지금은 목록 밖 텍스트 버튼 + 페이지 이동. 선택형 항목인지 기획 확인 후 (사용자 결정) |
-| `Product/ReviewProductLink`        | 10. 상세페이지 내 리뷰 평가 | 없음. 리뷰 평가 페이지(아직 스텁)를 만들 때 (사용자 결정)                                  |
 
 ### 3. 특이사항
 
@@ -395,15 +393,15 @@
 
 ### 3. 특이사항
 
-| 대상                           | 내용                                                                                                                                                                                            |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ProfileImage`                 | 이미지 로드 실패 시 placeholder. `seed`(id, 없으면 닉네임)로 Placeholder1~3 중 하나를 고정해서 고름. 유지 (사용자 결정). 피그마 Placeholder의 26px은 넣지 않음                                  |
-| `EvaluatedCreatorItemVertical` | 선택 시 검정 테두리(1.8px), 비선택 시 opacity 50%. 보류                                                                                                                                         |
-| `CreatorRankingProfile`        | 홈에서 내 나이·피부 타입과 같은 칩 강조. 피그마 랭킹 화면에는 없음. 유지. 순위 칸 폭 23px → `w-6`(추정)                                                                                         |
-| `DefaultProfile`               | 신뢰도 점수가 없으면 점수 문구 숨김, 순위는 10위 이내만. 유지                                                                                                                                   |
-| `CreatorRankedProfile`         | 순위가 null이거나 30위 밖이면 숫자 숨김. 유지                                                                                                                                                   |
-| `EvaluationCardProfile`        | 30위 밖이면 "신뢰도 N위" 숨김. 유지. 평가 전 사진 덮개가 불투명 검정 원이라 사진을 받지 않고 원만 그림. 피그마가 앞 칩 2개 배경을 `bg/brand-subtle`로 덮어쓰지만 규칙이 불분명해 기본 칩 (추정) |
-| `CreatorHomeProfile`           | 찜을 누르면 숫자를 바로 ±1 (낙관적 갱신). 유지                                                                                                                                                  |
+| 대상                           | 내용                                                                                                                                                                                                                                                                                                                              |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ProfileImage`                 | 이미지 로드 실패 시 placeholder. `seed`(id, 없으면 닉네임)로 Placeholder1~3 중 하나를 고정해서 고름. 유지 (사용자 결정). 피그마 Placeholder의 26px은 넣지 않음                                                                                                                                                                    |
+| `EvaluatedCreatorItemVertical` | 선택 시 검정 테두리(1.8px), 비선택 시 opacity 50%. 보류                                                                                                                                                                                                                                                                           |
+| `CreatorRankingProfile`        | 홈에서 내 나이·피부 타입과 같은 칩 강조. 피그마 랭킹 화면에는 없음. 유지. 순위 칸 폭 23px → `w-6`(추정)                                                                                                                                                                                                                           |
+| `DefaultProfile`               | 신뢰도 점수가 없으면 점수 문구 숨김, 순위는 10위 이내만. 유지                                                                                                                                                                                                                                                                     |
+| `CreatorRankedProfile`         | 순위가 null이거나 30위 밖이면 숫자 숨김. 유지                                                                                                                                                                                                                                                                                     |
+| `EvaluationCardProfile`        | 평가 전(`evaluated=false`)은 크리에이터 정보를 받지 않고 '익명의 크리에이터'만 (12/15 연령·피부 칩 삭제). 평가 후는 아직 옛 모양. 30위 밖이면 "신뢰도 N위" 숨김. 유지. 평가 전 사진 덮개가 불투명 검정 원이라 사진을 받지 않고 원만 그림. 피그마가 앞 칩 2개 배경을 `bg/brand-subtle`로 덮어쓰지만 규칙이 불분명해 기본 칩 (추정) |
+| `CreatorHomeProfile`           | 찜을 누르면 숫자를 바로 ±1 (낙관적 갱신). 유지                                                                                                                                                                                                                                                                                    |
 
 ## progressBar
 
@@ -483,9 +481,9 @@
 
 ### 3. 특이사항
 
-| 대상                   | 내용                                                      |
-| ---------------------- | --------------------------------------------------------- |
-| `EvaluationReviewCard` | 화면 사용처 0 (스토리만). 리뷰 평가 페이지를 만들 때 연결 |
+| 대상                   | 내용                                                                                                                                                                                                                                                                                                                    |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EvaluationReviewCard` | 리뷰 평가 덱에서 사용. 지금은 평가 전 모양만 (평가 후는 10.1.2 작업). 높이는 피그마 고정값 대신 화면 높이를 채우고 긴 본문·키워드는 카드 안에서 스크롤 (사용자 결정). 본문 15px·줄간격 1.7과 그림자 `0 0 70px 5%`는 토큰에 없어 피그마 값 그대로 (사용자 결정). 피그마 예시의 굵은 글씨 강조는 API가 평문이라 넣지 않음 |
 
 ## search
 

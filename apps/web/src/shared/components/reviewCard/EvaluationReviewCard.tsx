@@ -1,102 +1,174 @@
-// Review card/평가전 평가후
+// 컴포넌트 ReviewCard/EvaluationReviewCard — 리뷰 평가 화면의 카드
+import { useId, useState, useEffect, useRef } from 'react';
+import cn from '@/utils/cn';
+import type { ReactionReviewResponse } from '@somesay/shared';
 
-import {
-  EvaluationCardProfile,
-  type EvaluationCardCreator,
-} from '../profile/EvaluationCardProfile';
-import { StarRating } from '../rating/StarRating';
+import { KeywordToggleButton } from '../buttons/KeywordToggleButton';
 import { ReviewVoteButton } from '../buttons/ReviewVoteButton';
-import { RateBar } from '../ratebar/RateBar';
 import type { ReviewVoteType } from '../buttons/ReviewVoteButton';
-import { formatCount } from '@somesay/shared';
+import { KeywordChip } from '../chips/KeywordChip';
+import { EvaluationCardProfile } from '../profile/EvaluationCardProfile';
+import { StarScore } from '../rating/StarScore';
 
-type EvaluationReviewCardProps = {
-  creator: EvaluationCardCreator;
-  rating: number;
-  content: string;
-  evaluated: boolean;
-  selectedVote: ReviewVoteType | null;
-  agreePercentage: number;
-  participantCount: number;
-  onClickVote: (type: ReviewVoteType) => void;
+const LINE_HEIGHT_PX = 15 * 1.7; // text-[.9375rem] (15px) * leading-[1.7] = 25.5px
+// TODO: 10.1.2 평가 후 모양(크리에이터 공개, 공감 비율, 코멘트 수)은 다음 작업에서 더한다
+type EvaluationReviewCardProps = Pick<
+  ReactionReviewResponse,
+  | 'reviewContent'
+  | 'reviewChips'
+  | 'reviewRating'
+  | 'creatorId'
+  | 'creatorName'
+  | 'creatorProfileImgUrl'
+  | 'creatorAge'
+  | 'creatorSkinTypes'
+> & {
+  onVote: (type: ReviewVoteType) => void;
+  isVoted: boolean;
+  showRating: boolean;
+  enableScroll: boolean;
 };
 
 export const EvaluationReviewCard = ({
-  creator,
-  rating,
-  content,
-  evaluated,
-  selectedVote,
-  agreePercentage,
-  participantCount,
-  onClickVote,
+  reviewContent,
+  reviewChips,
+  reviewRating,
+  onVote,
+  isVoted,
+  showRating,
+  enableScroll,
+  ...creatorProps
 }: EvaluationReviewCardProps) => {
-  const disagreePercentage = 100 - agreePercentage;
+  const keywordsId = useId();
+  const [isKeywordOpen, setIsKeywordOpen] = useState(false);
+  const hasKeywords =
+    reviewChips.positive.length > 0 || reviewChips.negative.length > 0;
+  const [maxLines, setMaxLines] = useState<number>(9);
+
+  const contentContainerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (enableScroll || !contentContainerRef.current) return;
+    const el = contentContainerRef.current;
+    const updateLines = () => {
+      // 텍스트 래퍼가 차지할 수 있는 실제 높이 / 한 줄 높이
+      const availableHeight = el.clientHeight;
+      const calculated = Math.max(
+        1,
+        Math.floor(availableHeight / LINE_HEIGHT_PX)
+      );
+      setMaxLines(calculated);
+    };
+
+    const observer = new ResizeObserver(updateLines);
+    observer.observe(el);
+    updateLines();
+
+    return () => observer.disconnect();
+  }, [enableScroll, isKeywordOpen]);
 
   return (
     <article
-      className="border-grey03 flex w-full flex-col gap-7 border bg-white p-5"
       aria-label="리뷰 평가 카드"
+      className="border-grey02 flex h-full max-h-144.25 flex-col gap-5 rounded-2xl border bg-white p-6 shadow-[0_0_4.375rem_rgb(0_0_0/0.05)]"
     >
-      {/* 상단: 프로필 + 리뷰 + (평가 후) 비율 바 */}
-      <div className="flex w-full flex-col gap-7">
-        {/* 프로필 + 별점 + 리뷰 텍스트 */}
-        <div className="flex w-full flex-col gap-4">
-          <EvaluationCardProfile {...creator} evaluated={evaluated} />
-          <div className="flex flex-col gap-1">
-            <div className="flex items-center gap-[2.5px]" aria-hidden="true">
-              <StarRating rating={rating} />
-              <span className="body2-sb text-[#1F2129]">{rating}</span>
-            </div>
-            <p
-              className="body2-m text-[#1F2129]"
-              aria-label={`별점 ${rating}점. ${content}`}
-            >
-              {content}
-            </p>
+      <div className="flex min-h-0 flex-1 flex-col gap-6">
+        {/* 상단 크리에이터 프로필 */}
+        {isVoted ? (
+          // 투표 후
+          // TODO: 링크와 구독자수 임시
+          <EvaluationCardProfile
+            evaluated={true}
+            {...creatorProps}
+            creatorYoutubeLink={''}
+            creatorSubscriberNum={30000}
+          />
+        ) : (
+          // 투표 전 마스킹 상태
+          <EvaluationCardProfile evaluated={false} />
+        )}
+
+        <div className="flex min-h-0 flex-1 flex-col gap-1.5">
+          {showRating && reviewRating !== null && (
+            <StarScore rating={reviewRating} />
+          )}
+
+          {/* 카드 하단 글 + 키워드*/}
+          <div className="flex h-full min-h-0 flex-1 flex-col gap-4">
+            {/* 리뷰 글 (남는 높이를 측정하는 래퍼) */}
+            {reviewContent && (
+              <div
+                ref={contentContainerRef}
+                className={cn(
+                  !enableScroll && 'min-h-0 flex-1 overflow-hidden'
+                )}
+              >
+                <p
+                  style={
+                    !enableScroll
+                      ? {
+                          display: '-webkit-box',
+                          WebkitLineClamp: maxLines,
+                          WebkitBoxOrient: 'vertical',
+                          overflow: 'hidden',
+                        }
+                      : undefined
+                  }
+                  className="text-[.9375rem] leading-[1.7] font-medium whitespace-pre-line text-black"
+                >
+                  {reviewContent}
+                </p>
+              </div>
+            )}
+
+            {/* 키워드 칩 + 토글 버튼 */}
+            {hasKeywords && (
+              <div className="flex shrink-0 flex-col gap-4">
+                {/* 키워드 칩 나열 */}
+                {isKeywordOpen && (
+                  <div id={keywordsId} className="flex flex-col gap-2">
+                    {reviewChips.positive.length > 0 && (
+                      <ul
+                        aria-label="좋았던 점"
+                        className="flex flex-wrap gap-1.5"
+                      >
+                        {reviewChips.positive.map(({ chipId, chipName }) => (
+                          <li key={chipId}>
+                            <KeywordChip label={chipName} type="good" />
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {reviewChips.negative.length > 0 && (
+                      <ul
+                        aria-label="아쉬운 점"
+                        className="flex flex-wrap gap-1.5"
+                      >
+                        {reviewChips.negative.map(({ chipId, chipName }) => (
+                          <li key={chipId}>
+                            <KeywordChip label={chipName} type="bad" />
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
+
+                {/* 토글 버튼 */}
+                <KeywordToggleButton
+                  isOpen={isKeywordOpen}
+                  onClick={() => setIsKeywordOpen((prev) => !prev)}
+                  controlsId={keywordsId}
+                />
+              </div>
+            )}
           </div>
         </div>
-
-        {/* 평가 후: 공감 비율 텍스트 + 바 */}
-        {evaluated && selectedVote && (
-          <div className="flex w-full flex-col gap-1.5">
-            <div className="body2-m flex w-full items-center justify-between">
-              <p>
-                <span className="body2-sb">
-                  {selectedVote === 'agree'
-                    ? `${agreePercentage}%`
-                    : `${disagreePercentage}%`}
-                </span>
-                {selectedVote === 'agree'
-                  ? '의 사용자가 공감했어요'
-                  : '의 사용자가 반대했어요'}
-              </p>
-              <span className="text-grey06">
-                {formatCount(participantCount)}명 참여
-              </span>
-            </div>
-            <RateBar
-              percentage={
-                selectedVote === 'agree' ? agreePercentage : disagreePercentage
-              }
-              reversed={selectedVote === 'disagree'}
-            />
-          </div>
-        )}
       </div>
 
-      {/* 하단: 공감 / 반대 버튼 */}
-      <div className="flex w-full gap-2">
-        <ReviewVoteButton
-          type="agree"
-          onClick={onClickVote}
-          disabled={selectedVote !== null}
-        />
-        <ReviewVoteButton
-          type="disagree"
-          onClick={onClickVote}
-          disabled={selectedVote !== null}
-        />
+      {/* 하단 투표 버튼 */}
+      <div className="flex justify-end gap-3">
+        <ReviewVoteButton type="agree" onClick={onVote} />
+        <ReviewVoteButton type="disagree" onClick={onVote} />
       </div>
     </article>
   );

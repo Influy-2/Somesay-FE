@@ -20,6 +20,7 @@ export {
   KeywordSelectChip,
   type KeywordSelectChipType,
 } from './chips/KeywordSelectChip';
+export { KeywordChip, type KeywordChipType } from './chips/KeywordChip';
 
 /* box */
 export { AgreeRatioBox } from './box/AgreeRatioBox';
@@ -125,6 +126,7 @@ export { SelectedItem } from './product/SelectedItem';
 export { RecommendedProductCard } from './product/RecommendedProductCard';
 export { MyEvaluationVerticalProductCard } from './product/MyEvaluationVerticalProductCard';
 export { MyEvaluationHorizontalProductCard } from './product/MyEvaluationHorizontalProductCard';
+export { ReviewProductLink } from './product/ReviewProductLink';
 
 /* bottom sheet */
 export { BottomSheet } from './bottomSheet/BottomSheet';
