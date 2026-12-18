@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EvaluationReviewCard } from './EvaluationReviewCard';
+
+import type { ReviewVoteType } from '../buttons/ReviewVoteButton';
 
 const shortContent =
   '패드가 얇고 에센스가 흥건해서 얼굴에 올리면 시원하게 진정되는 느낌이에요. 향도 은은하고 남은 에센스는 닦토처럼 써도 부담 없어요.';
@@ -46,7 +49,17 @@ const meta: Meta<typeof EvaluationReviewCard> = {
         },
       ],
     },
+    creatorId: 1,
+    creatorName: '디렉터파이',
+    creatorProfileImgUrl: null,
+    creatorAge: 'TWENTIES',
+    creatorSkinTypes: [],
+    showRating: true,
+    vote: null,
+    agreeRatio: null,
+    commentCount: null,
     onVote: () => {},
+    onCommentClick: () => {},
   },
 };
 
@@ -64,4 +77,50 @@ export const NoRating: Story = { args: { reviewRating: null } };
 
 export const NoKeywords: Story = {
   args: { reviewChips: { positive: [], negative: [] } },
+};
+
+/** 피그마 state=After. 공감한 버튼이 비율을 보여 주고 코멘트 버튼이 붙는다 */
+export const AfterAgree: Story = {
+  args: { vote: 'agree', agreeRatio: 80, commentCount: 110 },
+};
+
+export const AfterDisagree: Story = {
+  args: { vote: 'disagree', agreeRatio: 80, commentCount: 110 },
+};
+
+/** 눌러서 전환 모션을 본다. 응답(비율·코멘트 수)은 0.6초 뒤에 온다고 가정한다 */
+export const Interactive: Story = {
+  render: function Render(args) {
+    const [vote, setVote] = useState<ReviewVoteType | null>(null);
+    const [isResponded, setIsResponded] = useState(false);
+
+    const handleVote = (type: ReviewVoteType) => {
+      setVote(type);
+      setTimeout(() => setIsResponded(true), 600);
+    };
+
+    return (
+      <div className="flex h-full flex-col gap-3">
+        <div className="min-h-0 flex-1">
+          <EvaluationReviewCard
+            {...args}
+            vote={vote}
+            agreeRatio={isResponded ? 80 : null}
+            commentCount={isResponded ? 110 : null}
+            onVote={handleVote}
+          />
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setVote(null);
+            setIsResponded(false);
+          }}
+          className="body2-m self-center text-white underline"
+        >
+          다시 보기
+        </button>
+      </div>
+    );
+  },
 };

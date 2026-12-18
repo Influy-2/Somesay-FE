@@ -3,6 +3,7 @@ import type { ReactionReviewResponse } from '@somesay/shared';
 import { EvaluationReviewCard } from '@/shared/components';
 import { useCarousel } from '@/shared/hooks/useCarousel';
 import cn from '@/utils/cn';
+import { useReviewEvaluationVotes } from '../hooks/useReviewEvaluationVotes';
 
 interface ReviewEvaluationCarouselProps {
   /** 서버가 준 순서 그대로 보여 준다 */
@@ -16,6 +17,8 @@ export const ReviewEvaluationCarousel = ({
   const { emblaRef, emblaApi, selectedIndex } = useCarousel({
     options: { align: 'center' },
   });
+
+  const { submitVote, getVoteState } = useReviewEvaluationVotes();
 
   const isFirst = selectedIndex === 0;
   const isLast = selectedIndex === reviews.length - 1;
@@ -75,9 +78,10 @@ export const ReviewEvaluationCarousel = ({
                   reviewContent={review.reviewContent}
                   reviewRating={review.reviewRating}
                   reviewChips={review.reviewChips}
-                  // TODO: 다음 작업에서 공감·반대 요청과 평가 후 화면(10.1.2)을 붙인다
-                  onVote={() => {}}
-                  isVoted={false}
+                  {...getVoteState(review.reviewId)}
+                  onVote={(vote) => submitVote(review.reviewId, vote)}
+                  // TODO: 코멘트 바텀시트를 만들면 연다
+                  onCommentClick={() => {}}
                   showRating={true}
                 />
               </li>

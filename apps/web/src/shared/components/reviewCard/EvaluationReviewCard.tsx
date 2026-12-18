@@ -3,13 +3,12 @@ import { useId, useState, useEffect, useRef } from 'react';
 import type { ReactionReviewResponse } from '@somesay/shared';
 
 import { KeywordToggleButton } from '../buttons/KeywordToggleButton';
-import { ReviewVoteButton } from '../buttons/ReviewVoteButton';
 import type { ReviewVoteType } from '../buttons/ReviewVoteButton';
 import { KeywordChip } from '../chips/KeywordChip';
 import { EvaluationCardProfile } from '../profile/EvaluationCardProfile';
 import { StarScore } from '../rating/StarScore';
+import { EvaluationVoteActions } from './EvaluationVoteActions';
 
-// TODO: 10.1.2 평가 후 모양(크리에이터 공개, 공감 비율, 코멘트 수)은 다음 작업에서 더한다
 type EvaluationReviewCardProps = Pick<
   ReactionReviewResponse,
   | 'reviewContent'
@@ -22,7 +21,13 @@ type EvaluationReviewCardProps = Pick<
   | 'creatorSkinTypes'
 > & {
   onVote: (type: ReviewVoteType) => void;
-  isVoted: boolean;
+  /** 내가 누른 평가. 평가 전이면 null */
+  vote: ReviewVoteType | null;
+  /** 공감 비율(%). 평가 응답을 받기 전에는 null */
+  agreeRatio: number | null;
+  /** 코멘트 수. 평가 응답을 받기 전에는 null */
+  commentCount: number | null;
+  onCommentClick: () => void;
   showRating: boolean;
 };
 
@@ -31,7 +36,10 @@ export const EvaluationReviewCard = ({
   reviewChips,
   reviewRating,
   onVote,
-  isVoted,
+  vote,
+  agreeRatio,
+  commentCount,
+  onCommentClick,
   showRating,
   ...creatorProps
 }: EvaluationReviewCardProps) => {
@@ -66,7 +74,8 @@ export const EvaluationReviewCard = ({
     >
       <div className="flex min-h-0 flex-1 flex-col gap-6">
         {/* 상단 크리에이터 프로필 */}
-        {isVoted ? (
+        {/* 버튼 모션과 같이 응답을 받은 뒤에 공개한다 (실패하면 다시 가려야 해서) */}
+        {vote !== null && commentCount !== null ? (
           // 투표 후
           <EvaluationCardProfile evaluated={true} {...creatorProps} />
         ) : (
@@ -148,10 +157,13 @@ export const EvaluationReviewCard = ({
       </div>
 
       {/* 하단 투표 버튼 */}
-      <div className="flex justify-end gap-3">
-        <ReviewVoteButton type="agree" onClick={onVote} />
-        <ReviewVoteButton type="disagree" onClick={onVote} />
-      </div>
+      <EvaluationVoteActions
+        vote={vote}
+        agreeRatio={agreeRatio}
+        commentCount={commentCount}
+        onVote={onVote}
+        onCommentClick={onCommentClick}
+      />
     </article>
   );
 };
