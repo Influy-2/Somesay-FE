@@ -28,7 +28,7 @@ export const ReviewEvaluationCarousel = ({
   });
 
   const { submitVote, getVoteState, addComment } = votes;
-  const { getDraft, changeDraft, submitDraft, isPosting } =
+  const { getDraft, changeDraft, submitDraft, isPosting, hasPosted } =
     useReviewCommentDrafts();
 
   // 닫히는 동안에도 제목의 코멘트 수가 0 으로 바뀌지 않게, 연 리뷰는 닫아도 남겨 둔다
@@ -57,10 +57,11 @@ export const ReviewEvaluationCarousel = ({
   const isLast = selectedIndex === reviews.length - 1;
 
   const selectedReview = reviews[selectedIndex];
-  // 공감·반대 응답을 받아 크리에이터가 공개된 카드에만 코멘트를 쓸 수 있다
+  // 공감·반대 응답을 받아 크리에이터가 공개된 카드에만, 리뷰마다 1개까지 코멘트를 쓸 수 있다
   const canComment =
     selectedReview !== undefined &&
-    getVoteState(selectedReview.reviewId).commentCount !== null;
+    getVoteState(selectedReview.reviewId).commentCount !== null &&
+    !hasPosted(selectedReview.reviewId);
 
   // 게시 응답을 기다리는 사이 카드를 넘겼을 수 있어, 누른 카드 기준으로 다음 카드를 정한다. 마지막 카드면 머문다
   const goNextFrom = (index: number) => {

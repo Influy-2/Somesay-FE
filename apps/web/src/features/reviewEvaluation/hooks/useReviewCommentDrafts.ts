@@ -18,11 +18,15 @@ const EMPTY_DRAFT: ReviewCommentDraft = { value: '', error: null };
  * - 카드를 넘겨도 쓰던 글·에러가 카드별로 남습니다.
  * - 검사는 전송할 때만 합니다. 걸리면 에러를 남기고 커서를 옮길 위치를 돌려줍니다.
  * - 게시에 성공하면 그 카드의 글을 비우고, 실패하면 글을 남긴 채 알립니다.
+ * - 리뷰 하나에 코멘트는 1개만 쓸 수 있어(서버 409), 게시한 리뷰를 기억해 입력창을 숨기게 합니다.
  */
 export const useReviewCommentDrafts = () => {
   const showSnackbar = useSnackbarStore((state) => state.showSnackbar);
   const { mutateAsync, isPending, variables } = usePostReviewComment();
   const [drafts, setDrafts] = useState<Record<number, ReviewCommentDraft>>({});
+  const [postedReviewIds, setPostedReviewIds] = useState<Record<number, true>>(
+    {}
+  );
 
   const getDraft = (reviewId: number) => drafts[reviewId] ?? EMPTY_DRAFT;
 
@@ -57,6 +61,7 @@ export const useReviewCommentDrafts = () => {
           delete next[reviewId];
           return next;
         });
+        setPostedReviewIds((prev) => ({ ...prev, [reviewId]: true }));
         onPosted();
       })
       .catch(() => {
@@ -69,5 +74,8 @@ export const useReviewCommentDrafts = () => {
   const isPosting = (reviewId: number) =>
     isPending && variables?.reviewId === reviewId;
 
-  return { getDraft, changeDraft, submitDraft, isPosting };
+  /** 이 카드에 코멘트를 남겼는지. 남겼으면 더 쓸 수 없다 */
+  const hasPosted = (reviewId: number) => reviewId in postedReviewIds;
+
+  return { getDraft, changeDraft, submitDraft, isPosting, hasPosted };
 };
