@@ -37,27 +37,39 @@ export const EvaluationCardProfile = (props: EvaluationCardProfileProps) => {
     .join(', ');
 
   return (
-    // 평가 전 분기와 다른 요소라 새로 마운트되므로, 진입 시점(@starting-style)부터 페이드인한다
+    // 평가 전 분기와 다른 요소라 새로 마운트되므로, 진입 시점(@starting-style)을 평가 전 모양에 맞춰 두고 거기서부터 전환한다
+    // 공감·반대 버튼이 먼저 움직이도록 120ms 늦게 시작한다
     <div
-      className="flex w-full items-center gap-3 transition-opacity duration-500 ease-[ease] starting:opacity-0"
+      className="flex w-full items-center gap-3 transition-opacity delay-120 duration-500 ease-[ease] motion-reduce:transition-none starting:opacity-80"
       aria-label={[`크리에이터: ${creatorName}`, ageLabel, skinTypeLabel]
         .filter(Boolean)
         .join(', ')}
     >
-      <ProfileImage
-        src={creatorProfileImgUrl}
-        size={48}
-        seed={creatorName}
-        alt={`${creatorName} 프로필`}
-      />
+      {/* 흐리고 크게 보이던 사진이 또렷해지며 제자리로 줄어든다. 흐린 가장자리가 원 밖으로 번지지 않게 바깥에서 자른다 */}
+      <span className="size-12 shrink-0 overflow-hidden rounded-full">
+        <ProfileImage
+          src={creatorProfileImgUrl}
+          size={48}
+          seed={creatorName}
+          alt={`${creatorName} 프로필`}
+          className="transition-[filter,scale] delay-120 duration-500 ease-[ease] motion-reduce:transition-none starting:scale-130 starting:blur-[6px]"
+        />
+      </span>
 
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <span className="body1-sb truncate text-black" aria-hidden="true">
+        {/* 익명 이름 자리에서 살짝 올라오며 나타나고, 글자색은 평가 전 회색에서 검정으로 바뀐다 */}
+        <span
+          className="body1-sb starting:text-grey05 truncate text-black transition-[opacity,translate,color] delay-120 duration-320 ease-[ease] motion-reduce:transition-none starting:translate-y-0.5 starting:opacity-0"
+          aria-hidden="true"
+        >
           {creatorName}
         </span>
 
         {/* 칩 */}
-        <div className="flex items-center gap-1" aria-hidden="true">
+        <div
+          className="flex items-center gap-1 transition-[opacity,translate] delay-120 duration-320 ease-[ease] motion-reduce:transition-none starting:translate-y-0.5 starting:opacity-0"
+          aria-hidden="true"
+        >
           <Chip label={ageLabel} />
           {creatorSkinTypes.map(({ skinTypeId, skinTypeName }) => (
             <Chip key={skinTypeId} label={skinTypeName} />

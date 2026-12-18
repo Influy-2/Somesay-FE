@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+
 import type { ReactionReviewResponse } from '@somesay/shared';
 
 import { EvaluationReviewCard } from '@/shared/components';
@@ -19,6 +21,16 @@ export const ReviewEvaluationCarousel = ({
   });
 
   const { submitVote, getVoteState } = useReviewEvaluationVotes();
+
+  // 평가 전 카드는 크리에이터를 가려 프로필 사진을 그리지 않아서, 공개되는 순간에야 사진을 받기 시작해 늦게 뜬다.
+  // 받은 리뷰의 사진을 미리 받아 두어 공개 전환과 함께 바로 보이게 한다
+  useEffect(() => {
+    reviews.forEach(({ creatorProfileImgUrl }) => {
+      if (!creatorProfileImgUrl) return;
+      const image = new Image();
+      image.src = creatorProfileImgUrl;
+    });
+  }, [reviews]);
 
   const isFirst = selectedIndex === 0;
   const isLast = selectedIndex === reviews.length - 1;
