@@ -54,7 +54,11 @@ export const ReviewCommentBar = ({
       aria-label="코멘트 작성"
       // 키보드 높이는 기기·순간마다 달라 런타임 값으로 둔다
       style={{ bottom: keyboardInset }}
-      onFocus={() => setIsFocused(true)}
+      onFocus={(e) => {
+        // 입력창만 작성 중으로 본다. 크롬은 누른 버튼에도 포커스를 줘서, "다음"을 누르는 순간
+        // 바가 작성 중 모양으로 바뀌면 손을 뗄 때 그 자리에 다른 버튼이 와 클릭이 사라진다
+        if (e.target === inputRef.current) setIsFocused(true);
+      }}
       onBlur={(e) => {
         // 바 안에서 포커스가 옮겨 갈 때(입력 → 전송)는 작성 중을 유지한다
         if (!e.currentTarget.contains(e.relatedTarget)) setIsFocused(false);
