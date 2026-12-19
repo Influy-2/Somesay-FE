@@ -8,6 +8,7 @@ import { KeywordChip } from '../chips/KeywordChip';
 import { EvaluationCardProfile } from '../profile/EvaluationCardProfile';
 import { StarScore } from '../rating/StarScore';
 import { EvaluationVoteActions } from './EvaluationVoteActions';
+import { useMySkinProfile } from '@/shared/hooks';
 
 type EvaluationReviewCardProps = Pick<
   ReactionReviewResponse,
@@ -55,6 +56,7 @@ export const EvaluationReviewCard = ({
     if (!el) return;
     setHasMoreBelow(el.scrollHeight - el.clientHeight - el.scrollTop > 1);
   };
+  const { isMyAge, isMySkinTypeId } = useMySkinProfile();
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -78,7 +80,12 @@ export const EvaluationReviewCard = ({
         {/* 버튼 모션과 같이 응답을 받은 뒤에 공개한다 (실패하면 다시 가려야 해서) */}
         {vote !== null && commentCount !== null ? (
           // 투표 후
-          <EvaluationCardProfile evaluated={true} {...creatorProps} />
+          <EvaluationCardProfile
+            evaluated={true}
+            {...creatorProps}
+            isMyAge={isMyAge}
+            isMySkinTypeId={isMySkinTypeId}
+          />
         ) : (
           // 투표 전 마스킹 상태
           <EvaluationCardProfile evaluated={false} />

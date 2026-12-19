@@ -1,6 +1,6 @@
 // 컴포넌트 Profile/EvaluationCardProfile (evaluated=True · False) — 리뷰 평가 카드의 크리에이터
 import { getAgeLabel } from '@somesay/shared';
-import type { CreatorRankingResponse } from '@somesay/shared';
+import type { CreatorRankingResponse, AgeType } from '@somesay/shared';
 import { Chip } from '../chips/Chip';
 import { ProfileImage } from './ProfileImage';
 
@@ -8,7 +8,10 @@ import { ProfileImage } from './ProfileImage';
 export type EvaluationCardCreator = Pick<
   CreatorRankingResponse,
   'creatorName' | 'creatorProfileImgUrl' | 'creatorAge' | 'creatorSkinTypes'
->;
+> & {
+  isMyAge?: (age?: AgeType | null) => boolean;
+  isMySkinTypeId?: (id: number) => boolean;
+};
 
 // 평가 전에는 누구인지 새지 않도록 크리에이터 정보를 아예 받지 않는다
 type EvaluationCardProfileProps =
@@ -29,8 +32,14 @@ export const EvaluationCardProfile = (props: EvaluationCardProfileProps) => {
     );
   }
 
-  const { creatorName, creatorProfileImgUrl, creatorAge, creatorSkinTypes } =
-    props;
+  const {
+    creatorName,
+    creatorProfileImgUrl,
+    creatorAge,
+    creatorSkinTypes,
+    isMyAge = () => false,
+    isMySkinTypeId = () => false,
+  } = props;
   const ageLabel = getAgeLabel(creatorAge);
   const skinTypeLabel = creatorSkinTypes
     .map(({ skinTypeName }) => skinTypeName)
@@ -70,9 +79,13 @@ export const EvaluationCardProfile = (props: EvaluationCardProfileProps) => {
           className="flex items-center gap-1 transition-[opacity,translate] delay-120 duration-320 ease-[ease] motion-reduce:transition-none starting:translate-y-0.5 starting:opacity-0"
           aria-hidden="true"
         >
-          <Chip label={ageLabel} />
+          <Chip label={ageLabel} highlighted={isMyAge(creatorAge)} />
           {creatorSkinTypes.map(({ skinTypeId, skinTypeName }) => (
-            <Chip key={skinTypeId} label={skinTypeName} />
+            <Chip
+              key={skinTypeId}
+              label={skinTypeName}
+              highlighted={isMySkinTypeId(skinTypeId)}
+            />
           ))}
         </div>
       </div>
