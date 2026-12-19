@@ -43,14 +43,17 @@ export const ReviewEvaluationCarousel = ({
   // 닫히는 동안에도 제목의 코멘트 수가 0 으로 바뀌지 않게, 연 리뷰는 닫아도 남겨 둔다
   const [sheetReviewId, setSheetReviewId] = useState<number | null>(null);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
-  const openCommentSheet = (reviewId: number) => {
-    // 시트는 닫혀도 마운트돼 있어 같은 리뷰를 다시 열면 목록을 다시 받지 않는다.
-    // 닫힌 사이 쓴 코멘트가 보이도록 열 때 그 리뷰 목록만 낡은 것으로 표시해 다시 받게 한다
+  // 시트는 닫혀도 마운트돼 있어 같은 리뷰를 다시 열면 목록을 다시 받지 않는다.
+  // 새로 쓴 코멘트가 보이도록 그 리뷰 목록만 낡은 것으로 표시해 다시 받게 한다
+  const refetchComments = (reviewId: number) => {
     void queryClient.invalidateQueries({
       queryKey: apiKey('/api/v1/reviews/{reviewId}/comments', {
         path: { reviewId },
       }),
     });
+  };
+  const openCommentSheet = (reviewId: number) => {
+    refetchComments(reviewId);
     setSheetReviewId(reviewId);
     setIsSheetOpen(true);
   };
@@ -179,6 +182,24 @@ export const ReviewEvaluationCarousel = ({
         onCommentDeleted={(reviewId) => {
           removeComment(reviewId);
           clearPosted(reviewId);
+        }}
+        newComment={{
+          ...(sheetReviewId === null
+            ? { value: '', error: null }
+            : getDraft(sheetReviewId)),
+          hasPosted: sheetReviewId !== null && hasPosted(sheetReviewId),
+          onChange: (value) => {
+            if (sheetReviewId !== null) changeDraft(sheetReviewId, value);
+          },
+          onSubmit: () => {
+            if (sheetReviewId === null) return null;
+            const reviewId = sheetReviewId;
+            return submitDraft(reviewId, () => {
+              addComment(reviewId);
+              // 시트에서 쓴 코멘트가 바로 목록 맨 위(내댓글)에 오도록 다시 받는다
+              refetchComments(reviewId);
+            });
+          },
         }}
       />
     </section>

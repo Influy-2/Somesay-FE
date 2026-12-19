@@ -31,6 +31,18 @@ interface ReviewEvaluationCommentSheetProps {
   commentCount: number;
   /** 내 코멘트를 지운 뒤 — 카드 코멘트 수와 입력 바를 되돌린다 */
   onCommentDeleted: (reviewId: number) => void;
+  /** 새 코멘트 작성. 카드 아래 입력 바와 같은 글을 쓴다 */
+  newComment: NewCommentDraft;
+}
+
+interface NewCommentDraft {
+  value: string;
+  error: string | null;
+  /** 이 리뷰에 이미 코멘트를 남겼는지 (리뷰마다 1개, 서버 409) */
+  hasPosted: boolean;
+  onChange: (value: string) => void;
+  /** 검사에 걸리면 커서를 옮길 위치를 돌려준다 */
+  onSubmit: () => number | null;
 }
 
 interface EditDraft {
@@ -47,6 +59,7 @@ export const ReviewEvaluationCommentSheet = ({
   onClose,
   commentCount,
   onCommentDeleted,
+  newComment,
 }: ReviewEvaluationCommentSheetProps) => {
   const showSnackbar = useSnackbarStore((state) => state.showSnackbar);
   const { data: userInfo } = useFetchUserInfo();
@@ -66,7 +79,7 @@ export const ReviewEvaluationCommentSheet = ({
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  // null 이면 수정 중이 아니다. 수정 중에만 하단 입력창을 보여 준다 (새 코멘트는 카드 아래 바에서 쓴다)
+  // null 이면 수정 중이 아니다. 하단 입력창은 수정 중이면 내 코멘트를, 아니면 새 코멘트를 쓴다
   const [editDraft, setEditDraft] = useState<EditDraft | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -93,6 +106,22 @@ export const ReviewEvaluationCommentSheet = ({
     });
   };
 
+  const moveCaret = (caretIndex: number | null) => {
+    const textarea = inputRef.current;
+    if (caretIndex === null || !textarea) return;
+    textarea.focus();
+    textarea.setSelectionRange(caretIndex, caretIndex);
+  };
+
+  const submitNew = () => {
+    // 리뷰마다 1개라 이미 남겼으면 보내지 않는다. 쓰던 글은 남긴다 (피그마에 없는 처리, docs/design-sync)
+    if (myComment || newComment.hasPosted) {
+      showSnackbar('코멘트는 리뷰마다 1개만 남길 수 있어요.');
+      return;
+    }
+    moveCaret(newComment.onSubmit());
+  };
+
   const submitEdit = () => {
     // 응답 전에 다시 누르면 같은 요청이 두 번 간다
     if (!editDraft || !myComment || reviewId === null || isUpdating) return;
@@ -101,9 +130,7 @@ export const ReviewEvaluationCommentSheet = ({
     const invalid = validateComment(value);
     if (invalid) {
       setEditDraft({ value, error: invalid.message });
-      const textarea = inputRef.current;
-      textarea?.focus();
-      textarea?.setSelectionRange(invalid.caretIndex, invalid.caretIndex);
+      moveCaret(invalid.caretIndex);
       return;
     }
     if (value === myComment.commentContent) {
@@ -150,9 +177,9 @@ export const ReviewEvaluationCommentSheet = ({
         onClose={handleClose}
         commentCount={commentCount}
         footer={
-          editDraft && (
-            // 피그마 하단 입력 영역 — 위아래 선, 안쪽 여백 12·16
-            <div className="border-grey02 border-y bg-white px-4 py-3">
+          // 피그마 하단 입력 영역 — 위아래 선, 안쪽 여백 12·16
+          <div className="border-grey02 border-y bg-white px-4 py-3">
+            {editDraft ? (
               <CommentInput
                 ref={inputRef}
                 value={editDraft.value}
@@ -161,8 +188,17 @@ export const ReviewEvaluationCommentSheet = ({
                 error={editDraft.error}
                 profileImageSrc={userInfo?.userProfileImgUrl ?? null}
               />
-            </div>
-          )
+            ) : (
+              <CommentInput
+                ref={inputRef}
+                value={newComment.value}
+                onChange={newComment.onChange}
+                onSubmit={submitNew}
+                error={newComment.error}
+                profileImageSrc={userInfo?.userProfileImgUrl ?? null}
+              />
+            )}
+          </div>
         }
       >
         {isPending ? (
