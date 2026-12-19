@@ -11,6 +11,13 @@ const meta: Meta<typeof ReviewComment> = {
     isAgree: { control: 'boolean' },
     content: { control: 'text' },
     profileImg: { control: 'text' },
+    isMine: { control: 'boolean' },
+  },
+  args: {
+    userId: 1,
+    // 건성·복합성 | 미백/잡티·주름/탄력 (피그마 예시)
+    skinTypeIds: [1, 3],
+    skinExpectationIds: [6, 7],
   },
 };
 
@@ -32,5 +39,16 @@ export const ShortContent: Story = {
     isAgree: true,
     content: '굳.',
     profileImg: '\n',
+  },
+};
+
+// 내 코멘트 — 닉네임 대신 '내댓글', 오른쪽 더보기(수정·삭제)
+export const Mine: Story = {
+  args: {
+    nickname: 'vi****',
+    isAgree: true,
+    isMine: true,
+    content: '근데 지속력은 좀 아쉬웠는데요. 오후 되면 조금 무너지더라구요.',
+    onMoreClick: () => {},
   },
 };

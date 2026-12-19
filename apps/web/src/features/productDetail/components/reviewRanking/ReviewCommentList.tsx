@@ -15,7 +15,7 @@ export const ReviewCommentList = ({
   return (
     <ol className={cn('divide-grey03 flex flex-col divide-y px-4', className)}>
       {comments.map((comment) => (
-        <li key={comment.commentId}>
+        <li key={comment.commentId} className="py-4">
           <ReviewComment
             nickname={comment.userNickname}
             isAgree={comment.reactionType === 'AGREE'}
