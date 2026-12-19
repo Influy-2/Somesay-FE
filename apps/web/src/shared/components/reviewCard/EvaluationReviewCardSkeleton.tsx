@@ -11,6 +11,7 @@ const BODY_SKELETON_LINES = 6;
 /**
  * `EvaluationReviewCard` 조회 중 골격입니다. status 는 쓰는 쪽이 답니다.
  *
+ * - 카드 틀과 프로필은 막대가 아니라 바로 보이므로, 루트에 `skeleton-static`을 달아 카드째 지연시킨다.
  * - 평가 전 프로필은 서버 데이터가 아닌 고정 화면이라 그대로 그린다.
  * - 공감·반대 버튼은 카드 모양이 흔들리지 않게 같은 크기의 골격으로 두고, 키워드 보기 토글은 숨긴다.
  * - 안쪽 여백·간격·본문 글자는 실제 카드처럼 화면 높이별 단계 변수를 읽는다.
@@ -18,7 +19,7 @@ const BODY_SKELETON_LINES = 6;
 export const EvaluationReviewCardSkeleton = () => (
   <div
     aria-hidden="true"
-    className="border-grey02 flex h-full max-h-144.25 flex-col gap-(--eval-keyword-to-vote,0.75rem) rounded-2xl border bg-white p-(--eval-card-p,1.5rem) shadow-[0_0_4.375rem_rgb(0_0_0/0.05)]"
+    className="skeleton-static border-grey02 flex h-full max-h-144.25 flex-col gap-(--eval-keyword-to-vote,0.75rem) rounded-2xl border bg-white p-(--eval-card-p,1.5rem) shadow-[0_0_4.375rem_rgb(0_0_0/0.05)]"
   >
     <div className="flex min-h-0 flex-1 flex-col gap-(--eval-profile-to-rating,1.5rem)">
       <EvaluationCardProfile evaluated={false} />
