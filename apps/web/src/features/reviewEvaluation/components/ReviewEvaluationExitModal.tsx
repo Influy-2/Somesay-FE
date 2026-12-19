@@ -1,17 +1,17 @@
 import { Modal } from '@/shared/components';
 
-interface ReviewEvaluationExitDialogProps {
+interface ReviewEvaluationExitModalProps {
   isOpen: boolean;
   onContinue: () => void;
   onSaveAndExit: () => void;
 }
 
 // 평가는 누를 때마다 이미 반영돼 '저장하지 않고 나가기'는 두지 않는다 (10.1.3)
-export const ReviewEvaluationExitDialog = ({
+export const ReviewEvaluationExitModal = ({
   isOpen,
   onContinue,
   onSaveAndExit,
-}: ReviewEvaluationExitDialogProps) => (
+}: ReviewEvaluationExitModalProps) => (
   <Modal
     data-feature="F-0140"
     isOpen={isOpen}

@@ -4,7 +4,7 @@ import {
   KeywordSelectStep,
   ReviewEvaluationBackground,
   ReviewEvaluationDoneStep,
-  ReviewEvaluationExitDialog,
+  ReviewEvaluationExitModal,
   ReviewEvaluationHeader,
   useReviewEvaluation,
   ReviewEvaluationStep,
@@ -69,7 +69,7 @@ export const ReviewEvaluationPage = () => {
           votes={votes}
         />
       )}
-      <ReviewEvaluationExitDialog
+      <ReviewEvaluationExitModal
         isOpen={exitGuard.isExitDialogOpen}
         onContinue={exitGuard.continueEvaluation}
         onSaveAndExit={exitGuard.saveAndExit}
