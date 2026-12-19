@@ -25,8 +25,6 @@ export const ReviewEvaluationPage = () => {
     startEvaluation,
     reviews,
     isReviewsPending,
-    isReviewsError,
-    retryReviews,
     exitReviewEvaluation,
     votes,
     doneState,
@@ -82,8 +80,6 @@ export const ReviewEvaluationPage = () => {
           product={product}
           reviews={reviews}
           isReviewsPending={isReviewsPending}
-          isReviewsError={isReviewsError}
-          onRetryReviews={retryReviews}
           votes={votes}
         />
       )}

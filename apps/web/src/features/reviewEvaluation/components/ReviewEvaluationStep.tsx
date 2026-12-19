@@ -3,10 +3,12 @@ import type {
   ReactionReviewResponse,
 } from '@somesay/shared';
 
-import { FeedbackMessage, ReviewProductLink } from '@/shared/components';
+import { ReviewProductLink } from '@/shared/components';
+import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 import { useEvaluationDensity } from '../hooks/useEvaluationDensity';
 import { toDensityStyle } from '../utils/evaluationDensity';
 import { ReviewEvaluationCarousel } from './ReviewEvaluationCarousel';
+import { ReviewEvaluationCarouselSkeleton } from './ReviewEvaluationCarouselSkeleton';
 
 import type { ReviewEvaluationVotes } from '../hooks/useReviewEvaluationVotes';
 
@@ -18,8 +20,6 @@ interface ReviewEvaluationStepProps {
   /** 평가할 리뷰. 서버가 준 순서 그대로 넘긴다 (받기 전에는 undefined) */
   reviews: ReactionReviewResponse[] | undefined;
   isReviewsPending: boolean;
-  isReviewsError: boolean;
-  onRetryReviews: () => void;
   votes: ReviewEvaluationVotes;
 }
 
@@ -30,11 +30,10 @@ export const ReviewEvaluationStep = ({
   product,
   reviews,
   isReviewsPending,
-  isReviewsError,
-  onRetryReviews,
   votes,
 }: ReviewEvaluationStepProps) => {
   const { level, stage } = useEvaluationDensity();
+  const fadeIn = useFadeInAfterPending(isReviewsPending);
 
   return (
     <div
@@ -58,18 +57,14 @@ export const ReviewEvaluationStep = ({
       )}
 
       <div className="flex min-h-0 flex-1 flex-col pt-(--eval-product-to-card) pb-(--eval-card-bottom)">
-        {/* TODO: 리뷰 로딩·빈 상태 화면 */}
-        {isReviewsError && (
-          <FeedbackMessage
-            message="리뷰를 불러오지 못했어요. 잠시 후 다시 시도해 주세요."
-            onAction={onRetryReviews}
-            isError
-            tone="onDark"
-            className="py-16"
+        {/* 조회 실패·0개는 그리지 않는다. 바로 다른 화면으로 옮긴다 (useReviewEvaluation) */}
+        {isReviewsPending && <ReviewEvaluationCarouselSkeleton />}
+        {reviews && reviews.length > 0 && (
+          <ReviewEvaluationCarousel
+            reviews={reviews}
+            votes={votes}
+            className={fadeIn}
           />
-        )}
-        {!isReviewsPending && !isReviewsError && reviews && (
-          <ReviewEvaluationCarousel reviews={reviews} votes={votes} />
         )}
       </div>
     </div>

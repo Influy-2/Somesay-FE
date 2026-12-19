@@ -69,9 +69,6 @@ export const useReviewEvaluation = (productId: number) => {
     /** 평가 단계에서 넘길 리뷰. 4단계에서 평가 캐러셀이 쓴다 */
     reviews: reviewDeck.data,
     isReviewsPending: reviewDeck.isPending,
-    isReviewsError: reviewDeck.isError,
-    // 실패 상태라 받은 덱이 없어, 다시 받아도 넘기던 순서가 밀리지 않는다
-    retryReviews: () => void reviewDeck.refetch(),
     exitReviewEvaluation,
     votes,
     doneState,

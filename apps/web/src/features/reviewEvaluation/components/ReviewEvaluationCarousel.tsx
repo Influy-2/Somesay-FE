@@ -18,12 +18,15 @@ interface ReviewEvaluationCarouselProps {
   reviews: ReactionReviewResponse[];
   /** 완료 화면(10.2.3)에서도 평가 결과를 써야 해 페이지가 들고 내려 준다 */
   votes: ReviewEvaluationVotes;
+  /** 스켈레톤 다음에 나타나는 페이드인 */
+  className?: string;
 }
 
 // 10.1.4 리뷰를 좌우로 넘기며 평가하는 캐러셀. 첫 카드에서 왼쪽, 마지막 카드에서 오른쪽으로는 넘어가지 않는다 (loop 없음)
 export const ReviewEvaluationCarousel = ({
   reviews,
   votes,
+  className,
 }: ReviewEvaluationCarouselProps) => {
   const { emblaRef, emblaApi, selectedIndex } = useCarousel({
     options: { align: 'center', containScroll: false },
@@ -92,7 +95,7 @@ export const ReviewEvaluationCarousel = ({
       data-feature="F-0141"
       aria-label="평가할 리뷰"
       aria-roledescription="carousel"
-      className="flex min-h-0 flex-1 flex-col"
+      className={cn('flex min-h-0 flex-1 flex-col', className)}
     >
       {/* 스크린 리더용: 스와이프만으로는 키보드·낭독기 사용자가 넘길 수 없어 보이지 않는 이동 버튼을 둔다 */}
       <div className="sr-only">
