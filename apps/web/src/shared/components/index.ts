@@ -27,6 +27,9 @@ export { KeywordChip, type KeywordChipType } from './chips/KeywordChip';
 export { AgreeRatioBox } from './box/AgreeRatioBox';
 export { SkinTypeBox } from './box/SkinTypeBox';
 
+/* feedback */
+export { FeedbackMessage } from './feedback/FeedbackMessage';
+
 /* image */
 export { LoadingImage } from './image/LoadingImage';
 
