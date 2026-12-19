@@ -51,7 +51,9 @@ export const BottomSheet = ({
   }, [isOpen, onClose]);
 
   return createPortal(
-    <>
+    // 배경과 시트를 한 쌓임 단위로 묶는다. 시트 위에 시트·모달을 띄우면 나중에 연 쪽이 배경까지 통째로 위에 온다
+    // (묶지 않으면 위 시트의 배경이 아래 시트 밑에 깔린다). 모달(z-modal)과 같은 층이라 나중에 연 모달이 위에 온다
+    <div className="z-modal relative">
       <BottomSheetOverlay isOpen={isOpen} onClick={onClose} />
 
       <div
@@ -93,7 +95,7 @@ export const BottomSheet = ({
         {/* 스크롤 영역 밖에 고정되는 footer 슬롯 */}
         {footer && <div className="w-full shrink-0">{footer}</div>}
       </div>
-    </>,
+    </div>,
     document.body
   );
 };
