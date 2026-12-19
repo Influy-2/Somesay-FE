@@ -3,7 +3,7 @@ import { SkeletonText } from '../loading/SkeletonText';
 
 /** 상품 썸네일 카드(`ThumbnailProductCard`, 브랜드 있는 기본형) 1개의 골격입니다. */
 export const ThumbnailProductCardSkeleton = () => (
-  <div className="border-grey02 relative flex w-full items-center overflow-hidden rounded-2xl border bg-white p-5">
+  <div className="skeleton-static border-grey02 relative flex w-full items-center overflow-hidden rounded-2xl border bg-white p-5">
     <div className="flex w-1/2 shrink-0 flex-col gap-1">
       <SkeletonText typo="body2-m" className="w-9" />
       <SkeletonText typo="body2-m" />

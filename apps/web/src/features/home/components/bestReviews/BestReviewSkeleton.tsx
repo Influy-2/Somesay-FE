@@ -22,7 +22,7 @@ export const BestReviewSkeleton = () => (
       <ThumbnailProductCardSkeleton />
 
       {/* 리뷰 카드 — CreatorReviewCard 컨테이너 유지 */}
-      <div className="border-grey03 flex h-[15.25rem] w-full flex-col items-start gap-5 border bg-white p-5 px-4">
+      <div className="skeleton-static border-grey03 flex h-[15.25rem] w-full flex-col items-start gap-5 border bg-white p-5 px-4">
         <DefaultProfileSkeleton />
         <div className="flex w-full flex-col gap-1">
           <SkeletonText typo="body2-sb" kind="metaRow" className="w-24" />
@@ -36,7 +36,7 @@ export const BestReviewSkeleton = () => (
         {Array.from({ length: 2 }).map((_, index) => (
           <div
             key={`best-review-summary-skeleton-${index}`}
-            className="border-grey03 bg-grey01 flex h-[5.375rem] w-full items-start rounded-2xl border p-5"
+            className="skeleton-static border-grey03 bg-grey01 flex h-[5.375rem] w-full items-start rounded-2xl border p-5"
           >
             <SkeletonText typo="body2-m" lines={2} />
           </div>

@@ -73,7 +73,7 @@ export const BrandHomeSkeleton = ({ onBack }: BrandHomeSkeletonProps) => (
       <div className="flex flex-col gap-4 pt-4">
         <div className="px-4">
           {/* 검색창 안내 문구에 브랜드명이 섞여 통째로 스켈레톤 (가이드 6-1) */}
-          <div className="bg-grey01 flex h-10 w-full items-center justify-between px-2.5 py-2">
+          <div className="skeleton-static bg-grey01 flex h-10 w-full items-center justify-between px-2.5 py-2">
             <SkeletonText typo="body2-m" className="w-30" />
             <Search24Icon aria-hidden="true" />
           </div>

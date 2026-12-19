@@ -10,7 +10,7 @@ interface ReviewPreviewCardSkeletonProps {
 export const ReviewPreviewCardSkeleton = ({
   hasPrice = false,
 }: ReviewPreviewCardSkeletonProps) => (
-  <div className="border-grey02 flex h-58 w-[calc(100vw_-_44px)] max-w-99 flex-col justify-between gap-5 border p-5">
+  <div className="skeleton-static border-grey02 flex h-58 w-[calc(100vw_-_44px)] max-w-99 flex-col justify-between gap-5 border p-5">
     <div className="flex flex-1 flex-col gap-1">
       {/* 별점 아이콘 + 점수는 한 줄 바 (가이드 6-3) */}
       <SkeletonText typo="body2-sb" kind="metaRow" className="w-24" />

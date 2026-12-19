@@ -17,7 +17,7 @@ export const ReviewEvaluationCommentListSkeleton = ({
 }: ReviewEvaluationCommentListSkeletonProps) => (
   <ol
     aria-hidden="true"
-    className="divide-grey03 flex flex-col divide-y px-4 pt-1"
+    className="skeleton-static divide-grey03 flex flex-col divide-y px-4 pt-1"
   >
     {Array.from({ length: count }).map((_, index) => (
       <li key={`review-comment-skeleton-${index}`} className="py-6">
