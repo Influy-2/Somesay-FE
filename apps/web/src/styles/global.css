@@ -39,6 +39,13 @@
   }
 }
 
+/* 스켈레톤 지연 표시 */
+@keyframes skeleton-appear {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -259,7 +266,19 @@
       var(--skeleton-from) 80%
     );
     background-size: 200% 100%;
-    animation: skeleton-shimmer 1200ms ease-in-out infinite;
+    animation:
+      skeleton-shimmer 1200ms ease-in-out infinite,
+      skeleton-appear 150ms ease-out var(--skeleton-delay) backwards;
+  }
+
+  /* 빠른 응답에 스켈레톤이 번쩍이지 않게 이 시간 뒤에 보인다. 자리는 처음부터 차지한다 */
+  .skeleton-shimmer,
+  .skeleton-static {
+    --skeleton-delay: 300ms;
+  }
+
+  .skeleton-static {
+    animation: skeleton-appear 150ms ease-out var(--skeleton-delay) backwards;
   }
 
   .skeleton-tone-default {
@@ -274,8 +293,13 @@
 
   @media (prefers-reduced-motion: reduce) {
     .skeleton-shimmer {
-      animation: none;
       background: var(--skeleton-from);
+    }
+
+    /* 움직임만 없애고 지연은 남긴다 */
+    .skeleton-shimmer,
+    .skeleton-static {
+      animation: skeleton-appear 1ms var(--skeleton-delay) backwards;
     }
 
     .animate-fade-in {

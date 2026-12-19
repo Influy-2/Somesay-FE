@@ -12,7 +12,7 @@ export const SKELETON_TONE_CLASS: Record<SkeletonTone, string> = {
   // 블루 계열 배경 카드 안에서만 쓴다
   card: 'skeleton-shimmer skeleton-tone-card',
   // 이미지 스켈레톤(Base) 위에 겹친 데이터 요소라 Highlight 단색으로 구분한다
-  onImage: 'bg-skeleton-highlight',
+  onImage: 'skeleton-static bg-skeleton-highlight',
 };
 
 export type TypoToken =

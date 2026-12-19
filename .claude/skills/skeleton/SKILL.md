@@ -102,6 +102,7 @@ if (isPending) return <XSkeleton />;
 return <ul className={cn('…', fadeIn)}>…</ul>; // 실제 콘텐츠 루트에 fade-in
 ```
 
+- 지연 표시는 `Skeleton` 원자에 들어 있다 (300ms 뒤에 보임). 쓰는 쪽에서 타이머나 지연 상태를 만들지 않는다. 원자를 거치지 않고 직접 그린 바에는 지연이 걸리지 않는다.
 - 스켈레톤 루트에 `role="status"` + `aria-busy="true"` + `aria-label="~를 불러오는 중"`. 섹션 안이면 섹션의 `aria-busy={isPending}`도 둔다.
 - 목록 스켈레톤(루트 `ul`/`ol`)은 예외다. 루트에 `role`을 달면 list 의미가 덮이고, 화면 전체 골격에 넣으면 status가 중첩된다. 목록은 `aria-hidden="true"` 골격으로만 두고, 단독으로 쓰는 곳(첫 로딩·추가 로딩)에서 `<div role="status" …>`로 감싼다.
 - status는 화면당 한 번. 화면 전체 골격 안에 다른 status 스켈레톤을 넣지 않는다.
