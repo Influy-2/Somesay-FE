@@ -17,8 +17,8 @@ interface CTAButtonProps {
 }
 
 const SIZE_CLASS: Record<CTAButtonSize, string> = {
-  large: 'h-12 w-full flex-1 px-6 body1-sb',
-  medium: 'h-10 px-4 body2-m',
+  large: 'h-12 w-full flex-1 px-6 body1-sb py-3',
+  medium: 'h-10 px-4 body2-m py-[9.5px]',
 };
 
 const VARIANT_CLASS: Record<CTAButtonVariant, string> = {
