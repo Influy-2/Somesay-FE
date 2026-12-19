@@ -70,6 +70,8 @@ export const useReviewEvaluation = (productId: number) => {
     reviews: reviewDeck.data,
     isReviewsPending: reviewDeck.isPending,
     isReviewsError: reviewDeck.isError,
+    // 실패 상태라 받은 덱이 없어, 다시 받아도 넘기던 순서가 밀리지 않는다
+    retryReviews: () => void reviewDeck.refetch(),
     exitReviewEvaluation,
     votes,
     doneState,

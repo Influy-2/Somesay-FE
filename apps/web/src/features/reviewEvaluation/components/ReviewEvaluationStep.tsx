@@ -3,7 +3,7 @@ import type {
   ReactionReviewResponse,
 } from '@somesay/shared';
 
-import { ReviewProductLink } from '@/shared/components';
+import { FeedbackMessage, ReviewProductLink } from '@/shared/components';
 import { useEvaluationDensity } from '../hooks/useEvaluationDensity';
 import { toDensityStyle } from '../utils/evaluationDensity';
 import { ReviewEvaluationCarousel } from './ReviewEvaluationCarousel';
@@ -19,6 +19,7 @@ interface ReviewEvaluationStepProps {
   reviews: ReactionReviewResponse[] | undefined;
   isReviewsPending: boolean;
   isReviewsError: boolean;
+  onRetryReviews: () => void;
   votes: ReviewEvaluationVotes;
 }
 
@@ -30,6 +31,7 @@ export const ReviewEvaluationStep = ({
   reviews,
   isReviewsPending,
   isReviewsError,
+  onRetryReviews,
   votes,
 }: ReviewEvaluationStepProps) => {
   const { level, stage } = useEvaluationDensity();
@@ -56,7 +58,16 @@ export const ReviewEvaluationStep = ({
       )}
 
       <div className="flex min-h-0 flex-1 flex-col pt-(--eval-product-to-card) pb-(--eval-card-bottom)">
-        {/* TODO: 리뷰 로딩·에러(지금은 칩 0개면 400)·빈 상태 화면 */}
+        {/* TODO: 리뷰 로딩·빈 상태 화면 */}
+        {isReviewsError && (
+          <FeedbackMessage
+            message="리뷰를 불러오지 못했어요. 잠시 후 다시 시도해 주세요."
+            onAction={onRetryReviews}
+            isError
+            tone="onDark"
+            className="py-16"
+          />
+        )}
         {!isReviewsPending && !isReviewsError && reviews && (
           <ReviewEvaluationCarousel reviews={reviews} votes={votes} />
         )}
