@@ -4,6 +4,7 @@ import {
   KeywordSelectStep,
   ReviewEvaluationBackground,
   ReviewEvaluationDoneStep,
+  ReviewEvaluationExitDialog,
   ReviewEvaluationHeader,
   useReviewEvaluation,
   ReviewEvaluationStep,
@@ -27,6 +28,7 @@ export const ReviewEvaluationPage = () => {
     isDone,
     completeEvaluation,
     evaluatedReviews,
+    exitGuard,
   } = useReviewEvaluation(productId);
 
   // 완료 화면은 흰 배경에 헤더가 없어 평가 화면 틀을 쓰지 않는다
@@ -67,6 +69,11 @@ export const ReviewEvaluationPage = () => {
           votes={votes}
         />
       )}
+      <ReviewEvaluationExitDialog
+        isOpen={exitGuard.isExitDialogOpen}
+        onContinue={exitGuard.continueEvaluation}
+        onSaveAndExit={exitGuard.saveAndExit}
+      />
     </div>
   );
 };
