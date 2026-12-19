@@ -3,13 +3,12 @@ import {
   InfoRow,
   InfoSection,
   MyActivityStatistics,
-  MyPageFeedback,
   MyPageSummarySkeleton,
   MyProfile,
   RecommendedCreators,
   RecommendedCreatorsTooltip,
 } from '@/features/myPage';
-import { Divider, PageHeader } from '@/shared/components';
+import { Divider, FeedbackMessage, PageHeader } from '@/shared/components';
 import { useAuth, useFetchUserMyPage } from '@/shared/hooks';
 import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 
@@ -25,9 +24,11 @@ export const MyPage = () => {
 
     if (isError || !data) {
       return (
-        <MyPageFeedback
+        <FeedbackMessage
           message="내 정보를 불러오지 못했어요."
-          onRetry={() => void refetch()}
+          onAction={() => void refetch()}
+          isError
+          className="py-10"
         />
       );
     }

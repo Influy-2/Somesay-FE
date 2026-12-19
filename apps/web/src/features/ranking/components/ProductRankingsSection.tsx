@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 
 import { useAuthGuard } from '@/shared/hooks';
 import {
+  FeedbackMessage,
   HorizontalCategoriesTab,
   MoreButton,
   RankingListProductCard,
@@ -14,7 +15,6 @@ import {
 import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 import cn from '@/utils/cn';
 import { ProductRankingSkeleton } from './ProductRankingSkeleton';
-import { RankingFeedback } from './RankingFeedback';
 import { flattenPages } from '@somesay/shared';
 
 // 전체는 30위, 카테고리 필터 시 10위까지만 노출합니다(기획 2.1.1).
@@ -75,15 +75,22 @@ export const ProductRankingsSection = () => {
 
     if (query.isError && products.length === 0) {
       return (
-        <RankingFeedback
+        <FeedbackMessage
           message="상품 랭킹을 불러오지 못했어요."
-          onRetry={() => void query.refetch()}
+          onAction={() => void query.refetch()}
+          isError
+          className="py-16"
         />
       );
     }
 
     if (products.length === 0) {
-      return <RankingFeedback message="해당 카테고리의 상품 랭킹이 없어요." />;
+      return (
+        <FeedbackMessage
+          message="해당 카테고리의 상품 랭킹이 없어요."
+          className="py-16"
+        />
+      );
     }
 
     return (
@@ -125,9 +132,11 @@ export const ProductRankingsSection = () => {
         {/* 다음 페이지 오류에는 재시도, 정상 상태에는 더보기를 표시합니다. */}
         {query.isFetchNextPageError ? (
           <div className="px-4">
-            <RankingFeedback
+            <FeedbackMessage
               message="상품 랭킹을 더 불러오지 못했어요."
-              onRetry={loadMore}
+              onAction={loadMore}
+              isError
+              className="py-16"
             />
           </div>
         ) : (

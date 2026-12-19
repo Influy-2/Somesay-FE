@@ -1,10 +1,13 @@
 import { useAuthGuard } from '@/shared/hooks';
-import { CreatorRankingProfile, MoreButton } from '@/shared/components';
+import {
+  CreatorRankingProfile,
+  FeedbackMessage,
+  MoreButton,
+} from '@/shared/components';
 import { useFetchCreatorRanking } from '@/shared/hooks';
 import { useFadeInAfterPending } from '@/shared/hooks/useFadeInAfterPending';
 import cn from '@/utils/cn';
 import { CreatorRankingSkeleton } from './CreatorRankingSkeleton';
-import { RankingFeedback } from './RankingFeedback';
 import { flattenPages } from '@somesay/shared';
 
 // 30위까지만 노출합니다(기획 2.2.1).
@@ -41,15 +44,22 @@ export const CreatorRankingsSection = () => {
 
     if (query.isError && creators.length === 0) {
       return (
-        <RankingFeedback
+        <FeedbackMessage
           message="크리에이터 랭킹을 불러오지 못했어요."
-          onRetry={() => void query.refetch()}
+          onAction={() => void query.refetch()}
+          isError
+          className="py-16"
         />
       );
     }
 
     if (creators.length === 0) {
-      return <RankingFeedback message="크리에이터 랭킹이 없어요." />;
+      return (
+        <FeedbackMessage
+          message="크리에이터 랭킹이 없어요."
+          className="py-16"
+        />
+      );
     }
 
     return (
@@ -80,9 +90,11 @@ export const CreatorRankingsSection = () => {
         {/* 다음 페이지 오류에는 재시도, 정상 상태에는 더보기를 표시합니다. */}
         {query.isFetchNextPageError ? (
           <div className="px-4">
-            <RankingFeedback
+            <FeedbackMessage
               message="크리에이터 랭킹을 더 불러오지 못했어요."
-              onRetry={loadMore}
+              onAction={loadMore}
+              isError
+              className="py-16"
             />
           </div>
         ) : (

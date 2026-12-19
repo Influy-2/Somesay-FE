@@ -1,5 +1,7 @@
 import type { Ref } from 'react';
 
+import { FeedbackMessage } from '@/shared/components';
+
 import { SubcategoryProductListSkeleton } from './SubcategoryProductListSkeleton';
 
 interface SubcategoryLoadMoreProps {
@@ -25,19 +27,12 @@ export const SubcategoryLoadMore = ({
         </div>
       )}
       {isFetchNextPageError && !isFetchingNextPage && (
-        <div
-          role="alert"
-          className="flex flex-col items-center gap-3 py-4 text-center"
-        >
-          <p className="body2-m text-grey06">상품을 더 불러오지 못했어요.</p>
-          <button
-            type="button"
-            className="body2-sb border-grey03 border px-4 py-2 text-black"
-            onClick={onRetryNextPage}
-          >
-            다시 시도
-          </button>
-        </div>
+        <FeedbackMessage
+          message="상품을 더 불러오지 못했어요."
+          onAction={onRetryNextPage}
+          isError
+          className="py-4"
+        />
       )}
     </div>
   );
