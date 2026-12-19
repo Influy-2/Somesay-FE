@@ -6,6 +6,7 @@ import {
   ActionListBottomSheet,
   CommentBottomSheet,
   CommentInput,
+  FeedbackMessage,
   Modal,
 } from '@/shared/components';
 import {
@@ -63,8 +64,16 @@ export const ReviewEvaluationCommentSheet = ({
 }: ReviewEvaluationCommentSheetProps) => {
   const showSnackbar = useSnackbarStore((state) => state.showSnackbar);
   const { data: userInfo } = useFetchUserInfo();
-  const { data, isPending, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    useFetchReviewComments(reviewId ?? undefined, { throwOnError: false });
+  const {
+    data,
+    isPending,
+    isError,
+    refetch,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isFetchNextPageError,
+  } = useFetchReviewComments(reviewId ?? undefined, { throwOnError: false });
   const fadeIn = useFadeInAfterPending(isPending);
   const loadMoreRef = useInfiniteScroll({
     hasNextPage: hasNextPage ?? false,
@@ -205,6 +214,14 @@ export const ReviewEvaluationCommentSheet = ({
           <div role="status" aria-busy="true" aria-label="코멘트를 불러오는 중">
             <ReviewEvaluationCommentListSkeleton />
           </div>
+        ) : isError && !data ? (
+          // 하단 입력창은 목록과 따로 동작해 실패해도 그대로 둔다
+          <FeedbackMessage
+            message="코멘트를 불러오지 못했어요. 잠시 후 다시 시도해 주세요."
+            onAction={() => void refetch()}
+            isError
+            className="py-10"
+          />
         ) : comments.length === 0 ? (
           // 피그마에 없는 상태 (docs/design-sync)
           <p className="body2-m text-grey06 py-10 text-center">
@@ -226,6 +243,14 @@ export const ReviewEvaluationCommentSheet = ({
           >
             <ReviewEvaluationCommentListSkeleton count={1} />
           </div>
+        )}
+        {isFetchNextPageError && !isFetchingNextPage && (
+          <FeedbackMessage
+            message="코멘트를 더 불러오지 못했어요."
+            onAction={() => void fetchNextPage()}
+            isError
+            className="py-4"
+          />
         )}
         {/* 감지용 요소는 목록 밖에 둔다 — ol 은 li 만 자식으로 받는다 */}
         <div ref={loadMoreRef} />
