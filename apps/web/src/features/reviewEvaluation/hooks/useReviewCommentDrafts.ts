@@ -77,5 +77,22 @@ export const useReviewCommentDrafts = () => {
   /** 이 카드에 코멘트를 남겼는지. 남겼으면 더 쓸 수 없다 */
   const hasPosted = (reviewId: number) => reviewId in postedReviewIds;
 
-  return { getDraft, changeDraft, submitDraft, isPosting, hasPosted };
+  /** 코멘트를 지운 뒤 — 서버가 평가는 남겨 두므로 다시 쓸 수 있게 한다 */
+  const clearPosted = (reviewId: number) => {
+    setPostedReviewIds((prev) => {
+      if (!(reviewId in prev)) return prev;
+      const next = { ...prev };
+      delete next[reviewId];
+      return next;
+    });
+  };
+
+  return {
+    getDraft,
+    changeDraft,
+    submitDraft,
+    isPosting,
+    hasPosted,
+    clearPosted,
+  };
 };

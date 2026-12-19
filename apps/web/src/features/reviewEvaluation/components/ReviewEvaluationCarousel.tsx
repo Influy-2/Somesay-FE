@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 
 import type { ReactionReviewResponse } from '@somesay/shared';
 
+import { apiKey } from '@/shared/api';
 import { EvaluationReviewCard } from '@/shared/components';
 import { useCarousel } from '@/shared/hooks/useCarousel';
 import cn from '@/utils/cn';
@@ -27,14 +29,28 @@ export const ReviewEvaluationCarousel = ({
     options: { align: 'center' },
   });
 
-  const { submitVote, getVoteState, addComment } = votes;
-  const { getDraft, changeDraft, submitDraft, isPosting, hasPosted } =
-    useReviewCommentDrafts();
+  const { submitVote, getVoteState, addComment, removeComment } = votes;
+  const {
+    getDraft,
+    changeDraft,
+    submitDraft,
+    isPosting,
+    hasPosted,
+    clearPosted,
+  } = useReviewCommentDrafts();
+  const queryClient = useQueryClient();
 
   // 닫히는 동안에도 제목의 코멘트 수가 0 으로 바뀌지 않게, 연 리뷰는 닫아도 남겨 둔다
   const [sheetReviewId, setSheetReviewId] = useState<number | null>(null);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const openCommentSheet = (reviewId: number) => {
+    // 시트는 닫혀도 마운트돼 있어 같은 리뷰를 다시 열면 목록을 다시 받지 않는다.
+    // 닫힌 사이 쓴 코멘트가 보이도록 열 때 그 리뷰 목록만 낡은 것으로 표시해 다시 받게 한다
+    void queryClient.invalidateQueries({
+      queryKey: apiKey('/api/v1/reviews/{reviewId}/comments', {
+        path: { reviewId },
+      }),
+    });
     setSheetReviewId(reviewId);
     setIsSheetOpen(true);
   };
@@ -156,9 +172,14 @@ export const ReviewEvaluationCarousel = ({
       )}
 
       <ReviewEvaluationCommentSheet
+        reviewId={sheetReviewId}
         isOpen={isSheetOpen}
         onClose={() => setIsSheetOpen(false)}
         commentCount={sheetCommentCount}
+        onCommentDeleted={(reviewId) => {
+          removeComment(reviewId);
+          clearPosted(reviewId);
+        }}
       />
     </section>
   );

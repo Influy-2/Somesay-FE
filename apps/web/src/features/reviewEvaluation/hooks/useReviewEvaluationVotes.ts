@@ -71,11 +71,34 @@ export const useReviewEvaluationVotes = () => {
     });
   };
 
+  /** 코멘트를 지운 뒤 카드의 코멘트 버튼 숫자를 1 내린다 */
+  const removeComment = (reviewId: number) => {
+    setVotes((prev) => {
+      const entry = prev[reviewId];
+      if (!entry?.result || entry.result.reviewCommentCount === 0) return prev;
+      const reviewCommentCount = entry.result.reviewCommentCount - 1;
+      return {
+        ...prev,
+        [reviewId]: {
+          ...entry,
+          result: { ...entry.result, reviewCommentCount },
+        },
+      };
+    });
+  };
+
   /** 응답 대기 중인 평가도 포함한다. 실패하면 표에서 빠지므로 그때 함께 줄어든다 */
   const hasVoted = (reviewId: number) => reviewId in votes;
   const votedCount = Object.keys(votes).length;
 
-  return { submitVote, getVoteState, addComment, hasVoted, votedCount };
+  return {
+    submitVote,
+    getVoteState,
+    addComment,
+    removeComment,
+    hasVoted,
+    votedCount,
+  };
 };
 
 export type ReviewEvaluationVotes = ReturnType<typeof useReviewEvaluationVotes>;
