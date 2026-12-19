@@ -9,6 +9,7 @@ import {
   useReviewEvaluation,
   ReviewEvaluationStep,
 } from '@/features/reviewEvaluation';
+import { FeedbackMessage } from '@/shared/components';
 
 export const ReviewEvaluationPage = () => {
   const { productId: productIdParam } = useParams();
@@ -17,6 +18,9 @@ export const ReviewEvaluationPage = () => {
 
   const {
     product,
+    isInvalidProduct,
+    isProductError,
+    retryProduct,
     isKeywordStep,
     startEvaluation,
     reviews,
@@ -52,15 +56,27 @@ export const ReviewEvaluationPage = () => {
         onClose={exitReviewEvaluation}
         onDone={completeEvaluation}
       />
-      {isKeywordStep && (
+      {isInvalidProduct && (
+        // 요청을 보낼 수 없는 주소라 다시 시도 대신 상품으로 돌려보낸다
+        <FeedbackMessage
+          message="상품 정보를 찾을 수 없어요."
+          onAction={exitReviewEvaluation}
+          actionLabel="상품으로 돌아가기"
+          isError
+          tone="onDark"
+          className="relative py-16"
+        />
+      )}
+      {!isInvalidProduct && isKeywordStep && (
         <KeywordSelectStep
           productId={productId}
           productName={product?.productName}
           onStart={startEvaluation}
-          onLoadError={exitReviewEvaluation}
+          isProductError={isProductError}
+          onRetryProduct={retryProduct}
         />
       )}
-      {!isKeywordStep && (
+      {!isInvalidProduct && !isKeywordStep && (
         <ReviewEvaluationStep
           product={product}
           reviews={reviews}

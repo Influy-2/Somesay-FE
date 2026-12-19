@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import { useFetchProductDetail, useFetchReactionReviews } from '@/shared/hooks';
-import { useSnackbarStore } from '@/shared/stores';
 import { useExitReviewEvaluation } from './useExitReviewEvaluation';
 import { useReviewEvaluationExitGuard } from './useReviewEvaluationExitGuard';
 import { useReviewEvaluationVotes } from './useReviewEvaluationVotes';
@@ -16,16 +15,19 @@ import type { ReviewEvaluationDoneState } from '../components/ReviewEvaluationHe
  * - 평가 단계에서 나가려 하면 완료 팝업(10.1.3)이 막습니다 (useReviewEvaluationExitGuard 참고).
  * - 평가 결과는 완료 화면에서도 쓰여 캐러셀이 아니라 여기서 듭니다.
  * - 평가할 리뷰는 '평가 시작하기'로 칩이 정해진 뒤에 한 번만 받습니다 (useFetchReactionReviews 참고).
- * - 상품 정보를 받지 못하면 제목·배경을 그릴 수 없어 이전 화면으로 돌아갑니다.
+ * - 조회 실패는 화면을 떠나지 않고 그 자리에서 다시 시도로 안내합니다.
+ * - 주소의 productId 가 숫자가 아니면 요청을 보낼 수 없어 상품으로 돌아가기만 안내합니다.
  */
 export const useReviewEvaluation = (productId: number) => {
-  const showSnackbar = useSnackbarStore((state) => state.showSnackbar);
   const exitReviewEvaluation = useExitReviewEvaluation(productId);
 
-  const { data: product, isError: isProductError } = useFetchProductDetail(
-    productId,
-    { throwOnError: false }
-  );
+  // 라우트가 :productId 를 요구해 값은 늘 있지만, 숫자가 아닌 주소는 NaN 이 되어 요청이 꺼진다
+  const isInvalidProduct = !Number.isFinite(productId);
+  const {
+    data: product,
+    isError: isProductError,
+    refetch: refetchProduct,
+  } = useFetchProductDetail(productId, { throwOnError: false });
 
   const [chipIds, setChipIds] = useState<number[] | null>(null);
   const isKeywordStep = chipIds === null;
@@ -47,12 +49,6 @@ export const useReviewEvaluation = (productId: number) => {
     enabled: !isKeywordStep,
   });
 
-  useEffect(() => {
-    if (!isProductError) return;
-    showSnackbar('상품 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
-    exitReviewEvaluation();
-  }, [isProductError, showSnackbar, exitReviewEvaluation]);
-
   const doneState: ReviewEvaluationDoneState = isKeywordStep
     ? 'hidden'
     : votes.votedCount > 0
@@ -65,6 +61,9 @@ export const useReviewEvaluation = (productId: number) => {
 
   return {
     product,
+    isInvalidProduct,
+    isProductError,
+    retryProduct: () => void refetchProduct(),
     isKeywordStep,
     startEvaluation: setChipIds,
     /** 평가 단계에서 넘길 리뷰. 4단계에서 평가 캐러셀이 쓴다 */
