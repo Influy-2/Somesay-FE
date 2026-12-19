@@ -26,7 +26,7 @@ export const ReviewEvaluationCarousel = ({
   votes,
 }: ReviewEvaluationCarouselProps) => {
   const { emblaRef, emblaApi, selectedIndex } = useCarousel({
-    options: { align: 'center' },
+    options: { align: 'center', containScroll: false },
   });
 
   const { submitVote, getVoteState, addComment, removeComment } = votes;
