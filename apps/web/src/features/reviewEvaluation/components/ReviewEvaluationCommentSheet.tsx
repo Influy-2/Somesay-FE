@@ -64,7 +64,7 @@ export const ReviewEvaluationCommentSheet = ({
   const showSnackbar = useSnackbarStore((state) => state.showSnackbar);
   const { data: userInfo } = useFetchUserInfo();
   const { data, isPending, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    useFetchReviewComments(reviewId ?? undefined);
+    useFetchReviewComments(reviewId ?? undefined, { throwOnError: false });
   const fadeIn = useFadeInAfterPending(isPending);
   const loadMoreRef = useInfiniteScroll({
     hasNextPage: hasNextPage ?? false,

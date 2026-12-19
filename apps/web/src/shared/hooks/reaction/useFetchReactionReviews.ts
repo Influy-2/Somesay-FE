@@ -29,6 +29,8 @@ export const useFetchReactionReviews = (
       staleTime: Infinity,
       refetchOnWindowFocus: false,
       refetchOnReconnect: false,
+      // 리뷰 평가에서만 쓰고, 실패는 카드 자리에서 다시 시도로 안내한다.
+      throwOnError: false,
     }
   );
 };

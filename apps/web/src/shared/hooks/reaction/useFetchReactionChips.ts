@@ -9,6 +9,10 @@ export const useFetchReactionChips = (productId?: number) => {
   return useApiQuery(
     '/api/v1/products/{productId}/reaction/chips',
     { params: { path: { productId: productId ?? 0 } } },
-    { enabled: isValidProductId }
+    {
+      enabled: isValidProductId,
+      // 리뷰 평가 키워드 선택에서만 쓰고, 실패는 그 화면 안에서 다시 시도로 안내한다.
+      throwOnError: false,
+    }
   );
 };

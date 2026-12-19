@@ -22,8 +22,10 @@ export const useReviewEvaluation = (productId: number) => {
   const showSnackbar = useSnackbarStore((state) => state.showSnackbar);
   const exitReviewEvaluation = useExitReviewEvaluation(productId);
 
-  const { data: product, isError: isProductError } =
-    useFetchProductDetail(productId);
+  const { data: product, isError: isProductError } = useFetchProductDetail(
+    productId,
+    { throwOnError: false }
+  );
 
   const [chipIds, setChipIds] = useState<number[] | null>(null);
   const isKeywordStep = chipIds === null;
