@@ -18,7 +18,6 @@ const meta: Meta<typeof EvaluationCardProfile> = {
     evaluated: true,
     creatorName: '디렉터파이',
     creatorProfileImgUrl: mockProfile,
-    creatorRanking: 1,
     creatorAge: 'TWENTIES',
     creatorSkinTypes: [
       { skinTypeId: 1, skinTypeName: '건성' },
@@ -32,11 +31,6 @@ type Story = StoryObj<typeof EvaluationCardProfile>;
 
 /** 피그마 evaluated=True */
 export const Evaluated: Story = {};
-
-/** 30위 밖이면 순위 문구를 숨긴다 */
-export const EvaluatedNoRank: Story = {
-  args: { creatorRanking: 31 },
-};
 
 /** 피그마 evaluated=False — 크리에이터 정보 없이 '익명의 크리에이터'만 보인다 */
 export const NotEvaluated: Story = {
