@@ -10,6 +10,7 @@ export { PageHeader } from './pageHeader/PageHeader';
 
 /* comment */
 export { ReviewComment } from './comment/ReviewComment';
+export { ReviewCommentSkeleton } from './comment/ReviewCommentSkeleton';
 
 /* chips */
 export { Chip, type ChipSize } from './chips/Chip';
